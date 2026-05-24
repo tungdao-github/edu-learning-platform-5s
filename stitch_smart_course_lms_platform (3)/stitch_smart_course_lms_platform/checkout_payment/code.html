@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduPrecision - Checkout</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#b4c5ff",
+                        "inverse-surface": "#213145",
+                        "on-primary-fixed": "#00174b",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#dbe1ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "outline-variant": "#c3c6d7",
+                        "on-surface-variant": "#434655",
+                        "tertiary": "#784b00",
+                        "error-container": "#ffdad6",
+                        "outline": "#737686",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "secondary": "#006a61",
+                        "on-tertiary-container": "#ffeedd",
+                        "surface-bright": "#f8f9ff",
+                        "background": "#f8f9ff",
+                        "on-tertiary-fixed": "#2a1700",
+                        "secondary-fixed-dim": "#6bd8cb",
+                        "secondary-container": "#86f2e4",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-variant": "#d3e4fe",
+                        "on-surface": "#0b1c30",
+                        "surface": "#f8f9ff",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "on-secondary-container": "#006f66",
+                        "on-secondary-fixed": "#00201d",
+                        "surface-container-low": "#eff4ff",
+                        "primary": "#004ac6",
+                        "secondary-fixed": "#89f5e7",
+                        "surface-dim": "#cbdbf5",
+                        "on-primary-container": "#eeefff",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#0053db",
+                        "tertiary-container": "#996100",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-container-high": "#dce9ff",
+                        "primary-container": "#2563eb",
+                        "on-background": "#0b1c30",
+                        "surface-container": "#e5eeff",
+                        "on-secondary-fixed-variant": "#005049"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "xl": "32px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "base": "4px",
+                        "xxl": "48px",
+                        "container-max": "1280px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-md": ["JetBrains Mono"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- TopNavBar: Checkout flow suppresses full nav, leaving only brand and secure indicator -->
+<header class="bg-surface-lowest dark:bg-inverse-surface shadow-[0px_4px_20px_rgba(0,0,0,0.05)] sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-gutter max-w-container-max mx-auto h-16">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-size: 28px;">school</span>
+                EduPrecision
+            </div>
+<div class="flex items-center gap-2 text-on-surface-variant dark:text-outline-variant">
+<span class="material-symbols-outlined icon-fill">lock</span>
+<span class="font-label-md text-label-md">Secure Checkout</span>
+</div>
+</div>
+</header>
+<main class="flex-grow py-xl px-margin-mobile md:px-gutter max-w-container-max mx-auto w-full">
+<div class="flex flex-col mb-lg">
+<h1 class="font-headline-lg text-headline-lg md:font-headline-xl md:text-headline-xl text-on-surface mb-sm">Complete Your Purchase</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Review your order and enter payment details securely.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+<!-- Left Side: Order Summary -->
+<div class="lg:col-span-5 flex flex-col gap-lg order-2 lg:order-1">
+<section class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant/30 p-lg">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-lg flex items-center gap-2">
+<span class="material-symbols-outlined">receipt_long</span>
+                        Order Summary
+                    </h2>
+<div class="flex gap-md pb-lg border-b border-outline-variant/30">
+<img alt="Course Thumbnail" class="w-24 h-24 object-cover rounded-lg shadow-sm" data-alt="A clean, modern workspace showing a glowing laptop screen with code, a notebook, and a cup of coffee. High key lighting, minimalist aesthetic, professional learning environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-wQY_IT0HhGChRzF6ZX-MHWsO9AsV9UCR7EI-XrTrzVNVZFwyU9GFAJYK04qNAB76d2tjpwIj7_lLo7oVW6xqEywmTIxjauyfxG2gdArjXcgrkC-9DFUk4lmLE-veklnu9W9_sD4m0Sk45wdLSqPGeNXIlbtl_YfjKfQdq3yFiMOAH1ckneib7NGWeYdOWXMkTkqwP_pQMuh9svW2hMCeME6MfZ_R_y8l3_jKTH34Ty_wrLzAoB1qwM470bcBArjtOhE7TTdxMg"/>
+<div class="flex flex-col justify-between">
+<div>
+<h3 class="font-headline-sm text-body-lg font-semibold text-on-surface line-clamp-2">UI Architecture 101: Advanced Component Design</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Instructor: Dr. Alan Turing</p>
+</div>
+<div class="font-headline-sm text-headline-sm text-primary mt-2">$149.00</div>
+</div>
+</div>
+<div class="py-lg border-b border-outline-variant/30 space-y-md">
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface-variant">Original Price</span>
+<span class="font-body-md text-body-md text-on-surface">$199.00</span>
+</div>
+<div class="flex justify-between items-center text-secondary">
+<span class="font-body-md text-body-md">Early Bird Discount</span>
+<span class="font-body-md text-body-md">-$50.00</span>
+</div>
+</div>
+<div class="pt-lg flex justify-between items-center">
+<span class="font-headline-md text-headline-md text-on-surface">Total</span>
+<span class="font-headline-md text-headline-md text-primary">$149.00</span>
+</div>
+</section>
+<section class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant/30 p-lg">
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-sm">Have a coupon code?</h3>
+<div class="flex gap-sm">
+<input class="flex-grow bg-surface-container-low border border-outline-variant/50 rounded-lg px-md py-sm font-body-md text-body-md focus:border-primary focus:ring-2 focus:ring-primary-fixed/50 transition-all outline-none" placeholder="Enter code" type="text"/>
+<button class="bg-secondary text-on-secondary px-lg py-sm rounded-lg font-label-md text-label-md hover:bg-on-secondary-container transition-colors">Apply</button>
+</div>
+</section>
+<div class="text-center font-body-sm text-body-sm text-on-surface-variant mt-sm">
+<p class="flex items-center justify-center gap-1"><span class="material-symbols-outlined text-[16px]">verified</span> 30-Day Money-Back Guarantee</p>
+</div>
+</div>
+<!-- Right Side: Payment Method -->
+<div class="lg:col-span-7 flex flex-col gap-lg order-1 lg:order-2">
+<section class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant/30 p-lg">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-xl flex items-center gap-2">
+<span class="material-symbols-outlined">payment</span>
+                        Payment Method
+                    </h2>
+<!-- Payment Options Tabs -->
+<div class="grid grid-cols-3 gap-sm mb-xl">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="payment_method" type="radio"/>
+<div class="flex flex-col items-center justify-center p-md border-2 border-outline-variant/30 rounded-lg peer-checked:border-primary peer-checked:bg-primary-container/5 hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined mb-2 text-on-surface-variant peer-checked:text-primary">credit_card</span>
+<span class="font-label-sm text-label-sm text-center">Card</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="payment_method" type="radio"/>
+<div class="flex flex-col items-center justify-center p-md border-2 border-outline-variant/30 rounded-lg peer-checked:border-primary peer-checked:bg-primary-container/5 hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined mb-2 text-on-surface-variant peer-checked:text-primary">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm text-center">MoMo</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="payment_method" type="radio"/>
+<div class="flex flex-col items-center justify-center p-md border-2 border-outline-variant/30 rounded-lg peer-checked:border-primary peer-checked:bg-primary-container/5 hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined mb-2 text-on-surface-variant peer-checked:text-primary">qr_code_scanner</span>
+<span class="font-label-sm text-label-sm text-center">VNPay</span>
+</div>
+</label>
+</div>
+<!-- Credit Card Form (Visible by default) -->
+<form class="space-y-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-xs">Cardholder Name</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant/50">person</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface-container-low border border-outline-variant/50 rounded-lg font-body-md text-body-md focus:border-primary focus:ring-2 focus:ring-primary-fixed/50 transition-all outline-none" placeholder="John Doe" type="text"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-xs">Card Number</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant/50">credit_card</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface-container-low border border-outline-variant/50 rounded-lg font-body-md text-body-md focus:border-primary focus:ring-2 focus:ring-primary-fixed/50 transition-all outline-none" placeholder="0000 0000 0000 0000" type="text"/>
+<div class="absolute right-md top-1/2 -translate-y-1/2 flex gap-1">
+<div class="w-8 h-5 bg-surface-variant rounded flex items-center justify-center text-[10px] font-bold text-on-surface-variant">VISA</div>
+<div class="w-8 h-5 bg-surface-variant rounded flex items-center justify-center text-[10px] font-bold text-on-surface-variant">MC</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-xs">Expiry Date</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant/50">calendar_month</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface-container-low border border-outline-variant/50 rounded-lg font-body-md text-body-md focus:border-primary focus:ring-2 focus:ring-primary-fixed/50 transition-all outline-none" placeholder="MM/YY" type="text"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-xs">CVC</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant/50">lock</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface-container-low border border-outline-variant/50 rounded-lg font-body-md text-body-md focus:border-primary focus:ring-2 focus:ring-primary-fixed/50 transition-all outline-none" placeholder="123" type="text"/>
+</div>
+</div>
+</div>
+<div class="pt-lg mt-lg border-t border-outline-variant/30">
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md">By completing this purchase you agree to our <a class="text-primary hover:underline" href="#">Terms of Service</a>.</p>
+<button class="w-full bg-[#F59E0B] text-white font-headline-sm text-headline-sm py-md rounded-lg shadow-sm hover:bg-amber-600 transition-colors flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined">lock_open</span>
+                                Complete Payment - $149.00
+                            </button>
+</div>
+</form>
+</section>
+</div>
+</div>
+</main>
+<!-- Footer: Simplified for checkout -->
+<footer class="bg-surface-dim dark:bg-on-background border-t border-outline-variant dark:border-outline py-lg mt-auto">
+<div class="w-full px-gutter max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="font-label-sm text-label-sm text-on-surface-variant">
+                © 2024 EduPrecision Academy. All Rights Reserved.
+            </div>
+<div class="flex gap-md font-label-sm text-label-sm text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms</a>
+<a class="hover:text-primary transition-colors" href="#">Support</a>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Department Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-container": "#e9f0ff",
+                      "surface-bright": "#f7f9fb",
+                      "on-surface": "#191c1e",
+                      "on-error-container": "#93000a",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "on-background": "#191c1e",
+                      "tertiary": "#46566c",
+                      "inverse-primary": "#b4c5ff",
+                      "error": "#ba1a1a",
+                      "surface-container": "#eceef0",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "on-secondary-container": "#5c647a",
+                      "primary-container": "#2563eb",
+                      "surface-tint": "#0053db",
+                      "surface-dim": "#d8dadc",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "on-primary-container": "#eeefff",
+                      "tertiary-fixed-dim": "#b7c8e1",
+                      "on-surface-variant": "#434655",
+                      "secondary-fixed": "#dae2fd",
+                      "on-primary-fixed": "#00174b",
+                      "inverse-surface": "#2d3133",
+                      "outline": "#737686",
+                      "on-secondary-fixed": "#131b2e",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "on-tertiary-fixed": "#0b1c30",
+                      "on-tertiary": "#ffffff",
+                      "surface-variant": "#e0e3e5",
+                      "tertiary-container": "#5e6e85",
+                      "on-tertiary-fixed-variant": "#38485d",
+                      "background": "#f7f9fb",
+                      "secondary-container": "#dae2fd",
+                      "surface-container-low": "#f2f4f6",
+                      "secondary": "#565e74",
+                      "on-error": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "surface": "#f7f9fb",
+                      "surface-container-highest": "#e0e3e5",
+                      "primary-fixed": "#dbe1ff",
+                      "tertiary-fixed": "#d3e4fe",
+                      "on-primary": "#ffffff",
+                      "primary": "#004ac6",
+                      "surface-container-high": "#e6e8ea",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "outline-variant": "#c3c6d7",
+                      "inverse-on-surface": "#eff1f3"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter-desktop": "32px",
+                      "base": "4px",
+                      "content-max-reading": "720px",
+                      "section-gap": "80px",
+                      "gutter-mobile": "16px",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "editorial-body": ["Inter"],
+                      "display-lg-mobile": ["Inter"],
+                      "meta-sm": ["Inter"],
+                      "label-caps": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "body-standard": ["Inter"],
+                      "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                      "editorial-body": ["18px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                      "display-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "meta-sm": ["14px", {"lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-standard": ["16px", {"lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400"}],
+                      "headline-md": ["30px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+      </script>
+<style>
+          .hide-scrollbar::-webkit-scrollbar {
+              display: none;
+          }
+          .hide-scrollbar {
+              -ms-overflow-style: none;
+              scrollbar-width: none;
+          }
+      </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-standard md:hidden pb-24">
+<!-- Top App Bar -->
+<header class="bg-surface sticky top-0 z-50 px-4 h-16 flex items-center justify-between border-b border-outline-variant/30">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="business_center">business_center</span>
+<h1 class="font-headline-md text-xl font-bold tracking-tight text-primary">Departmental Analysis</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+</header>
+<main class="p-4 space-y-6">
+<!-- Key Metrics Scroller -->
+<section>
+<div class="flex gap-4 overflow-x-auto hide-scrollbar pb-2 snap-x">
+<div class="snap-center shrink-0 w-40 bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/50 shadow-[0px_4px_20px_rgba(0,0,0,0.04)]">
+<p class="font-meta-sm text-on-surface-variant mb-1">Top Dept</p>
+<p class="font-body-standard font-bold text-primary">Computer Sci</p>
+<div class="flex items-center gap-1 mt-2 text-primary-container text-sm">
+<span class="material-symbols-outlined text-[16px]" data-icon="trending_up">trending_up</span>
+<span>+12%</span>
+</div>
+</div>
+<div class="snap-center shrink-0 w-40 bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/50 shadow-[0px_4px_20px_rgba(0,0,0,0.04)]">
+<p class="font-meta-sm text-on-surface-variant mb-1">Avg Rating</p>
+<p class="font-body-standard font-bold text-on-surface">4.8/5.0</p>
+<div class="flex items-center gap-1 mt-2 text-secondary text-sm">
+<span class="material-symbols-outlined text-[16px]" data-icon="star_rate">star_rate</span>
+<span>Stable</span>
+</div>
+</div>
+<div class="snap-center shrink-0 w-40 bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/50 shadow-[0px_4px_20px_rgba(0,0,0,0.04)]">
+<p class="font-meta-sm text-on-surface-variant mb-1">Total Faculty</p>
+<p class="font-body-standard font-bold text-on-surface">1,245</p>
+<div class="flex items-center gap-1 mt-2 text-primary-container text-sm">
+<span class="material-symbols-outlined text-[16px]" data-icon="trending_up">trending_up</span>
+<span>+5%</span>
+</div>
+</div>
+<div class="snap-center shrink-0 w-40 bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/50 shadow-[0px_4px_20px_rgba(0,0,0,0.04)]">
+<p class="font-meta-sm text-on-surface-variant mb-1">Active Depts</p>
+<p class="font-body-standard font-bold text-on-surface">24</p>
+<div class="flex items-center gap-1 mt-2 text-outline text-sm">
+<span class="material-symbols-outlined text-[16px]" data-icon="horizontal_rule">horizontal_rule</span>
+<span>0%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Charts Section (Simplified HTML Representation) -->
+<section class="space-y-4">
+<h2 class="font-headline-md text-lg text-on-surface">Enrollment Comparisons</h2>
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/50 shadow-[0px_4px_20px_rgba(0,0,0,0.04)]">
+<!-- Bar Chart Placeholder -->
+<div class="h-48 flex items-end gap-2 justify-between mt-4">
+<div class="w-full bg-surface-container rounded-t flex flex-col justify-end">
+<div class="bg-primary w-full rounded-t" style="height: 90%;"></div>
+</div>
+<div class="w-full bg-surface-container rounded-t flex flex-col justify-end">
+<div class="bg-secondary w-full rounded-t" style="height: 70%;"></div>
+</div>
+<div class="w-full bg-surface-container rounded-t flex flex-col justify-end">
+<div class="bg-tertiary w-full rounded-t" style="height: 50%;"></div>
+</div>
+<div class="w-full bg-surface-container rounded-t flex flex-col justify-end">
+<div class="bg-outline-variant w-full rounded-t" style="height: 80%;"></div>
+</div>
+<div class="w-full bg-surface-container rounded-t flex flex-col justify-end">
+<div class="bg-secondary-container w-full rounded-t" style="height: 60%;"></div>
+</div>
+</div>
+<div class="flex justify-between mt-2 font-label-caps text-on-surface-variant">
+<span class="w-full text-center">CS</span>
+<span class="w-full text-center">BUS</span>
+<span class="w-full text-center">HUM</span>
+<span class="w-full text-center">NAT</span>
+<span class="w-full text-center">ART</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/50 shadow-[0px_4px_20px_rgba(0,0,0,0.04)] mt-4">
+<h3 class="font-body-standard font-bold text-on-surface mb-4">Revenue Distribution</h3>
+<div class="flex items-center justify-between">
+<!-- Circular Chart Placeholder (CSS based) -->
+<div class="relative w-24 h-24 rounded-full bg-surface-container conic-gradient-placeholder" style="background: conic-gradient(var(--tw-colors-primary) 0% 40%, var(--tw-colors-secondary) 40% 70%, var(--tw-colors-tertiary) 70% 90%, var(--tw-colors-outline-variant) 90% 100%);">
+<div class="absolute inset-2 bg-surface-container-lowest rounded-full"></div>
+</div>
+<div class="flex flex-col gap-2 font-meta-sm text-on-surface-variant">
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-primary"></span> Tuition (40%)</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-secondary"></span> Grants (30%)</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-tertiary"></span> Endowment (20%)</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-outline-variant"></span> Other (10%)</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Departmental Ledger -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-lg text-on-surface">Departmental Ledger</h2>
+<button class="text-primary font-meta-sm hover:underline">View All</button>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Ledger Item 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/50 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="Avatar" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a middle-aged male academic in a modern office setting. He is wearing a tailored navy suit and has a warm, confident expression. The lighting is bright and high-key, creating a clean, modern corporate feel that aligns with an institutional portal aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtbOpmBedJaKbQZzJwQ06FEiKjI-DHZX6A3UaEddVamAKJhHeZBzjBx1DMyooet9LuOQTtknCoqLysxPtdxWak8LDd8rFtnWlkYTv0bWIAyhxD4Ksa5fs6Dis4OaOIvayk_ErdzJBV8Ck1hCipTRe--3I8scSvdQkTbwMbuodcDluznNdJaWKF47vM5fxUugvj0lv7FtMczft2JGvsxc0BMML0JPUdeF4td819Rmnp8dLdDHOufVuWauaScbOgqod7xOaEEbnAmw"/>
+<div>
+<p class="font-body-standard font-bold text-on-surface">Computer Science</p>
+<p class="font-meta-sm text-on-surface-variant">Dr. Alan Turing</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="flex items-center gap-4 pt-2 border-t border-outline-variant/30">
+<div class="flex-1">
+<p class="font-label-caps text-on-surface-variant">Students</p>
+<p class="font-body-standard font-semibold">2,450</p>
+</div>
+<div class="flex-1">
+<p class="font-label-caps text-on-surface-variant">Retention</p>
+<p class="font-body-standard font-semibold text-primary">94%</p>
+</div>
+</div>
+</div>
+<!-- Ledger Item 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/50 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="Avatar" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a senior female executive in a modern university setting. She is wearing a grey blazer over a crisp white blouse. The lighting is soft and professional, evoking a sense of authority and approachability suited for a business department head." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCApCoy_rkWHcRoI-XJhILFtu8SdK7B8RAaVcuSQ0f-YPgKRUi-cAcrQ7If8XspL7mpEhRaHgSUJcXgF-EEBxuX7deqwbJmxYZ_jPfYb7PP3KkmRb9q83tiFDHKFZoGN-M5yHU2cSOJHZhnZCEKzQQWQpZRHnrE0mj_LblVPWaIssy2synCIuvTfeYdYTRA_B7TtquNFKs2lN7ilH6h3-NyMcZEZ5k2XE6HasoRwW4Vbqqe37i60QfqBZVi6-vKVD4BSqAubcNC7w"/>
+<div>
+<p class="font-body-standard font-bold text-on-surface">Business Admin</p>
+<p class="font-meta-sm text-on-surface-variant">Dr. Mary Barra</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="flex items-center gap-4 pt-2 border-t border-outline-variant/30">
+<div class="flex-1">
+<p class="font-label-caps text-on-surface-variant">Students</p>
+<p class="font-body-standard font-semibold">3,120</p>
+</div>
+<div class="flex-1">
+<p class="font-label-caps text-on-surface-variant">Retention</p>
+<p class="font-body-standard font-semibold text-primary">91%</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Constructed based on Intent) -->
+<nav class="fixed bottom-0 left-0 w-full bg-surface-container-lowest border-t border-outline-variant/30 flex justify-around items-center h-16 pb-safe z-50">
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps text-[10px] mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="description">description</span>
+<span class="font-label-caps text-[10px] mt-1">Reports</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-primary font-bold" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="analytics" data-weight="fill" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-caps text-[10px] mt-1">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="settings">settings</span>
+<span class="font-label-caps text-[10px] mt-1">Settings</span>
+</a>
+</nav>
+</body></html>

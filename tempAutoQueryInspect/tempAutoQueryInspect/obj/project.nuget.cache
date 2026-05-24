@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "dgSpecHash": "CxVUqe9I2mc=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\TUNG\\edu-learning-platform-5s\\tempAutoQueryInspect\\tempAutoQueryInspect\\tempAutoQueryInspect.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\TUNG\\.nuget\\packages\\microsoft.extensions.configuration\\10.0.0\\microsoft.extensions.configuration.10.0.0.nupkg.sha512",
+    "C:\\Users\\TUNG\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\10.0.0\\microsoft.extensions.configuration.abstractions.10.0.0.nupkg.sha512",
+    "C:\\Users\\TUNG\\.nuget\\packages\\microsoft.extensions.configuration.binder\\10.0.0\\microsoft.extensions.configuration.binder.10.0.0.nupkg.sha512",
+    "C:\\Users\\TUNG\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\10.0.0\\microsoft.extensions.dependencyinjection.10.0.0.nupkg.sha512",
+    "C:\\Users\\TUNG\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.0\\microsoft.extensions.dependencyinjection.abstractions.10.0.0.nupkg.sha512",
+    "C:\\Users\\TUNG\\.nuget\\packages\\microsoft.extensions.diagnostics\\10.0.0\\microsoft.extensions.diagnostics.10.0.0.nupkg.sha512",
+    "C:\\Users\\TUNG\\.nuget\\packages\\microsoft.extensions.diagnostics.abstractions\\10.0.0\\microsoft.extensions.diagnostics.abstractions.10.0.0.nupkg.sha512",
+    "C:\\Users\\TUNG\\.nuget\\packages\\microsoft.extensions.http\\10.0.0\\microsoft.extensions.http.10.0.0.nupkg.sha512",
+    "C:\\Users\\TUNG\\.nuget\\packages\\microsoft.extensions.logging\\10.0.0\\microsoft.extensions.logging.10.0.0.nupkg.sha512",
+    "C:\\Users\\TUNG\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\10.0.0\\microsoft.extensions.logging.abstractions.10.0.0.nupkg.sha512",
+    "C:\\Users\\TUNG\\.nuget\\packages\\microsoft.extensions.options\\10.0.0\\microsoft.extensions.options.10.0.0.nupkg.sha512",
+    "C:\\Users\\TUNG\\.nuget\\packages\\microsoft.extensions.options.configurationextensions\\10.0.0\\microsoft.extensions.options.configurationextensions.10.0.0.nupkg.sha512",
+    "C:\\Users\\TUNG\\.nuget\\packages\\microsoft.extensions.primitives\\10.0.0\\microsoft.extensions.primitives.10.0.0.nupkg.sha512",
+    "C:\\Users\\TUNG\\.nuget\\packages\\servicestack\\10.0.6\\servicestack.10.0.6.nupkg.sha512",
+    "C:\\Users\\TUNG\\.nuget\\packages\\servicestack.client\\10.0.6\\servicestack.client.10.0.6.nupkg.sha512",
+    "C:\\Users\\TUNG\\.nuget\\packages\\servicestack.common\\10.0.6\\servicestack.common.10.0.6.nupkg.sha512",
+    "C:\\Users\\TUNG\\.nuget\\packages\\servicestack.interfaces\\10.0.6\\servicestack.interfaces.10.0.6.nupkg.sha512",
+    "C:\\Users\\TUNG\\.nuget\\packages\\servicestack.ormlite\\10.0.6\\servicestack.ormlite.10.0.6.nupkg.sha512",
+    "C:\\Users\\TUNG\\.nuget\\packages\\servicestack.redis\\10.0.6\\servicestack.redis.10.0.6.nupkg.sha512",
+    "C:\\Users\\TUNG\\.nuget\\packages\\servicestack.server\\10.0.6\\servicestack.server.10.0.6.nupkg.sha512",
+    "C:\\Users\\TUNG\\.nuget\\packages\\servicestack.text\\10.0.6\\servicestack.text.10.0.6.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add Academic Credential - EduPrecision</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#0053db",
+                        "surface-container-highest": "#e0e3e5",
+                        "background": "#f7f9fb",
+                        "secondary-fixed": "#dae2fd",
+                        "on-tertiary-container": "#e9f0ff",
+                        "tertiary": "#46566c",
+                        "primary": "#004ac6",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f2f4f6",
+                        "surface": "#f7f9fb",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "on-secondary-container": "#5c647a",
+                        "on-background": "#191c1e",
+                        "surface-bright": "#f7f9fb",
+                        "primary-container": "#2563eb",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#5e6e85",
+                        "outline-variant": "#c3c6d7",
+                        "on-primary-container": "#eeefff",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-variant": "#e0e3e5",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "tertiary-fixed": "#d3e4fe",
+                        "secondary-container": "#dae2fd",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-surface": "#191c1e",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-dim": "#d8dadc",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "secondary": "#565e74",
+                        "on-primary-fixed": "#00174b",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "outline": "#737686",
+                        "inverse-primary": "#b4c5ff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-surface-variant": "#434655",
+                        "surface-container-high": "#e6e8ea",
+                        "inverse-surface": "#2d3133"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "80px",
+                        "gutter-mobile": "16px",
+                        "container-max": "1280px",
+                        "gutter-desktop": "32px",
+                        "base": "4px",
+                        "content-max-reading": "720px"
+                    },
+                    "fontFamily": {
+                        "editorial-body": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "meta-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-standard": ["Inter"]
+                    },
+                    "fontSize": {
+                        "editorial-body": ["18px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["30px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "meta-sm": ["14px", {"lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-standard": ["16px", {"lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-standard text-body-standard antialiased">
+<div class="flex h-screen overflow-hidden">
+<!-- SideNavBar Component -->
+<nav class="hidden md:flex flex-col h-full py-8 px-6 border-r border-outline-variant bg-surface-container-low dark:bg-surface-container-lowest docked left-0 w-64 flex-shrink-0 z-20">
+<div class="flex items-center gap-3 mb-10">
+<span class="font-headline-md text-headline-md text-primary tracking-tight">Credential Manager</span>
+</div>
+<div class="flex items-center gap-4 mb-8 p-3 rounded-lg bg-surface-container-highest">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
+                    DS
+                </div>
+<div>
+<div class="font-bold text-sm text-on-surface">Dr. Smith</div>
+<div class="text-xs text-on-surface-variant">Senior Lead Instructor</div>
+</div>
+</div>
+<button class="mb-8 w-full py-2.5 px-4 bg-primary text-on-primary rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                Add New
+            </button>
+<div class="flex flex-col gap-2 flex-grow">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label-caps text-label-caps tracking-wider">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span class="font-label-caps text-label-caps tracking-wider">My Courses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary dark:text-primary-fixed-dim font-bold transition-all duration-200 ease-in-out bg-secondary-container bg-opacity-30" href="#">
+<span class="material-symbols-outlined text-[20px] fill">verified</span>
+<span class="font-label-caps text-label-caps tracking-wider">Credentials</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span class="font-label-caps text-label-caps tracking-wider">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-caps text-label-caps tracking-wider">Settings</span>
+</a>
+</div>
+<div class="mt-auto pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">contact_support</span>
+<span class="font-label-caps text-label-caps tracking-wider">Help Center</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col h-screen overflow-hidden bg-background">
+<!-- TopNavBar Component (Mobile Only for Navigation, but we need a top bar for desktop context too based on layout) -->
+<header class="flex justify-between items-center w-full px-gutter-desktop h-16 bg-surface dark:bg-surface-dim docked full-width top-0 border-b border-outline-variant dark:border-outline z-10">
+<div class="flex items-center gap-4 md:hidden">
+<button class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-md text-[20px] font-bold text-primary dark:text-primary-fixed-dim">Credential Manager</span>
+</div>
+<!-- Desktop breadcrumbs/context -->
+<div class="hidden md:flex items-center gap-2 text-on-surface-variant font-meta-sm text-meta-sm">
+<a class="hover:text-primary transition-colors" href="#">Credentials</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-on-surface font-semibold">Add Academic Credential</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="md:hidden w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold ml-2">
+                        DS
+                    </div>
+</div>
+</header>
+<!-- Scrollable Content -->
+<main class="flex-1 overflow-y-auto p-gutter-mobile md:p-gutter-desktop">
+<div class="max-w-[800px] mx-auto pb-24"> <!-- Constrained width for form readability -->
+<div class="flex items-center justify-between mb-8">
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">Add Academic Credential</h1>
+<!-- Verification Badge Placeholder -->
+<div class="flex items-center gap-2 px-3 py-1.5 bg-surface-container-highest rounded-full text-on-surface-variant font-meta-sm text-meta-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary">shield</span>
+<span>Pending Review</span>
+</div>
+</div>
+<form class="space-y-section-gap">
+<!-- 1. Basic Information Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 md:p-8 shadow-sm">
+<h2 class="font-body-standard text-[20px] font-semibold text-on-surface mb-6 border-b border-outline-variant pb-2">Basic Information</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="col-span-1 md:col-span-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2" for="credType">Credential Type</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface border border-outline-variant rounded-lg py-3 px-4 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors cursor-pointer" id="credType">
+<option disabled="" selected="" value="">Select credential type...</option>
+<option value="phd">Ph.D.</option>
+<option value="masters">Master's</option>
+<option value="bachelors">Bachelor's</option>
+<option value="cert">Certification</option>
+<option value="award">Award</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<div class="col-span-1">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2" for="qualTitle">Title of Qualification</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg py-3 px-4 text-on-surface placeholder-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" id="qualTitle" placeholder="e.g., Cognitive Psychology" type="text"/>
+</div>
+<div class="col-span-1">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2" for="institution">Awarding Institution</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg py-3 px-4 text-on-surface placeholder-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" id="institution" placeholder="e.g., Stanford University" type="text"/>
+</div>
+</div>
+</section>
+<!-- 2. Achievement Details Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 md:p-8 shadow-sm">
+<h2 class="font-body-standard text-[20px] font-semibold text-on-surface mb-6 border-b border-outline-variant pb-2">Achievement Details</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="col-span-1">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2" for="fieldStudy">Field of Study</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg py-3 px-4 text-on-surface placeholder-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" id="fieldStudy" placeholder="e.g., Psychology" type="text"/>
+</div>
+<div class="col-span-1">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2" for="dateAward">Date of Award/Conferral</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg py-3 px-4 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" id="dateAward" type="month"/>
+</div>
+<div class="col-span-1 md:col-span-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2" for="honors">Grade/Honors <span class="text-tertiary font-normal">(Optional)</span></label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg py-3 px-4 text-on-surface placeholder-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" id="honors" placeholder="e.g., Summa Cum Laude" type="text"/>
+</div>
+</div>
+</section>
+<!-- 3. Verification & Documents Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 md:p-8 shadow-sm">
+<h2 class="font-body-standard text-[20px] font-semibold text-on-surface mb-6 border-b border-outline-variant pb-2">Verification &amp; Documents</h2>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant mb-4">Please upload a scanned copy of your diploma, certificate, or official transcript. Supported formats: PDF, JPG, PNG.</p>
+<!-- Upload Area - Showing a 'file selected' state -->
+<div class="border-2 border-dashed border-outline-variant rounded-lg p-6 bg-surface flex flex-col items-center justify-center relative transition-colors hover:bg-surface-container-highest">
+<!-- File Selected State -->
+<div class="flex items-start gap-4 w-full bg-surface-container-lowest p-4 rounded-lg border border-outline-variant shadow-sm z-10">
+<div class="w-12 h-12 bg-primary-container rounded flex items-center justify-center flex-shrink-0 text-on-primary-container">
+<span class="material-symbols-outlined fill">description</span>
+</div>
+<div class="flex-grow">
+<h4 class="font-semibold text-on-surface font-meta-sm text-meta-sm truncate">Stanford_PhD_Diploma.pdf</h4>
+<p class="text-on-surface-variant font-meta-sm text-[12px] mt-1">2.4 MB • Upload complete</p>
+<!-- Progress bar mockup -->
+<div class="w-full bg-surface-variant h-1 mt-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-full"></div>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors p-1" title="Remove file" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="mt-4 text-center">
+<span class="font-label-caps text-label-caps text-primary cursor-pointer hover:underline">Upload another file</span>
+</div>
+</div>
+</section>
+<!-- 4. Professional Summary Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 md:p-8 shadow-sm">
+<h2 class="font-body-standard text-[20px] font-semibold text-on-surface mb-6 border-b border-outline-variant pb-2">Professional Summary</h2>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2" for="briefDesc">Brief Description</label>
+<p class="font-meta-sm text-[12px] text-on-surface-variant mb-3">Explain how this achievement is relevant to your teaching methodology or subject expertise.</p>
+<textarea class="w-full bg-surface border border-outline-variant rounded-lg py-3 px-4 text-on-surface placeholder-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors resize-y" id="briefDesc" placeholder="This degree focused heavily on..." rows="4"></textarea>
+</section>
+<!-- Actions Sticky Bottom Bar (or bottom of form) -->
+<div class="pt-6 border-t border-outline-variant flex flex-col-reverse md:flex-row justify-end items-center gap-4">
+<button class="w-full md:w-auto px-6 py-3 font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-colors" type="button">
+                                Cancel
+                            </button>
+<button class="w-full md:w-auto px-8 py-3 bg-primary text-on-primary font-bold rounded-lg hover:bg-primary-fixed-dim transition-colors shadow-sm" type="submit">
+                                Save Credential
+                            </button>
+</div>
+</form>
+</div>
+</main>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Course Management - Academic Precision</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#004ac6",
+                      "tertiary-fixed-dim": "#b7c8e1",
+                      "on-surface-variant": "#434655",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed": "#dae2fd",
+                      "inverse-on-surface": "#eff1f3",
+                      "surface-variant": "#e0e3e5",
+                      "on-primary": "#ffffff",
+                      "on-primary-fixed": "#00174b",
+                      "error-container": "#ffdad6",
+                      "tertiary-container": "#5e6e85",
+                      "surface-container-low": "#f2f4f6",
+                      "on-secondary-fixed": "#131b2e",
+                      "on-tertiary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "outline": "#737686",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "surface-container-high": "#e6e8ea",
+                      "error": "#ba1a1a",
+                      "surface": "#f7f9fb",
+                      "surface-tint": "#0053db",
+                      "on-tertiary-container": "#e9f0ff",
+                      "tertiary-fixed": "#d3e4fe",
+                      "on-surface": "#191c1e",
+                      "background": "#f7f9fb",
+                      "tertiary": "#46566c",
+                      "on-background": "#191c1e",
+                      "outline-variant": "#c3c6d7",
+                      "on-primary-container": "#eeefff",
+                      "inverse-primary": "#b4c5ff",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "inverse-surface": "#2d3133",
+                      "on-tertiary-fixed-variant": "#38485d",
+                      "on-secondary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "surface-bright": "#f7f9fb",
+                      "secondary-container": "#dae2fd",
+                      "surface-dim": "#d8dadc",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "on-tertiary-fixed": "#0b1c30",
+                      "secondary": "#565e74",
+                      "primary-container": "#2563eb",
+                      "on-secondary-container": "#5c647a",
+                      "primary-fixed": "#dbe1ff",
+                      "surface-container-highest": "#e0e3e5",
+                      "surface-container": "#eceef0"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter-mobile": "16px",
+                      "gutter-desktop": "32px",
+                      "section-gap": "80px",
+                      "content-max-reading": "720px",
+                      "container-max": "1280px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "meta-sm": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "display-lg-mobile": [
+                              "Inter"
+                      ],
+                      "body-standard": [
+                              "Inter"
+                      ],
+                      "editorial-body": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "meta-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "30px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-standard": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "editorial-body": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background h-full font-body-standard text-body-standard antialiased flex flex-col md:flex-row">
+<!-- Mobile TopNav (from JSON rules, top destinations use TopNav on web, but this is a dashboard context. Adapting based on shared components provided, though SideNav is specified as "Consistent sidebar"). -->
+<!-- Applying the SideNav structure as requested in the prompt: "Layout: Consistent sidebar as the overview." -->
+<aside class="hidden lg:flex flex-col p-6 gap-4 h-screen w-64 sticky top-0 bg-surface-container-low dark:bg-on-secondary-fixed-variant border-r border-outline-variant">
+<div class="mb-8">
+<h1 class="text-label-caps font-label-caps text-on-surface-variant mb-2">Academic Precision</h1>
+<h2 class="text-headline-md font-headline-md font-bold text-primary tracking-tight">Admin</h2>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<!-- Using intent mapping from JSON logic: This is Course Management, mapping to a generic admin nav for context, using provided tab labels as a structural guide but adapting to the requested admin context as the JSON labels were filter-focused. 
+                 Wait, the JSON specifically mandates: "PROHIBITION (Content): You are strictly forbidden from altering labels, strings, product names, or icon names. If the JSON says icons: ["pool"], the HTML must use "pool". Do not simplify or translate icons." 
+                 So I MUST use the exact labels and icons provided in the SideNavBar JSON, even if it feels odd for an admin panel. The prompt says "Consistent sidebar as the overview" but the provided SideNavBar JSON is for Filters. I must follow the JSON source of truth. -->
+<div class="text-label-caps font-label-caps text-on-surface-variant mb-2 mt-4 px-3">Filters</div>
+<p class="text-meta-sm font-meta-sm text-secondary mb-4 px-3">Refine your search</p>
+<a class="flex items-center gap-3 px-3 py-2 text-primary dark:text-inverse-primary font-bold bg-surface-bright dark:bg-surface-variant rounded-lg scale-[0.99] duration-200 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">category</span>
+<span class="text-meta-sm font-meta-sm">Category</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-meta-sm font-meta-sm">Price</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-meta-sm font-meta-sm">Level</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">star</span>
+<span class="text-meta-sm font-meta-sm">Rating</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span class="text-meta-sm font-meta-sm">Duration</span>
+</a>
+</nav>
+<div class="mt-auto">
+<button class="w-full bg-primary-container text-on-primary py-2 px-4 rounded-lg font-body-standard font-bold text-body-standard hover:bg-primary transition-colors">Apply Filters</button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col min-h-screen relative overflow-y-auto bg-background">
+<!-- Mobile Header (Visible only on small screens to replace sidebar context) -->
+<header class="lg:hidden bg-surface-container-lowest border-b border-outline-variant p-4 flex justify-between items-center sticky top-0 z-30">
+<h2 class="text-headline-md font-headline-md font-bold text-primary tracking-tight">Admin</h2>
+<button class="text-on-surface-variant p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<div class="p-gutter-mobile md:p-gutter-desktop max-w-container-max mx-auto w-full flex-1 flex flex-col gap-8 pb-32">
+<!-- Page Header & Summary -->
+<section class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mt-8">
+<div>
+<h1 class="text-display-lg-mobile md:text-display-lg font-display-lg-mobile md:font-display-lg text-on-surface mb-2">Course Management</h1>
+<p class="text-editorial-body font-editorial-body text-secondary max-w-content-max-reading">Review submissions, manage active content, and organize global academic categories.</p>
+</div>
+<!-- Summary Metrics (Bento style) -->
+<div class="flex gap-4">
+<div class="bg-surface-container-lowest rounded-xl border border-surface-variant p-4 flex flex-col min-w-[120px] shadow-sm">
+<span class="text-headline-md font-headline-md text-error">12</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant mt-1">Pending Approval</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-surface-variant p-4 flex flex-col min-w-[120px] shadow-sm">
+<span class="text-headline-md font-headline-md text-primary">3,492</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant mt-1">Live</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-surface-variant p-4 flex flex-col min-w-[120px] shadow-sm">
+<span class="text-headline-md font-headline-md text-secondary">84</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant mt-1">Draft</span>
+</div>
+</div>
+</section>
+<!-- Moderation Queue -->
+<section class="flex flex-col gap-6 mt-8">
+<div class="flex items-center justify-between border-b border-outline-variant pb-2">
+<h2 class="text-headline-md font-headline-md text-on-surface">Moderation Queue</h2>
+<button class="text-meta-sm font-meta-sm text-primary hover:underline flex items-center gap-1">
+                        View All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+<!-- Queue Card 1 -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-4 flex flex-col sm:flex-row gap-6 shadow-sm hover:shadow-md transition-shadow">
+<div class="w-full sm:w-48 h-32 rounded-lg bg-surface-container overflow-hidden flex-shrink-0 relative">
+<img alt="Course Thumbnail" class="w-full h-full object-cover" data-alt="A brightly lit, modern university lecture hall with rows of empty wooden desks facing a large whiteboard. Sunlight streams through large windows, casting long shadows across the polished concrete floor. The aesthetic is academic, clean, and highly structured, emphasizing a focused learning environment in a light-mode color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgFMkokTJygtJbZhQhfQY0q_OC1i8DmTOmFVlxJ5Yk1nKeQN35fyGDzb-lTGeVa5WSsUep3Q9hTcbWmwML6UhdCyfjdqJyW0539jmhpo_5kqGbwVuLMEVwXe_QbRF0p4fqEJtcDrpPLs6QH2zKhVJxiPZP8tRpCv8yq0RHO8rDeTHTp23RWU8vnvQ5KyUsosajJ-zqlx_vDLM7coCjI_jwySiAKEVw_BkKPTtoSC7FogJgvfXMZLMS_Ghf6SHdjPpgvFX7-UPA5Q"/>
+<div class="absolute top-2 left-2 bg-error-container text-on-error-container text-label-caps font-label-caps px-2 py-1 rounded">Action Required</div>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h3 class="text-body-standard font-body-standard font-bold text-on-surface mb-1">Advanced Statistical Methods in Bioinformatics</h3>
+<div class="flex items-center gap-2 mb-3">
+<div class="w-6 h-6 rounded-full bg-surface-variant overflow-hidden">
+<img alt="Instructor" class="w-full h-full object-cover" data-alt="A professional headshot of a female academic in her early 40s wearing a structured navy blazer. She is smiling softly against a plain, light grey background. The lighting is soft and flattering, typical of high-end corporate or university faculty portraits." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAm1zOpDVUTOstaezBS6CEZ_DjH15Eiyc4ZsZeb6nnYKivilCq-n8k43wy9XpJPRamZsKSdgkWwTFlnMkzl6KmSJbKZOwdzShRx-Az6jDoynBPfshqQOsIj2ahu9IE6gbg5JH57OhGbTAQIOySMZZn81G_UWWEOjgbcT-6G_ljmTGulGh4W4BRtv4cvvOlnV1M4muo33NcNFjNK-hsvOyIeo1s76enZWTexwo-I4vYYw4mXwIA7ePFGUtf9Rl0vBu_CARS8hLAJSQ"/>
+</div>
+<span class="text-meta-sm font-meta-sm text-secondary">Dr. Sarah Jenkins</span>
+<span class="text-meta-sm font-meta-sm text-outline-variant mx-1">•</span>
+<span class="text-meta-sm font-meta-sm text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_today</span> Submitted 2 hrs ago</span>
+</div>
+<p class="text-meta-sm font-meta-sm text-on-surface-variant line-clamp-2">This course covers advanced algorithms for sequence analysis, phylogenetics, and structural bioinformatics, focusing on practical implementation in R and Python.</p>
+</div>
+<div class="flex gap-2 mt-4 pt-4 border-t border-outline-variant/30">
+<button class="flex-1 bg-surface-container-low hover:bg-surface-container text-on-surface py-1.5 px-3 rounded-lg text-meta-sm font-meta-sm font-medium transition-colors border border-outline-variant">Preview</button>
+<button class="flex-1 bg-primary text-on-primary py-1.5 px-3 rounded-lg text-meta-sm font-meta-sm font-medium hover:bg-primary-fixed-variant transition-colors">Approve</button>
+<button class="flex-1 bg-error-container text-on-error-container py-1.5 px-3 rounded-lg text-meta-sm font-meta-sm font-medium hover:bg-error hover:text-on-error transition-colors">Reject</button>
+<button class="p-1.5 rounded-lg border border-outline-variant text-secondary hover:bg-surface-container transition-colors" title="Leave Feedback">
+<span class="material-symbols-outlined">chat</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Queue Card 2 -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-4 flex flex-col sm:flex-row gap-6 shadow-sm hover:shadow-md transition-shadow">
+<div class="w-full sm:w-48 h-32 rounded-lg bg-surface-container overflow-hidden flex-shrink-0 relative">
+<img alt="Course Thumbnail" class="w-full h-full object-cover" data-alt="A detailed close-up of a data visualization chart on a computer monitor, showing complex line graphs and bar charts in shades of blue and grey. The background is slightly blurred, emphasizing the sharp, crisp lines of the data. The overall mood is analytical, precise, and professional, fitting a high-tech academic setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy5lhZ515qtpBhhGZQIaZvLg8VZa8vwqhcVamwZiyhagOQSFMWpE3SXLxt7GEJLTEQp5wfaxOB1Y1x8eNC9TQYBNlohxvG6VT2XUHZwrB3ZgzxWZli-5UT0lnUwcCmuIMZuoDGsJya8Tuq6S2dZ0RBoCEmZda51y8cDtveJOFBDEekE-Fo3cumouImCiGHJo42FXPQNftdqQyPhc9kcNuJEgcEf0AVosnGTEn_cuBTAa_AFPRQNF-wpkCk_4G6-LuQda2qKyLwDg"/>
+<div class="absolute top-2 left-2 bg-tertiary-container text-on-tertiary px-2 py-1 rounded text-label-caps font-label-caps">In Review</div>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h3 class="text-body-standard font-body-standard font-bold text-on-surface mb-1">Macroeconomic Policy Analysis</h3>
+<div class="flex items-center gap-2 mb-3">
+<div class="w-6 h-6 rounded-full bg-surface-variant overflow-hidden">
+<img alt="Instructor" class="w-full h-full object-cover" data-alt="A professional headshot of a male academic in his 50s wearing glasses and a light blue button-down shirt. The background is a softly out-of-focus bookshelf filled with academic texts. The lighting is warm yet professional, conveying authority and approachability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3d1PRXh84t9oxEzpFJxHYcGGn9WstQN8dxSa5lRjUQZi3Sn7clzMhuKBbmUvzLtRHs_C9_3HSjfRvwBeDNoo6E46Xs-EUReBiPcGgPl64SV7ZfHD98ST9Xu08XO5ZU3UMws3h5YlNGhDNFU1spv6lgIOFJdkEkG-3hBFpMEPQ4KCKKSFXik6v5gaFP0PC50wr2-ZtQP9MOnKqz7zl7nG1g6L3E-t66jcEBCz6Kl5_khf4bygiP6UR0Nv3VS81NlP_4ApjsPH2qQ"/>
+</div>
+<span class="text-meta-sm font-meta-sm text-secondary">Prof. Marcus Chen</span>
+<span class="text-meta-sm font-meta-sm text-outline-variant mx-1">•</span>
+<span class="text-meta-sm font-meta-sm text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_today</span> Submitted 5 hrs ago</span>
+</div>
+<p class="text-meta-sm font-meta-sm text-on-surface-variant line-clamp-2">An in-depth look at fiscal and monetary policy impacts on global markets, utilizing real-world case studies from the past decade.</p>
+</div>
+<div class="flex gap-2 mt-4 pt-4 border-t border-outline-variant/30">
+<button class="flex-1 bg-surface-container-low hover:bg-surface-container text-on-surface py-1.5 px-3 rounded-lg text-meta-sm font-meta-sm font-medium transition-colors border border-outline-variant">Preview</button>
+<button class="flex-1 bg-primary text-on-primary py-1.5 px-3 rounded-lg text-meta-sm font-meta-sm font-medium hover:bg-primary-fixed-variant transition-colors">Approve</button>
+<button class="flex-1 bg-error-container text-on-error-container py-1.5 px-3 rounded-lg text-meta-sm font-meta-sm font-medium hover:bg-error hover:text-on-error transition-colors">Reject</button>
+<button class="p-1.5 rounded-lg border border-outline-variant text-secondary hover:bg-surface-container transition-colors" title="Leave Feedback">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Global Categories Management (Bento Grid approach) -->
+<section class="flex flex-col gap-6 mt-12 mb-12">
+<div class="flex items-center justify-between border-b border-outline-variant pb-2">
+<h2 class="text-headline-md font-headline-md text-on-surface">Global Categories</h2>
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface py-2 px-4 rounded-lg text-meta-sm font-meta-sm font-medium hover:bg-surface-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span> Add Category
+                    </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Category Bento Cell -->
+<div class="bg-surface-muted bg-[#f1f5f9] rounded-xl p-5 border border-surface-variant flex flex-col h-full hover:bg-surface-container-lowest hover:shadow-sm transition-all cursor-pointer group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest border border-outline-variant flex items-center justify-center mb-4 text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">science</span>
+</div>
+<h3 class="text-body-standard font-body-standard font-semibold text-on-surface mb-1">Natural Sciences</h3>
+<p class="text-meta-sm font-meta-sm text-secondary mb-4 flex-1">Physics, Chemistry, Biology, Earth Sciences</p>
+<div class="flex items-center justify-between mt-auto pt-3 border-t border-outline-variant/50">
+<span class="text-label-caps font-label-caps text-on-surface-variant bg-surface-container px-2 py-1 rounded">420 Courses</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary">edit</span>
+</div>
+</div>
+<!-- Category Bento Cell -->
+<div class="bg-surface-muted bg-[#f1f5f9] rounded-xl p-5 border border-surface-variant flex flex-col h-full hover:bg-surface-container-lowest hover:shadow-sm transition-all cursor-pointer group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest border border-outline-variant flex items-center justify-center mb-4 text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">computer</span>
+</div>
+<h3 class="text-body-standard font-body-standard font-semibold text-on-surface mb-1">Computer Science</h3>
+<p class="text-meta-sm font-meta-sm text-secondary mb-4 flex-1">Algorithms, AI, Software Engineering</p>
+<div class="flex items-center justify-between mt-auto pt-3 border-t border-outline-variant/50">
+<span class="text-label-caps font-label-caps text-on-surface-variant bg-surface-container px-2 py-1 rounded">850 Courses</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary">edit</span>
+</div>
+</div>
+<!-- Category Bento Cell -->
+<div class="bg-surface-muted bg-[#f1f5f9] rounded-xl p-5 border border-surface-variant flex flex-col h-full hover:bg-surface-container-lowest hover:shadow-sm transition-all cursor-pointer group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest border border-outline-variant flex items-center justify-center mb-4 text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">account_balance</span>
+</div>
+<h3 class="text-body-standard font-body-standard font-semibold text-on-surface mb-1">Humanities</h3>
+<p class="text-meta-sm font-meta-sm text-secondary mb-4 flex-1">History, Philosophy, Literature, Arts</p>
+<div class="flex items-center justify-between mt-auto pt-3 border-t border-outline-variant/50">
+<span class="text-label-caps font-label-caps text-on-surface-variant bg-surface-container px-2 py-1 rounded">312 Courses</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary">edit</span>
+</div>
+</div>
+<!-- Category Bento Cell -->
+<div class="bg-surface-muted bg-[#f1f5f9] rounded-xl p-5 border border-surface-variant flex flex-col h-full hover:bg-surface-container-lowest hover:shadow-sm transition-all cursor-pointer group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest border border-outline-variant flex items-center justify-center mb-4 text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<h3 class="text-body-standard font-body-standard font-semibold text-on-surface mb-1">Economics &amp; Business</h3>
+<p class="text-meta-sm font-meta-sm text-secondary mb-4 flex-1">Macro/Micro, Finance, Management</p>
+<div class="flex items-center justify-between mt-auto pt-3 border-t border-outline-variant/50">
+<span class="text-label-caps font-label-caps text-on-surface-variant bg-surface-container px-2 py-1 rounded">560 Courses</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary">edit</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

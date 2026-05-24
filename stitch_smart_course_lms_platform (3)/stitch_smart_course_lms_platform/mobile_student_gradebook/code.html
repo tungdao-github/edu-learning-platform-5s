@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduPrecision - Student Gradebook</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "background": "#f7f9fb",
+                        "surface-tint": "#0053db",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "inverse-on-surface": "#eff1f3",
+                        "primary-fixed": "#dbe1ff",
+                        "on-tertiary-container": "#e9f0ff",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "surface-container-low": "#f2f4f6",
+                        "primary-container": "#2563eb",
+                        "tertiary-container": "#5e6e85",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "surface": "#f7f9fb",
+                        "outline": "#737686",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "outline-variant": "#c3c6d7",
+                        "tertiary": "#46566c",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "surface-variant": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "secondary": "#565e74",
+                        "on-primary-container": "#eeefff",
+                        "surface-dim": "#d8dadc",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-background": "#191c1e",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#434655",
+                        "secondary-fixed": "#dae2fd",
+                        "inverse-primary": "#b4c5ff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#5c647a",
+                        "inverse-surface": "#2d3133",
+                        "secondary-container": "#dae2fd",
+                        "primary": "#004ac6",
+                        "tertiary-fixed": "#d3e4fe",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-container-high": "#e6e8ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter-desktop": "32px",
+                        "content-max-reading": "720px",
+                        "container-max": "1280px",
+                        "base": "4px",
+                        "gutter-mobile": "16px",
+                        "section-gap": "80px"
+                    },
+                    "fontFamily": {
+                        "body-standard": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "editorial-body": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "meta-sm": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-standard": ["16px", { "lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "editorial-body": ["18px", { "lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "meta-sm": ["14px", { "lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "headline-md": ["30px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-standard text-body-standard md:hidden">
+<!-- TopAppBar -->
+<header class="bg-surface text-primary w-full top-0 sticky border-b border-outline-variant transition-colors duration-200 flex items-center justify-between px-gutter-mobile h-16 w-full z-40">
+<button class="text-on-surface-variant hover:bg-surface-container transition-colors duration-200 rounded-full p-2 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="font-headline-md text-headline-md-mobile font-bold text-primary">EduPrecision</div>
+<button class="text-on-surface-variant hover:bg-surface-container transition-colors duration-200 rounded-full p-2 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-gutter-mobile py-6 pb-24">
+<!-- Header & Course Selector -->
+<section class="mb-6">
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-on-surface mb-2">Student Gradebook</h1>
+<div class="relative mt-4">
+<select class="block w-full appearance-none bg-surface-container-lowest border border-outline-variant text-on-surface py-3 px-4 pr-8 rounded-lg leading-tight focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-standard text-body-standard">
+<option>Neural Networks &amp; Deep Learning</option>
+<option>Advanced Machine Learning</option>
+<option>Data Structures 101</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+</section>
+<!-- Search & Filters -->
+<section class="mb-8">
+<div class="relative mb-4">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-outline">
+<span class="material-symbols-outlined text-xl">search</span>
+</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface py-3 pl-10 pr-4 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-standard text-body-standard placeholder-outline" placeholder="Search students..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-primary text-on-primary font-label-caps text-label-caps border border-transparent">All</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-lowest text-secondary border border-outline-variant hover:bg-surface-container-low font-label-caps text-label-caps transition-colors">Passing</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-lowest text-secondary border border-outline-variant hover:bg-surface-container-low font-label-caps text-label-caps transition-colors">At Risk</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-lowest text-secondary border border-outline-variant hover:bg-surface-container-low font-label-caps text-label-caps transition-colors">Excelling</button>
+</div>
+</section>
+<!-- Student List -->
+<section class="flex flex-col gap-4">
+<!-- Student Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="Avatar of Sarah Jenkins" class="w-12 h-12 rounded-full object-cover" data-alt="A professional headshot of a young female student, brightly lit against a neutral modern academic background. The image adheres to the crisp, clean aesthetic of the EduPrecision platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBComNrWCNCafb7f3fHKm8rvUJddskTEfjbWDYBZBXGWkCmYy64xKpv3VPk_4_kXfjd4QBSop2t9tx3ARJPWbxk6qYBIAvyelzpYgWKLRo2-3MI_HZgZ2HmYhli1XCFD5KNNo4G-1Ep5M6Rl-5PSAK_3HxiJvYiT4ZQ7ofJsVdMyapvXrxMabtYzc3fySGf_PS2lONt4UB-SjzNpKIxezSBiDojMSz8dbJzkfFpzKKCINGIGR1UNyRG59NFste3uu8MA-Wua6t-8Q"/>
+<div>
+<h3 class="font-body-standard text-body-standard font-bold text-on-surface">Sarah Jenkins</h3>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant">ID: 098421</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<span class="block font-headline-md text-headline-md-mobile text-primary">94%</span>
+</div>
+<button class="text-on-surface-variant p-1 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Expanded Area -->
+<div class="bg-surface-container-low px-4 py-3 border-t border-outline-variant flex flex-col gap-2">
+<div class="flex justify-between items-center font-meta-sm text-meta-sm">
+<span class="text-on-surface-variant">Midterm Exam</span>
+<span class="text-on-surface font-semibold">96%</span>
+</div>
+<div class="flex justify-between items-center font-meta-sm text-meta-sm">
+<span class="text-on-surface-variant">Project 1</span>
+<span class="text-on-surface font-semibold">92%</span>
+</div>
+<button class="mt-2 w-full py-2 text-primary font-label-caps text-label-caps flex items-center justify-center gap-1 hover:bg-surface-container transition-colors rounded">
+                        View Full Details <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Student Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-bold text-lg">MJ</div>
+<div>
+<h3 class="font-body-standard text-body-standard font-bold text-on-surface">Marcus Johnson</h3>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant">ID: 098422</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<span class="block font-headline-md text-headline-md-mobile text-error">68%</span>
+</div>
+<button class="text-on-surface-variant p-1 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Student Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="Avatar of David Chen" class="w-12 h-12 rounded-full object-cover" data-alt="A professional headshot of a young male student, brightly lit against a neutral modern academic background. The image adheres to the crisp, clean aesthetic of the EduPrecision platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4U46V8gSq7AiU6KNCyw9JEJy7bh03AGWxSVgCOvz2DgrYAjZ6dPNYnkOVX9YCAX6yMtoShuheO54j2IFmi8iEJNi98PzvTXePd1jnG-Ckl1WY8nNlrQ-97N8lwHrnrBbkC4-BltBcOS37598KComjL1aTnE5mkNxeQf2dEljj5evG1OK0l0qrv-8IaeZGPCg-jMS744o2IwM1WGT8E_J3MqlptIwoHMb7etBQaGAuIOSZVmZv4C7PR8GcdVv3QOYmJbpxsJ9UlQ"/>
+<div>
+<h3 class="font-body-standard text-body-standard font-bold text-on-surface">David Chen</h3>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant">ID: 098425</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<span class="block font-headline-md text-headline-md-mobile text-primary">88%</span>
+</div>
+<button class="text-on-surface-variant p-1 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 bg-surface z-50 border-t border-outline-variant transition-transform duration-150">
+<a class="flex flex-col items-center justify-center text-secondary px-3 py-1 hover:text-primary active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary px-3 py-1 hover:text-primary active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="menu_book">menu_book</span>
+<span class="font-label-caps text-label-caps">Courses</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary px-3 py-1 hover:text-primary active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="quiz">quiz</span>
+<span class="font-label-caps text-label-caps">Quizzes</span>
+</a>
+<!-- Active Tab -->
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/10 rounded-xl px-3 py-1 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-label-caps text-label-caps">Instructor</span>
+</a>
+</nav>
+<style>
+        /* Hide scrollbar for horizontal scroll areas but allow scrolling */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</body></html>

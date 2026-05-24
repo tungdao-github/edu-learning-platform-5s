@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Course Performance Dashboard</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config from Guidelines -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#dae2fd",
+                    "inverse-surface": "#2d3133",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#5c647a",
+                    "secondary-fixed": "#dae2fd",
+                    "inverse-primary": "#b4c5ff",
+                    "on-surface-variant": "#434655",
+                    "surface-container-high": "#e6e8ea",
+                    "tertiary-fixed": "#d3e4fe",
+                    "on-secondary-fixed": "#131b2e",
+                    "primary": "#004ac6",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-background": "#191c1e",
+                    "surface-dim": "#d8dadc",
+                    "on-primary-container": "#eeefff",
+                    "surface-variant": "#e0e3e5",
+                    "surface-bright": "#f7f9fb",
+                    "secondary": "#565e74",
+                    "surface-container": "#eceef0",
+                    "on-tertiary-fixed": "#0b1c30",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface": "#f7f9fb",
+                    "outline": "#737686",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#191c1e",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#46566c",
+                    "on-primary-fixed": "#00174b",
+                    "outline-variant": "#c3c6d7",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "inverse-on-surface": "#eff1f3",
+                    "surface-tint": "#0053db",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "background": "#f7f9fb",
+                    "error-container": "#ffdad6",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#b7c8e1",
+                    "surface-container-highest": "#e0e3e5",
+                    "tertiary-container": "#5e6e85",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "primary-container": "#2563eb",
+                    "on-tertiary-container": "#e9f0ff",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "primary-fixed": "#dbe1ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "80px",
+                    "gutter-mobile": "16px",
+                    "gutter-desktop": "32px",
+                    "content-max-reading": "720px",
+                    "container-max": "1280px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter", "sans-serif"],
+                    "meta-sm": ["Inter", "sans-serif"],
+                    "display-lg-mobile": ["Inter", "sans-serif"],
+                    "display-lg": ["Inter", "sans-serif"],
+                    "label-caps": ["Inter", "sans-serif"],
+                    "editorial-body": ["Inter", "sans-serif"],
+                    "body-standard": ["Inter", "sans-serif"]
+            },
+            "fontSize": {
+                    "headline-md": ["30px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "meta-sm": ["14px", {"lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "editorial-body": ["18px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "body-standard": ["16px", {"lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .glass-card {
+                @apply bg-surface-container-lowest shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border border-surface-variant rounded-lg;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-standard text-body-standard min-h-screen flex flex-col md:flex-row antialiased">
+<!-- DESKTOP NAVIGATION DRAWER (Shared Component) -->
+<!-- active tab: "Course Overview" (Closest match for Dashboard intent) -->
+<nav class="hidden md:flex flex-col h-full w-80 rounded-r-full fixed inset-y-0 left-0 z-50 bg-surface-container-lowest border-r border-outline-variant shadow-md transition-all duration-200 ease-in-out">
+<div class="p-6">
+<h2 class="font-headline-md text-headline-md text-secondary">Curriculum</h2>
+</div>
+<ul class="flex-1 flex flex-col gap-2 mt-4 font-label-md text-label-md text-primary">
+<!-- Active Tab -->
+<li>
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-full mx-2 px-4 py-3" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+                    Course Overview
+                </a>
+</li>
+<!-- Inactive Tabs -->
+<li>
+<a class="flex items-center gap-3 text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+                    Module 1: Fundamentals
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+                    Module 2: Advanced Theory
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+                    Resources
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                    Settings
+                </a>
+</li>
+</ul>
+</nav>
+<!-- MAIN CONTENT AREA -->
+<div class="flex-1 flex flex-col md:ml-80 min-w-0">
+<!-- TOP APP BAR (Shared Component) -->
+<header class="w-full top-0 sticky flex items-center justify-between px-gutter-mobile h-16 bg-surface text-primary border-b border-outline-variant z-40">
+<button class="md:hidden flex items-center justify-center p-2 text-secondary hover:bg-surface-container-low rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<div class="flex-1 flex justify-center md:justify-start">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Module Progress</h1>
+</div>
+<button class="flex items-center justify-center p-2 text-secondary hover:bg-surface-container-low rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</header>
+<!-- DASHBOARD CANVAS -->
+<main class="flex-1 overflow-y-auto p-gutter-mobile md:p-gutter-desktop pb-24 md:pb-gutter-desktop">
+<div class="max-w-container-max mx-auto space-y-8">
+<!-- Page Header & Filters -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Performance Dashboard</h2>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant">Institutional overview for Fall Term 2024</p>
+</div>
+<div class="flex flex-wrap gap-4">
+<select class="bg-surface-container-lowest border border-outline-variant text-on-surface text-meta-sm rounded-lg px-4 py-2 focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-colors">
+<option>All Categories</option>
+<option>STEM</option>
+<option>Humanities</option>
+</select>
+<select class="bg-surface-container-lowest border border-outline-variant text-on-surface text-meta-sm rounded-lg px-4 py-2 focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-colors">
+<option>All Levels</option>
+<option>Beginner</option>
+<option>Advanced</option>
+</select>
+<select class="bg-surface-container-lowest border border-outline-variant text-on-surface text-meta-sm rounded-lg px-4 py-2 focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-colors">
+<option>Fall 2024</option>
+<option>Spring 2024</option>
+</select>
+</div>
+</section>
+<!-- KPI Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="glass-card p-6 flex flex-col gap-2">
+<span class="font-meta-sm text-meta-sm text-secondary uppercase tracking-wider">Avg Completion</span>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">78%</span>
+<span class="text-meta-sm text-primary flex items-center"><span class="material-symbols-outlined text-[16px]">trending_up</span> +2.4%</span>
+</div>
+</div>
+<div class="glass-card p-6 flex flex-col gap-2">
+<span class="font-meta-sm text-meta-sm text-secondary uppercase tracking-wider">Student NPS</span>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">42</span>
+<span class="text-meta-sm text-outline flex items-center">Stable</span>
+</div>
+</div>
+<div class="glass-card p-6 flex flex-col gap-2">
+<span class="font-meta-sm text-meta-sm text-secondary uppercase tracking-wider">Active Courses</span>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">1,204</span>
+</div>
+</div>
+<div class="glass-card p-6 flex flex-col gap-2">
+<span class="font-meta-sm text-meta-sm text-secondary uppercase tracking-wider">Avg Time-to-Complete</span>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">14w</span>
+<span class="text-meta-sm text-primary flex items-center"><span class="material-symbols-outlined text-[16px]">trending_down</span> -1w</span>
+</div>
+</div>
+</section>
+<!-- Engagement Chart Area (Visualized with Flex bars) -->
+<section class="glass-card p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-body-standard text-body-standard font-bold text-on-surface">Engagement by Category</h3>
+<span class="font-label-caps text-label-caps text-secondary bg-surface-dim px-2 py-1 rounded">Weekly Avg</span>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Bar Item -->
+<div class="flex items-center gap-4">
+<div class="w-24 font-meta-sm text-meta-sm text-on-surface-variant truncate">Computer Sci</div>
+<div class="flex-1 h-3 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 85%;"></div>
+</div>
+<div class="w-12 text-right font-meta-sm text-meta-sm text-on-surface font-semibold">85%</div>
+</div>
+<!-- Bar Item -->
+<div class="flex items-center gap-4">
+<div class="w-24 font-meta-sm text-meta-sm text-on-surface-variant truncate">Business</div>
+<div class="flex-1 h-3 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 72%;"></div>
+</div>
+<div class="w-12 text-right font-meta-sm text-meta-sm text-on-surface font-semibold">72%</div>
+</div>
+<!-- Bar Item -->
+<div class="flex items-center gap-4">
+<div class="w-24 font-meta-sm text-meta-sm text-on-surface-variant truncate">Humanities</div>
+<div class="flex-1 h-3 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full" style="width: 64%;"></div>
+</div>
+<div class="w-12 text-right font-meta-sm text-meta-sm text-on-surface font-semibold">64%</div>
+</div>
+</div>
+</section>
+<!-- Detailed Table -->
+<section class="glass-card overflow-hidden">
+<div class="p-6 border-b border-surface-variant flex justify-between items-center">
+<h3 class="font-body-standard text-body-standard font-bold text-on-surface">Course Detail Report</h3>
+<button class="font-meta-sm text-meta-sm text-primary font-medium hover:underline">Export CSV</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest border-b border-surface-variant">
+<th class="p-4 font-label-caps text-label-caps text-secondary font-medium">Course Name</th>
+<th class="p-4 font-label-caps text-label-caps text-secondary font-medium">Instructor</th>
+<th class="p-4 font-label-caps text-label-caps text-secondary font-medium text-right">Enrollment</th>
+<th class="p-4 font-label-caps text-label-caps text-secondary font-medium text-right">Completion</th>
+<th class="p-4 font-label-caps text-label-caps text-secondary font-medium text-right">Avg Grade</th>
+</tr>
+</thead>
+<tbody class="font-body-standard text-body-standard text-on-surface divide-y divide-surface-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-4 font-medium">Introduction to Machine Learning</td>
+<td class="p-4 text-on-surface-variant">Dr. Alan Turing</td>
+<td class="p-4 text-right">452</td>
+<td class="p-4 text-right text-primary font-medium">88%</td>
+<td class="p-4 text-right">A-</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-4 font-medium">Modern European History</td>
+<td class="p-4 text-on-surface-variant">Prof. E. H. Carr</td>
+<td class="p-4 text-right">215</td>
+<td class="p-4 text-right">76%</td>
+<td class="p-4 text-right">B+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-4 font-medium">Macroeconomics Principles</td>
+<td class="p-4 text-on-surface-variant">Dr. John Keynes</td>
+<td class="p-4 text-right">610</td>
+<td class="p-4 text-right">82%</td>
+<td class="p-4 text-right">B</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-4 font-medium">Data Structures &amp; Algorithms</td>
+<td class="p-4 text-on-surface-variant">Ada Lovelace</td>
+<td class="p-4 text-right">340</td>
+<td class="p-4 text-right text-error font-medium">54%</td>
+<td class="p-4 text-right">C+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- MOBILE BOTTOM NAVIGATION BAR (Shared Component) -->
+<!-- active tab: "Learn" (Primary content consumption view for students, repurposed here as generic active state per instructions if no perfect match) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface text-primary font-label-sm text-label-sm-mobile border-t border-outline-variant flex justify-around items-center px-4 py-2 h-20">
+<!-- Active Tab -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="play_circle">play_circle</span>
+<span>Learn</span>
+</a>
+<!-- Inactive Tabs -->
+<a class="flex flex-col items-center justify-center text-secondary px-3 py-1 hover:bg-surface-container active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span>Notes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary px-3 py-1 hover:bg-surface-container active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span>Discuss</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary px-3 py-1 hover:bg-surface-container active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span>Profile</span>
+</a>
+</nav>
+</body></html>

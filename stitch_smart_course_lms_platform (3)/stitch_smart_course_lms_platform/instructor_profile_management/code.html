@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduPrecision - Instructor Profile Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed-variant": "#38485d",
+                      "inverse-primary": "#b4c5ff",
+                      "primary-fixed": "#dbe1ff",
+                      "tertiary-fixed-dim": "#b7c8e1",
+                      "outline-variant": "#c3c6d7",
+                      "secondary-container": "#dae2fd",
+                      "surface": "#f7f9fb",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "secondary-fixed": "#dae2fd",
+                      "on-tertiary-fixed": "#0b1c30",
+                      "on-surface-variant": "#434655",
+                      "on-tertiary-container": "#e9f0ff",
+                      "on-secondary": "#ffffff",
+                      "outline": "#737686",
+                      "on-primary-fixed": "#00174b",
+                      "surface-tint": "#0053db",
+                      "primary-container": "#2563eb",
+                      "on-tertiary": "#ffffff",
+                      "on-surface": "#191c1e",
+                      "inverse-surface": "#2d3133",
+                      "primary": "#004ac6",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-container": "#5c647a",
+                      "tertiary": "#46566c",
+                      "inverse-on-surface": "#eff1f3",
+                      "surface-container": "#eceef0",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "on-secondary-fixed": "#131b2e",
+                      "tertiary-fixed": "#d3e4fe",
+                      "tertiary-container": "#5e6e85",
+                      "surface-dim": "#d8dadc",
+                      "surface-container-highest": "#e0e3e5",
+                      "on-primary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "error-container": "#ffdad6",
+                      "surface-container-high": "#e6e8ea",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "surface-bright": "#f7f9fb",
+                      "on-error": "#ffffff",
+                      "surface-variant": "#e0e3e5",
+                      "secondary": "#565e74",
+                      "on-primary-container": "#eeefff",
+                      "error": "#ba1a1a",
+                      "background": "#f7f9fb",
+                      "on-background": "#191c1e",
+                      "surface-container-low": "#f2f4f6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter-mobile": "16px",
+                      "gutter-desktop": "32px",
+                      "container-max": "1280px",
+                      "section-gap": "80px",
+                      "content-max-reading": "720px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "display-lg-mobile": [
+                              "Inter"
+                      ],
+                      "body-standard": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "meta-sm": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "editorial-body": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-standard": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "30px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "meta-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "editorial-body": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background font-body-standard antialiased">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-surface-dim font-body-standard text-body-standard docked full-width top-0 border-b border-outline-variant dark:border-outline flat no shadows fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter-desktop h-16">
+<div class="flex items-center gap-6">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">EduPrecision</span>
+</div>
+<!-- Search Bar: on_left (simulated layout) -->
+<div class="flex-1 max-w-md mx-6 hidden md:block">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-full py-2 pl-10 pr-4 text-meta-sm font-meta-sm focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" placeholder="Search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden ml-2 border border-outline-variant">
+<img alt="Instructor profile picture" class="w-full h-full object-cover" data-alt="A professional headshot of a female academic instructor, smiling warmly in a well-lit office setting. Modern academic style, light clean background, corporate photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxEe3AdtevdB0t9_Pg-b8ecjg_ysk21qvL13aUrp8OnJBVLFlW66FYcM6U50l5BmklVRVxyJ2FIDCmwLhiieMDWySxu4uDsngSNqdRjz45Ku-XOVtFLEqrgOiQ3w4C_lmCA5ZIBEfQ6D7XBA6Iq79fAhMhSsNOQ5Tw9YuSkfdBoENcwUSxtMkdZr5cJlz2G5myRgbcQUNI11IWgwoqighemHRPS1b1wMk1TFvS3Zfo6Fkw0rIoIpjwq7f2pqA7aamr4lyKlXcRpg"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="hidden md:flex bg-surface-container-low dark:bg-surface-container-lowest font-label-caps text-label-caps docked left-0 h-full w-64 border-r border-outline-variant dark:border-outline flat no shadows fixed left-0 top-0 h-full w-64 pt-20 pb-8 px-4 flex-col z-40">
+<div class="mb-8 px-2 flex flex-col items-center justify-center text-center">
+<div class="w-16 h-16 rounded-full overflow-hidden mb-3 border-2 border-primary-container">
+<img alt="EduPrecision Logo" class="w-full h-full object-cover" data-alt="A professional headshot of a female academic instructor, Dr. Sarah Miller, smiling warmly in a well-lit modern office setting. She is wearing a professional blazer. Modern academic style, light clean background, corporate photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkT6Ha1VR2Lsy75HLhRlMxSjpjmJowAK4bmKeLkVD6dgxXS7SyR63aNfCfMU2oPJMmSa_f9_WZ7UQefk-LeT0YWU6-h6jmLtydBaRRiRlWbMFQ6DFq6svI-lPllmcl00y37NzJdI1OVbq3lP1oBmgO1FHizHJLsGmY8VPgAVBquCz7JJjYEUiZ9_asYJPha1ejEFP0fP05ytrIXcUhbbs4QPA1L75QsCYd5OY3CpGMp7ULefwyuMIaJ0qusVhkH_Rm-XG8v7mAvA"/>
+</div>
+<h2 class="font-body-standard text-body-standard font-bold text-on-surface">Dr. Sarah Miller</h2>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant mt-1">Instructor Portal</p>
+</div>
+<button class="mb-8 w-full bg-primary-container text-on-primary font-body-standard text-body-standard font-bold py-2 px-4 rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+            Create New Course
+        </button>
+<nav class="flex-1 flex flex-col gap-2">
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-all flex items-center gap-3 px-3 py-2.5 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-all flex items-center gap-3 px-3 py-2.5 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+                My Courses
+            </a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-all flex items-center gap-3 px-3 py-2.5 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+                Credentials
+            </a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-all flex items-center gap-3 px-3 py-2.5 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                Analytics
+            </a>
+<a class="bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-secondary-fixed rounded-lg hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-all Active: scale-95 transition-transform duration-150 flex items-center gap-3 px-3 py-2.5" href="#">
+<span class="material-symbols-outlined" data-icon="settings" data-weight="fill">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant flex flex-col gap-2">
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-all flex items-center gap-3 px-3 py-2.5 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+                Support
+            </a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-highest dark:hover:bg-surface-variant transition-all flex items-center gap-3 px-3 py-2.5 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pt-16 md:pl-64 min-h-screen bg-background">
+<div class="max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop py-8">
+<!-- Header Section -->
+<header class="bg-surface-container-lowest border border-outline-variant rounded-xl p-8 mb-8 shadow-[0px_4px_20px_rgba(0,0,0,0.04)] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+<div class="flex items-center gap-6">
+<div class="relative w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-surface shadow-sm">
+<img alt="Dr. Sarah Miller" class="w-full h-full object-cover" data-alt="A close up professional headshot of Dr. Sarah Miller, a female academic instructor, smiling warmly in a well-lit modern office setting. Modern academic style, light clean background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAx2xJAwuEiTCJ4PA4apdS7FyNYIuHwcwnP62fXwDtrgeA4HiNOP3VMD8OhbhqzD9m4oyhUZEyWnpONmsT_BsmmL61cRHYX8wGdHCUh5DGgfUNE9mv3PVuDAKjX9PJCO6CuKvvz-7B9O4i7dU2o8nrySMUDOORcJrVlPgmsNCNTzOIrPCSMLvHlFsidD_y95phEdMzPtOUeJTbkdmW8NDXYy1JcuDyYUAJHl8V6yobjUDMR1qCb4fT9vfVun2xdTIaRSz4mlbFMKA"/>
+<button class="absolute bottom-0 left-0 w-full bg-inverse-surface/80 text-inverse-on-surface py-1 text-center hover:bg-inverse-surface transition-colors flex justify-center items-center">
+<span class="material-symbols-outlined text-[16px]" data-icon="photo_camera">photo_camera</span>
+</button>
+</div>
+<div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-1">Dr. Sarah Miller</h1>
+<p class="font-editorial-body text-editorial-body text-tertiary mb-2">Senior Instructor &amp; Researcher</p>
+<div class="flex items-center gap-2 text-on-surface-variant font-meta-sm text-meta-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="account_balance">account_balance</span>
+<span>EduPrecision Academy</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
+<div class="flex items-center gap-3 bg-surface-container p-2 rounded-lg border border-outline-variant">
+<span class="font-meta-sm text-meta-sm text-on-surface-variant pl-2">Public View</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary-container rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-outline-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<button class="w-full sm:w-auto bg-primary-container text-on-primary font-body-standard text-body-standard font-bold py-2 px-6 rounded-lg hover:bg-primary transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+                        Edit Profile
+                    </button>
+</div>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Main Content Area -->
+<div class="lg:col-span-8 flex flex-col gap-8">
+<!-- Tabs Navigation (Simulated) -->
+<div class="border-b border-outline-variant flex gap-6 overflow-x-auto no-scrollbar">
+<button class="font-body-standard text-body-standard font-bold text-primary border-b-2 border-primary pb-3 whitespace-nowrap">General Information</button>
+<button class="font-body-standard text-body-standard text-on-surface-variant hover:text-on-surface pb-3 whitespace-nowrap transition-colors">Academic Credentials</button>
+<button class="font-body-standard text-body-standard text-on-surface-variant hover:text-on-surface pb-3 whitespace-nowrap transition-colors">My Courses</button>
+</div>
+<!-- General Tab Content -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-[0px_4px_20px_rgba(0,0,0,0.04)]">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6 border-b border-outline-variant pb-4">Professional Overview</h3>
+<div class="space-y-6">
+<div>
+<label class="block font-label-caps text-label-caps text-tertiary mb-2 uppercase tracking-wider">Professional Bio</label>
+<textarea class="w-full bg-surface border border-outline-variant rounded-lg p-4 font-body-standard text-body-standard text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors min-h-[150px] resize-y" placeholder="Enter your professional biography...">Dr. Sarah Miller is a Senior Instructor specializing in Cognitive Psychology and Human-Computer Interaction. With over 15 years of academic experience, she has pioneered innovative teaching methodologies that integrate digital tools to enhance student engagement and knowledge retention.</textarea>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-tertiary mb-2 uppercase tracking-wider">Research Interests</label>
+<div class="flex flex-wrap gap-2 mb-3">
+<span class="bg-surface-container-high text-on-surface-variant font-label-caps text-label-caps px-3 py-1.5 rounded flex items-center gap-1 border border-outline-variant">
+                                        Cognitive Load Theory
+                                        <button class="hover:text-error transition-colors"><span class="material-symbols-outlined text-[14px]" data-icon="close">close</span></button>
+</span>
+<span class="bg-surface-container-high text-on-surface-variant font-label-caps text-label-caps px-3 py-1.5 rounded flex items-center gap-1 border border-outline-variant">
+                                        EdTech Evaluation
+                                        <button class="hover:text-error transition-colors"><span class="material-symbols-outlined text-[14px]" data-icon="close">close</span></button>
+</span>
+<span class="bg-surface-container-high text-on-surface-variant font-label-caps text-label-caps px-3 py-1.5 rounded flex items-center gap-1 border border-outline-variant">
+                                        HCI in Learning
+                                        <button class="hover:text-error transition-colors"><span class="material-symbols-outlined text-[14px]" data-icon="close">close</span></button>
+</span>
+</div>
+<div class="flex gap-2">
+<input class="flex-1 bg-surface border border-outline-variant rounded-lg p-2 font-body-standard text-body-standard focus:outline-none focus:border-primary-container" placeholder="Add interest..." type="text"/>
+<button class="bg-surface-container hover:bg-surface-variant text-on-surface font-body-standard text-body-standard px-4 rounded-lg border border-outline-variant transition-colors">Add</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Academic Credentials (Preview snippet as Bento) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 bg-tertiary-fixed rounded-full flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+</div>
+<span class="bg-primary-fixed text-on-primary-fixed-variant font-label-caps text-label-caps px-2 py-1 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="verified">verified</span>
+                                        Verified
+                                    </span>
+</div>
+<h4 class="font-body-standard text-body-standard font-bold text-on-surface">Ph.D. in Cognitive Psychology</h4>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant">Stanford University • 2015</p>
+</div>
+<button class="mt-4 text-primary font-meta-sm text-meta-sm flex items-center gap-1 hover:underline w-fit">
+                                View Details <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 flex flex-col justify-between border-dashed border-2 hover:bg-surface-container transition-colors cursor-pointer items-center justify-center text-center">
+<span class="material-symbols-outlined text-outline text-3xl mb-2" data-icon="add_circle">add_circle</span>
+<span class="font-body-standard text-body-standard font-bold text-on-surface-variant">Add Credential</span>
+</div>
+</section>
+</div>
+<!-- Sidebar / Quick Stats -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- Impact Metrics -->
+<aside class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-[0px_4px_20px_rgba(0,0,0,0.04)]">
+<h3 class="font-body-standard text-body-standard font-bold text-on-surface border-b border-outline-variant pb-3 mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" data-icon="bar_chart">bar_chart</span>
+                            Impact Metrics
+                        </h3>
+<ul class="space-y-4">
+<li class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-surface-container rounded flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="group">group</span>
+</div>
+<span class="font-body-standard text-body-standard text-on-surface-variant">Students Taught</span>
+</div>
+<span class="font-body-standard text-body-standard font-bold text-on-surface">4,520</span>
+</li>
+<li class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-surface-container rounded flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="star">star</span>
+</div>
+<span class="font-body-standard text-body-standard text-on-surface-variant">Avg. Rating</span>
+</div>
+<span class="font-body-standard text-body-standard font-bold text-on-surface">4.8/5.0</span>
+</li>
+<li class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-surface-container rounded flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="menu_book">menu_book</span>
+</div>
+<span class="font-body-standard text-body-standard text-on-surface-variant">Publications</span>
+</div>
+<span class="font-body-standard text-body-standard font-bold text-on-surface">24</span>
+</li>
+</ul>
+</aside>
+<!-- Settings & Privacy Snippet -->
+<aside class="bg-surface-container-low border border-outline-variant rounded-xl p-6">
+<h3 class="font-body-standard text-body-standard font-bold text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" data-icon="lock">lock</span>
+                            Privacy Settings
+                        </h3>
+<div class="space-y-4">
+<label class="flex items-start gap-3 cursor-pointer">
+<input checked="" class="mt-1 rounded border-outline-variant text-primary-container focus:ring-primary-container" type="checkbox"/>
+<div>
+<p class="font-body-standard text-body-standard font-bold text-on-surface">Allow direct messages</p>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant">Enrolled students can contact you directly.</p>
+</div>
+</label>
+<label class="flex items-start gap-3 cursor-pointer">
+<input class="mt-1 rounded border-outline-variant text-primary-container focus:ring-primary-container" type="checkbox"/>
+<div>
+<p class="font-body-standard text-body-standard font-bold text-on-surface">Show email publicly</p>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant">Display academic email on public profile.</p>
+</div>
+</label>
+</div>
+</aside>
+</div>
+</div>
+</div>
+</main>
+</body></html>

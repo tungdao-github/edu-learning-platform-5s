@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Course Catalog - EduFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error": "#ba1a1a",
+                      "surface-container-low": "#f2f4f6",
+                      "surface": "#f7f9fb",
+                      "on-tertiary-fixed-variant": "#3f465c",
+                      "primary-container": "#2563eb",
+                      "secondary-fixed-dim": "#b9c7df",
+                      "surface-container-high": "#e6e8ea",
+                      "surface-tint": "#0053db",
+                      "tertiary-container": "#656d84",
+                      "surface-container": "#eceef0",
+                      "inverse-surface": "#2d3133",
+                      "secondary-fixed": "#d5e3fc",
+                      "on-secondary-container": "#57657a",
+                      "tertiary-fixed": "#dae2fd",
+                      "on-primary-fixed": "#00174b",
+                      "outline": "#737686",
+                      "primary-fixed": "#dbe1ff",
+                      "surface-variant": "#e0e3e5",
+                      "on-secondary-fixed": "#0d1c2e",
+                      "primary": "#004ac6",
+                      "tertiary": "#4d556b",
+                      "secondary-container": "#d5e3fc",
+                      "on-secondary": "#ffffff",
+                      "surface-dim": "#d8dadc",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed": "#131b2e",
+                      "on-primary-container": "#eeefff",
+                      "surface-bright": "#f7f9fb",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "on-surface-variant": "#434655",
+                      "on-error": "#ffffff",
+                      "on-background": "#191c1e",
+                      "background": "#f7f9fb",
+                      "error-container": "#ffdad6",
+                      "on-tertiary": "#ffffff",
+                      "on-surface": "#191c1e",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "tertiary-fixed-dim": "#bec6e0",
+                      "surface-container-lowest": "#ffffff",
+                      "outline-variant": "#c3c6d7",
+                      "inverse-primary": "#b4c5ff",
+                      "surface-container-highest": "#e0e3e5",
+                      "inverse-on-surface": "#eff1f3",
+                      "on-tertiary-container": "#eef0ff",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed-variant": "#3a485b",
+                      "secondary": "#515f74"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "lg": "24px",
+                      "xl": "32px",
+                      "margin-desktop": "48px",
+                      "max-width": "1280px",
+                      "xs": "4px",
+                      "md": "16px",
+                      "margin-mobile": "16px",
+                      "gutter": "24px",
+                      "base": "4px",
+                      "sm": "8px"
+              },
+              "fontFamily": {
+                      "label-md": [
+                              "JetBrains Mono"
+                      ],
+                      "display": [
+                              "Manrope"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Manrope"
+                      ],
+                      "headline-lg": [
+                              "Manrope"
+                      ],
+                      "headline-md": [
+                              "Manrope"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.04em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        /* Custom styles to enforce academic precision */
+        body {
+            background-color: theme('colors.surface');
+            color: theme('colors.on-surface');
+        }
+        
+        /* Smooth transitions for interactive elements */
+        .academic-card {
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .academic-card:hover {
+            background-color: theme('colors.surface-container-low');
+        }
+
+        /* Focus states for accessibility */
+        *:focus-visible {
+            outline: 2px solid theme('colors.primary');
+            outline-offset: 2px;
+        }
+
+        /* Input field focus glow as per guidelines */
+        .academic-input:focus {
+            border-color: theme('colors.primary');
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+            outline: none;
+        }
+      </style>
+</head>
+<body class="font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar (Shared Component) -->
+<header class="bg-surface border-b border-outline-variant w-full top-0 sticky z-50">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-md max-w-max-width mx-auto">
+<!-- Brand Logo -->
+<div class="font-headline-md text-headline-md font-semibold text-primary">
+                EduFlow
+            </div>
+<!-- Desktop Navigation Links -->
+<nav class="hidden md:flex items-center gap-lg">
+<a class="text-primary border-b-2 border-primary pb-1 font-label-md text-label-md cursor-pointer transition-all duration-200" href="#">Browse Courses</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-xs py-base rounded-DEFAULT font-label-md text-label-md cursor-pointer transition-all duration-200" href="#">My Learning</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-xs py-base rounded-DEFAULT font-label-md text-label-md cursor-pointer transition-all duration-200" href="#">Help</a>
+</nav>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-md text-primary">
+<!-- Search Bar (Mobile hidden, Desktop right aligned) -->
+<div class="hidden md:flex relative group">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline-variant text-label-md">search</span>
+<input class="academic-input pl-xl pr-sm py-xs border border-outline-variant rounded-DEFAULT bg-surface text-body-sm focus:border-primary w-48 transition-all duration-300 focus:w-64 placeholder-outline" placeholder="Search catalog..." type="text"/>
+</div>
+<button class="p-xs hover:bg-surface-container-low rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<button class="p-xs hover:bg-surface-container-low rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_circle</span>
+</button>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden p-xs hover:bg-surface-container-low rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow max-w-max-width mx-auto w-full px-margin-mobile md:px-margin-desktop py-xl md:py-margin-desktop grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Page Header -->
+<div class="md:col-span-12 mb-lg">
+<h1 class="font-display text-display text-on-surface mb-sm">Course Catalog</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Explore our rigorous academic offerings designed to advance your professional and intellectual development.</p>
+</div>
+<!-- Sidebar / Filters (Left Column - 3 cols) -->
+<aside class="md:col-span-3 space-y-xl">
+<!-- Filter Section: Categories -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg">
+<h3 class="font-label-md text-label-md text-on-surface mb-md pb-xs border-b border-surface-variant">Categories</h3>
+<div class="space-y-sm">
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="academic-input w-4 h-4 rounded-sm border-outline-variant text-primary focus:ring-primary focus:ring-offset-0 bg-surface" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Computer Science</span>
+<span class="ml-auto font-label-sm text-label-sm text-secondary bg-surface-container py-base px-sm rounded-full">42</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="academic-input w-4 h-4 rounded-sm border-outline-variant text-primary focus:ring-primary focus:ring-offset-0 bg-surface" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Data Analytics</span>
+<span class="ml-auto font-label-sm text-label-sm text-secondary bg-surface-container py-base px-sm rounded-full">18</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="academic-input w-4 h-4 rounded-sm border-outline-variant text-primary focus:ring-primary focus:ring-offset-0 bg-surface" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Business Administration</span>
+<span class="ml-auto font-label-sm text-label-sm text-secondary bg-surface-container py-base px-sm rounded-full">35</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="academic-input w-4 h-4 rounded-sm border-outline-variant text-primary focus:ring-primary focus:ring-offset-0 bg-surface" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Information Security</span>
+<span class="ml-auto font-label-sm text-label-sm text-secondary bg-surface-container py-base px-sm rounded-full">12</span>
+</label>
+</div>
+</div>
+<!-- Filter Section: Level -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg">
+<h3 class="font-label-md text-label-md text-on-surface mb-md pb-xs border-b border-surface-variant">Academic Level</h3>
+<div class="space-y-sm">
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="academic-input w-4 h-4 rounded-sm border-outline-variant text-primary focus:ring-primary focus:ring-offset-0 bg-surface" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Introductory (100)</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="academic-input w-4 h-4 rounded-sm border-outline-variant text-primary focus:ring-primary focus:ring-offset-0 bg-surface" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Intermediate (200-300)</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="academic-input w-4 h-4 rounded-sm border-outline-variant text-primary focus:ring-primary focus:ring-offset-0 bg-surface" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Advanced (400+)</span>
+</label>
+</div>
+</div>
+<!-- Action Buttons for Filters -->
+<div class="flex flex-col gap-sm">
+<button class="bg-surface-container-lowest border border-primary text-primary font-label-md text-label-md py-sm px-md rounded-DEFAULT hover:bg-primary-fixed transition-colors text-center w-full">
+                    Apply Filters
+                </button>
+<button class="text-secondary font-label-md text-label-md py-sm px-md rounded-DEFAULT hover:bg-surface-container-low transition-colors text-center w-full">
+                    Clear All
+                </button>
+</div>
+</aside>
+<!-- Course Grid (Right Column - 9 cols) -->
+<section class="md:col-span-9">
+<!-- Sorting & Results Count -->
+<div class="flex justify-between items-center mb-md pb-sm border-b border-surface-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Showing <strong class="text-on-surface">1-6</strong> of <strong class="text-on-surface">107</strong> courses</span>
+<div class="flex items-center gap-sm">
+<span class="font-label-sm text-label-sm text-secondary">Sort by:</span>
+<select class="academic-input bg-surface border-outline-variant rounded-DEFAULT text-body-sm text-on-surface py-xs pl-sm pr-xl focus:border-primary transition-colors cursor-pointer">
+<option>Relevance</option>
+<option>Date Added (Newest)</option>
+<option>Title (A-Z)</option>
+<option>Credits (High-Low)</option>
+</select>
+</div>
+</div>
+<!-- Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Course Card 1 -->
+<article class="academic-card bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
+<div class="h-40 w-full relative bg-surface-container border-b border-surface-variant">
+<img alt="" class="w-full h-full object-cover" data-alt="A modern, high-key photograph of a laptop screen displaying complex lines of code, sitting on a clean, white desk in a brightly lit, minimalist office environment. The lighting is soft and even, creating a calm, professional academic atmosphere that aligns with a clean, light-mode corporate aesthetic. Subtle hints of primary blue can be seen in the code highlighting, tying into the brand palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0rAbp5BBc42kbh5sCS63uLIrv3D8gs_jsXNBEXAwvcQkRmG4As5ATUayi3HiB3CoUSTBj37xoRkUlqiP-Y1R80A9cbETlg5Brkh0CmyUhjqLUfexEwcpYfnWdtOxteNLB8uhHHUy-UBGWQ6lwQ-weiV4WUAuqpP3rL2yPSt30F-tVU3ZkBo3AR1GUEXnITBl-AQoy3P59jgdGm-477DFu9NK6NZFZuX7rxyV9kNLYxkb3934g7bqMmPgj1GuV08DFAWDlhlvThw"/>
+<div class="absolute top-sm right-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-xs py-base flex items-center gap-base">
+<span class="material-symbols-outlined text-primary text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface">4.9</span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<div class="flex items-start justify-between mb-xs">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">CS-301</span>
+<span class="font-label-sm text-label-sm text-secondary font-mono">3 Credits</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-xs leading-tight">Advanced Data Structures &amp; Algorithms</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md line-clamp-2">A rigorous exploration of non-linear data structures, graph theory, and algorithmic complexity analysis.</p>
+<div class="mt-auto pt-md border-t border-surface-variant">
+<div class="flex items-center gap-sm mb-md">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-label-sm text-label-sm border border-outline-variant">
+                                    DR
+                                </div>
+<span class="font-body-sm text-body-sm text-on-surface">Dr. Alan Turing</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface">$1,250</span>
+<button class="bg-primary text-on-primary font-label-md text-label-md py-xs px-md rounded-DEFAULT hover:bg-surface-tint transition-colors">
+                                    Enroll Now
+                                </button>
+</div>
+</div>
+</div>
+</article>
+<!-- Course Card 2 -->
+<article class="academic-card bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col h-full border-l-4 border-l-primary">
+<div class="h-40 w-full relative bg-surface-container border-b border-surface-variant">
+<img alt="" class="w-full h-full object-cover" data-alt="A clean, highly organized analytical dashboard displayed on a modern monitor, surrounded by a pristine white workspace. The screen shows sharp, minimal data visualizations like bar charts and line graphs in subtle shades of blue and grey. The lighting is bright and diffuse, creating a clinical, precise, and authoritative academic mood suitable for a data analytics course representation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAknXusRiaABte1bJsAMCSbC1qGi4OopptGKDrSQ3dY38KevrDz0DPrIi4VJhaDhS8g3ufahO624KPZpSPmJ885Sdc51l3hGz0A5XGG0AU_tw4MO6DAGmWzyqVxUYKfZGFNeK6NU72YZYxhHxPSO3cLdFQp0xMlkERDSnfFbVQWbTVRl7rKhQBadetl1rmcgQpPrjmkm92YtKaZ-Zu0VMR4rhtMmRhaCccpkQcM9YxReB16S0Nj2lvONzS4BT8Diwq4099giwU1LQ"/>
+<div class="absolute top-sm right-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-xs py-base flex items-center gap-base">
+<span class="material-symbols-outlined text-primary text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface">4.7</span>
+</div>
+<div class="absolute top-sm left-sm bg-primary-container text-on-primary-container font-label-sm text-label-sm px-sm py-base rounded-DEFAULT">
+                            Popular
+                        </div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<div class="flex items-start justify-between mb-xs">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">DA-205</span>
+<span class="font-label-sm text-label-sm text-secondary font-mono">4 Credits</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-xs leading-tight">Predictive Analytics Foundations</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md line-clamp-2">Introduction to statistical modeling, regression analysis, and foundational machine learning techniques for data-driven decision making.</p>
+<div class="mt-auto pt-md border-t border-surface-variant">
+<div class="flex items-center gap-sm mb-md">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-label-sm text-label-sm border border-outline-variant">
+                                    SL
+                                </div>
+<span class="font-body-sm text-body-sm text-on-surface">Prof. Sarah Lovelace</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface">$1,400</span>
+<button class="bg-primary text-on-primary font-label-md text-label-md py-xs px-md rounded-DEFAULT hover:bg-surface-tint transition-colors">
+                                    Enroll Now
+                                </button>
+</div>
+</div>
+</div>
+</article>
+<!-- Course Card 3 -->
+<article class="academic-card bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
+<div class="h-40 w-full relative bg-surface-container border-b border-surface-variant">
+<img alt="" class="w-full h-full object-cover" data-alt="A focused close-up of hands reviewing financial documents and charts with a pen, resting on a clean, light-colored table. A calculator and a modern tablet are partially visible. The scene is illuminated by natural, bright light, evoking a sense of serious administrative task completion and business rigor, perfectly aligned with a minimalist corporate design aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAon-ECn-I8xHC5HdjI5o9gfBF_Yn8oWhFtTQZBk9jBIgsKKCRDEojb_pZ8vNK2M21Mo8hVvoTPadLPV3cwkhMHY7FxqkPpyDJLJ2jO0lx6RaxwsghRCY0TYbyJRGuR89M7V3wjJ3SNgu_hTxaa-tKrv9AwUZO3bwx05Iuy65IP58ejMgcdOBVxuthwZnF5eTyd0tHh7ZyEu8GSJO7miVNm7D7sXW_Qlk6w5j5lry6kpCEDXaHahZbt3f-nh-G5fHeOA9gQeZ1L0w"/>
+<div class="absolute top-sm right-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-xs py-base flex items-center gap-base">
+<span class="material-symbols-outlined text-primary text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface">4.5</span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<div class="flex items-start justify-between mb-xs">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">BUS-410</span>
+<span class="font-label-sm text-label-sm text-secondary font-mono">3 Credits</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-xs leading-tight">Strategic Corporate Finance</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md line-clamp-2">Advanced concepts in capital structuring, risk management, and valuation methodologies for large-scale enterprises.</p>
+<div class="mt-auto pt-md border-t border-surface-variant">
+<div class="flex items-center gap-sm mb-md">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-label-sm text-label-sm border border-outline-variant">
+                                    MJ
+                                </div>
+<span class="font-body-sm text-body-sm text-on-surface">Dr. Michael Jensen</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface">$1,350</span>
+<button class="bg-primary text-on-primary font-label-md text-label-md py-xs px-md rounded-DEFAULT hover:bg-surface-tint transition-colors">
+                                    Enroll Now
+                                </button>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- Pagination -->
+<div class="mt-xl flex justify-center items-center gap-sm">
+<button class="w-8 h-8 rounded-DEFAULT border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-DEFAULT border border-primary bg-primary-fixed text-on-primary-fixed font-label-md text-label-md flex items-center justify-center transition-colors">
+                    1
+                </button>
+<button class="w-8 h-8 rounded-DEFAULT border border-outline-variant bg-surface-container-lowest text-on-surface font-label-md text-label-md flex items-center justify-center hover:bg-surface-container-low transition-colors">
+                    2
+                </button>
+<button class="w-8 h-8 rounded-DEFAULT border border-outline-variant bg-surface-container-lowest text-on-surface font-label-md text-label-md flex items-center justify-center hover:bg-surface-container-low transition-colors">
+                    3
+                </button>
+<span class="text-on-surface-variant font-label-md text-label-md px-xs">...</span>
+<button class="w-8 h-8 rounded-DEFAULT border border-outline-variant bg-surface-container-lowest text-on-surface font-label-md text-label-md flex items-center justify-center hover:bg-surface-container-low transition-colors">
+                    18
+                </button>
+<button class="w-8 h-8 rounded-DEFAULT border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-surface-container-low border-t border-outline-variant w-full py-lg mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto gap-md">
+<div class="font-label-md text-label-md font-bold text-on-surface">
+                EduFlow
+            </div>
+<div class="flex items-center gap-md font-label-sm text-label-sm">
+<a class="text-secondary hover:text-primary transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="text-secondary hover:text-primary transition-colors duration-200" href="#">Terms of Service</a>
+<a class="text-secondary hover:text-primary transition-colors duration-200" href="#">Support</a>
+</div>
+<div class="font-label-sm text-label-sm text-secondary">
+                © 2024 EduFlow Institutional. All rights reserved.
+            </div>
+</div>
+</footer>
+</body></html>

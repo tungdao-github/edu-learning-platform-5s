@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Financial Reports - Academic Precision</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config from Brand Anchors -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed": "#dbe1ff",
+                      "on-secondary": "#ffffff",
+                      "surface-variant": "#e0e3e5",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "on-tertiary-fixed-variant": "#38485d",
+                      "on-error": "#ffffff",
+                      "surface-tint": "#0053db",
+                      "surface": "#f7f9fb",
+                      "inverse-on-surface": "#eff1f3",
+                      "on-primary-fixed": "#00174b",
+                      "secondary": "#565e74",
+                      "secondary-container": "#dae2fd",
+                      "on-background": "#191c1e",
+                      "surface-container-high": "#e6e8ea",
+                      "on-primary-container": "#eeefff",
+                      "primary": "#004ac6",
+                      "tertiary": "#46566c",
+                      "primary-container": "#2563eb",
+                      "on-surface-variant": "#434655",
+                      "on-primary": "#ffffff",
+                      "inverse-surface": "#2d3133",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed": "#d3e4fe",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "on-error-container": "#93000a",
+                      "surface-bright": "#f7f9fb",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "on-tertiary": "#ffffff",
+                      "on-surface": "#191c1e",
+                      "surface-container-low": "#f2f4f6",
+                      "tertiary-container": "#5e6e85",
+                      "on-tertiary-container": "#e9f0ff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-container": "#5c647a",
+                      "surface-dim": "#d8dadc",
+                      "on-secondary-fixed": "#131b2e",
+                      "surface-container": "#eceef0",
+                      "background": "#f7f9fb",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "outline-variant": "#c3c6d7",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed": "#0b1c30",
+                      "inverse-primary": "#b4c5ff",
+                      "secondary-fixed": "#dae2fd",
+                      "tertiary-fixed-dim": "#b7c8e1",
+                      "surface-container-highest": "#e0e3e5",
+                      "outline": "#737686"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "4px",
+                      "gutter-desktop": "32px",
+                      "container-max": "1280px",
+                      "gutter-mobile": "16px",
+                      "content-max-reading": "720px",
+                      "section-gap": "80px"
+              },
+              "fontFamily": {
+                      "meta-sm": ["Inter"],
+                      "display-lg-mobile": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "editorial-body": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-caps": ["Inter"],
+                      "body-standard": ["Inter"]
+              },
+              "fontSize": {
+                      "meta-sm": ["14px", {"lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "400"}],
+                      "display-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "editorial-body": ["18px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                      "headline-md": ["30px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-standard": ["16px", {"lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        /* Custom scrollbar for table to maintain clean aesthetic */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f7f9fb; 
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c3c6d7; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #737686; 
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-standard antialiased min-h-screen pt-16">
+<!-- TopNavBar Component -->
+<nav class="bg-surface-container-lowest border-b border-outline-variant fixed top-0 left-0 w-full z-50 flex justify-between items-center h-16 px-gutter-desktop max-w-container-max mx-auto flat no shadows docked full-width">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4">
+<!-- Search Bar on Left -->
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 20px;">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-low border border-outline-variant rounded-full text-meta-sm font-meta-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-64 transition-colors" placeholder="Search..." type="text"/>
+</div>
+<a class="text-headline-md font-headline-md font-bold text-primary tracking-tight" href="#">Academic Precision</a>
+</div>
+<!-- Navigation Links -->
+<div class="hidden lg:flex items-center gap-6">
+<a class="text-on-surface-variant font-medium text-label-caps font-label-caps hover:text-primary transition-colors" href="#">Browse Courses</a>
+<a class="text-on-surface-variant font-medium text-label-caps font-label-caps hover:text-primary transition-colors" href="#">Institutions</a>
+<a class="text-on-surface-variant font-medium text-label-caps font-label-caps hover:text-primary transition-colors" href="#">Research</a>
+<a class="text-on-surface-variant font-medium text-label-caps font-label-caps hover:text-primary transition-colors" href="#">About</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant font-medium text-label-caps font-label-caps hover:text-primary transition-colors">Enterprise</button>
+<button class="bg-primary-container text-on-primary-container px-4 py-2 rounded text-label-caps font-label-caps font-medium hover:opacity-90 transition-opacity">Sign In</button>
+<!-- Profile Image Alt used as requested -->
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A professional headshot of an individual, well-lit with soft natural light, against a clean white background. The image is crisp, modern, and suitable for a corporate or academic digital profile, aligning with the clean, light-mode aesthetic of the application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkUleAd8XAVrHtepbfbBUPHMcaIn5SUDHiSm64rozjSi3bSU9Tm0UxF0tCoUZDPq-UPc4fs08BWpB1EfPMIWiw6KBGmgg9TlRPxS12LTTALLM8bB76ZlYG7ZK2zkaFoU4RO9vdiwa-Dlym_B1-b7uk0TX0fh57QDjtG3ukTs0Ngf3sa2r1QU29TYC5Dus6y3WEo26s0CVd-H37_clr-rSxGeQ3EFdTqKmtIjWvSOvmEZj47tiLem_Jb_inB5sPcUzYYlN6DwIycQ"/>
+</div>
+</nav>
+<div class="flex w-full max-w-[1440px] mx-auto">
+<!-- SideNavBar Component -->
+<aside class="bg-surface-container-low border-r border-outline-variant h-[calc(100vh-64px)] w-64 sticky top-16 hidden lg:flex flex-col p-6 gap-4 flat no shadows z-40">
+<div class="mb-4">
+<h2 class="text-label-caps font-label-caps text-on-surface-variant uppercase tracking-wider mb-1">Filters</h2>
+<p class="text-meta-sm font-meta-sm text-secondary">Refine your search</p>
+</div>
+<nav class="flex flex-col gap-1 flex-grow">
+<!-- Inactive Tab -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">category</span>
+<span class="text-label-caps font-label-caps">Category</span>
+</a>
+<!-- Active Tab (Price contextually fits Financial Reports best from the given options) -->
+<a class="flex items-center gap-3 px-3 py-2 text-primary font-bold bg-surface-bright rounded-lg scale-[0.99] duration-200 shadow-sm border border-outline-variant/30" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px; font-variation-settings: 'FILL' 1;">payments</span>
+<span class="text-label-caps font-label-caps">Price</span>
+</a>
+<!-- Inactive Tabs -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">bar_chart</span>
+<span class="text-label-caps font-label-caps">Level</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">star</span>
+<span class="text-label-caps font-label-caps">Rating</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">schedule</span>
+<span class="text-label-caps font-label-caps">Duration</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-outline-variant/50">
+<button class="w-full bg-primary text-on-primary py-2 rounded-lg text-label-caps font-label-caps font-medium hover:bg-primary/90 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-size: 18px;">tune</span>
+                    Apply Filters
+                </button>
+</div>
+</aside>
+<!-- Main Dashboard Content -->
+<main class="flex-1 p-gutter-desktop max-w-[1200px] overflow-x-hidden">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+<div>
+<h1 class="text-headline-md font-headline-md text-on-surface">Financial Reports</h1>
+<p class="text-editorial-body font-editorial-body text-on-surface-variant mt-1">Overview of platform revenue and instructor distributions.</p>
+</div>
+<div class="flex items-center gap-3">
+<!-- Date Range Picker Mockup -->
+<div class="relative">
+<select class="appearance-none bg-surface-container-lowest border border-outline-variant text-body-standard font-body-standard py-2 pl-4 pr-10 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary shadow-sm">
+<option>Last 30 Days</option>
+<option>Q3 2024</option>
+<option>Year to Date</option>
+<option>Custom Range...</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" style="font-size: 20px;">calendar_today</span>
+</div>
+<!-- Export Button -->
+<button class="flex items-center gap-2 bg-surface-container-lowest border border-outline-variant text-on-surface py-2 px-4 rounded-lg text-body-standard font-body-standard font-medium hover:bg-surface-container-low transition-colors shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 20px;">download</span>
+                        Export Report
+                    </button>
+</div>
+</div>
+<!-- Key Metrics Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-section-gap">
+<!-- Metric Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-label-caps font-label-caps text-on-surface-variant">Gross Revenue</h3>
+<div class="p-1.5 bg-primary-fixed rounded-md text-on-primary-fixed">
+<span class="material-symbols-outlined" style="font-size: 20px;">account_balance_wallet</span>
+</div>
+</div>
+<div>
+<div class="text-display-lg-mobile font-display-lg-mobile text-on-surface">$124.5k</div>
+<div class="flex items-center gap-1 mt-1 text-meta-sm font-meta-sm text-primary">
+<span class="material-symbols-outlined" style="font-size: 16px;">trending_up</span>
+<span>+12.5% vs last period</span>
+</div>
+</div>
+</div>
+<!-- Metric Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-label-caps font-label-caps text-on-surface-variant">Net Profit</h3>
+<div class="p-1.5 bg-primary-fixed rounded-md text-on-primary-fixed">
+<span class="material-symbols-outlined" style="font-size: 20px;">monitoring</span>
+</div>
+</div>
+<div>
+<div class="text-display-lg-mobile font-display-lg-mobile text-on-surface">$82.2k</div>
+<div class="flex items-center gap-1 mt-1 text-meta-sm font-meta-sm text-primary">
+<span class="material-symbols-outlined" style="font-size: 16px;">trending_up</span>
+<span>+10.1% vs last period</span>
+</div>
+</div>
+</div>
+<!-- Metric Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-label-caps font-label-caps text-on-surface-variant">Pending Payouts</h3>
+<div class="p-1.5 bg-surface-container-highest rounded-md text-on-surface-variant">
+<span class="material-symbols-outlined" style="font-size: 20px;">account_balance</span>
+</div>
+</div>
+<div>
+<div class="text-display-lg-mobile font-display-lg-mobile text-on-surface">$12.4k</div>
+<div class="flex items-center gap-1 mt-1 text-meta-sm font-meta-sm text-secondary">
+<span class="material-symbols-outlined" style="font-size: 16px;">group</span>
+<span>To 48 instructors</span>
+</div>
+</div>
+</div>
+<!-- Metric Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-label-caps font-label-caps text-on-surface-variant">Refund Rate</h3>
+<div class="p-1.5 bg-surface-container-highest rounded-md text-on-surface-variant">
+<span class="material-symbols-outlined" style="font-size: 20px;">assignment_return</span>
+</div>
+</div>
+<div>
+<div class="text-display-lg-mobile font-display-lg-mobile text-on-surface">1.2%</div>
+<div class="flex items-center gap-1 mt-1 text-meta-sm font-meta-sm text-primary">
+<span class="material-symbols-outlined" style="font-size: 16px;">trending_down</span>
+<span>-0.5% improvement</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Revenue Analytics Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-section-gap">
+<!-- Area Chart Mockup -->
+<div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-editorial-body font-editorial-body font-semibold text-on-surface">Revenue vs. Payouts</h2>
+<button class="text-on-surface-variant hover:bg-surface-container p-1 rounded transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<div class="h-64 relative w-full border-b border-l border-outline-variant/50 pt-4 pl-4">
+<!-- Y-axis labels -->
+<div class="absolute left-0 top-0 h-full flex flex-col justify-between text-meta-sm font-meta-sm text-on-surface-variant pb-6 -ml-8">
+<span>$40k</span><span>$30k</span><span>$20k</span><span>$10k</span><span>$0</span>
+</div>
+<!-- X-axis labels -->
+<div class="absolute bottom-0 left-0 w-full flex justify-between text-meta-sm font-meta-sm text-on-surface-variant pt-2 pl-4">
+<span>Sep 01</span><span>Sep 08</span><span>Sep 15</span><span>Sep 22</span><span>Sep 30</span>
+</div>
+<!-- Chart SVG Placeholder for "Area Chart" visual -->
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<!-- Payouts Area -->
+<path d="M0,80 L20,75 L40,85 L60,70 L80,65 L100,50 L100,100 L0,100 Z" fill="#dae2fd" opacity="0.6"></path>
+<path d="M0,80 L20,75 L40,85 L60,70 L80,65 L100,50" fill="none" stroke="#b4c5ff" stroke-width="2"></path>
+<!-- Revenue Area -->
+<path d="M0,60 L20,40 L40,55 L60,30 L80,25 L100,10 L100,100 L0,100 Z" fill="#004ac6" opacity="0.1"></path>
+<path d="M0,60 L20,40 L40,55 L60,30 L80,25 L100,10" fill="none" stroke="#004ac6" stroke-width="2"></path>
+</svg>
+<!-- Legend -->
+<div class="absolute top-0 right-4 flex gap-4 text-meta-sm font-meta-sm">
+<div class="flex items-center gap-1.5"><div class="w-3 h-3 rounded-sm bg-primary"></div><span>Revenue</span></div>
+<div class="flex items-center gap-1.5"><div class="w-3 h-3 rounded-sm bg-secondary-fixed"></div><span>Payouts</span></div>
+</div>
+</div>
+</div>
+<!-- Category Breakdown -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
+<h2 class="text-editorial-body font-editorial-body font-semibold text-on-surface mb-6">Revenue by Category</h2>
+<div class="flex flex-col gap-5">
+<!-- Category Item 1 -->
+<div>
+<div class="flex justify-between text-meta-sm font-meta-sm mb-2">
+<span class="font-medium text-on-surface">Computer Science</span>
+<span class="text-on-surface-variant">45%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 45%"></div>
+</div>
+</div>
+<!-- Category Item 2 -->
+<div>
+<div class="flex justify-between text-meta-sm font-meta-sm mb-2">
+<span class="font-medium text-on-surface">Humanities</span>
+<span class="text-on-surface-variant">20%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2">
+<div class="bg-tertiary-container h-2 rounded-full" style="width: 20%"></div>
+</div>
+</div>
+<!-- Category Item 3 -->
+<div>
+<div class="flex justify-between text-meta-sm font-meta-sm mb-2">
+<span class="font-medium text-on-surface">Business &amp; Mgmt</span>
+<span class="text-on-surface-variant">15%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2">
+<div class="bg-secondary h-2 rounded-full" style="width: 15%"></div>
+</div>
+</div>
+<!-- Category Item 4 -->
+<div>
+<div class="flex justify-between text-meta-sm font-meta-sm mb-2">
+<span class="font-medium text-on-surface">Data Science</span>
+<span class="text-on-surface-variant">12%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2">
+<div class="bg-surface-tint h-2 rounded-full opacity-70" style="width: 12%"></div>
+</div>
+</div>
+<!-- Category Item 5 -->
+<div>
+<div class="flex justify-between text-meta-sm font-meta-sm mb-2">
+<span class="font-medium text-on-surface">Other</span>
+<span class="text-on-surface-variant">8%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2">
+<div class="bg-outline-variant h-2 rounded-full" style="width: 8%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Transaction History & Payouts Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-6 mb-12">
+<!-- Transaction History Table -->
+<div class="xl:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col shadow-[0_4px_20px_rgba(0,0,0,0.02)] overflow-hidden">
+<div class="p-6 border-b border-outline-variant bg-surface-container-lowest">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+<h2 class="text-editorial-body font-editorial-body font-semibold text-on-surface">Recent Transactions</h2>
+<div class="flex items-center gap-2 w-full sm:w-auto">
+<div class="relative w-full sm:w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 18px;">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-surface border border-outline-variant rounded-md text-meta-sm font-meta-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="Search ID or Name" type="text"/>
+</div>
+<button class="p-1.5 border border-outline-variant rounded-md text-on-surface-variant hover:bg-surface-container transition-colors" title="Filter">
+<span class="material-symbols-outlined" style="font-size: 20px;">filter_list</span>
+</button>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto custom-scrollbar flex-1">
+<table class="w-full text-left border-collapse min-w-[800px]">
+<thead>
+<tr class="bg-surface-container-low text-label-caps font-label-caps text-on-surface-variant uppercase tracking-wider border-b border-outline-variant">
+<th class="py-3 px-6 font-semibold">Transaction ID</th>
+<th class="py-3 px-6 font-semibold">Date</th>
+<th class="py-3 px-6 font-semibold">Student</th>
+<th class="py-3 px-6 font-semibold">Course</th>
+<th class="py-3 px-6 font-semibold text-right">Amount</th>
+<th class="py-3 px-6 font-semibold">Method</th>
+<th class="py-3 px-6 font-semibold">Status</th>
+</tr>
+</thead>
+<tbody class="text-meta-sm font-meta-sm text-on-surface divide-y divide-outline-variant/50">
+<tr class="hover:bg-surface-container-lowest/50 transition-colors">
+<td class="py-3 px-6 font-mono text-secondary">#TX-9021A</td>
+<td class="py-3 px-6 whitespace-nowrap">Oct 24, 10:42 AM</td>
+<td class="py-3 px-6 font-medium">Eleanor Shellstrop</td>
+<td class="py-3 px-6 text-on-surface-variant truncate max-w-[150px]" title="Advanced Ethical Philosophy">Adv. Ethical Philosophy</td>
+<td class="py-3 px-6 text-right font-medium">$149.00</td>
+<td class="py-3 px-6">Stripe</td>
+<td class="py-3 px-6"><span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-primary-fixed text-on-primary-fixed">Success</span></td>
+</tr>
+<tr class="hover:bg-surface-container-lowest/50 transition-colors">
+<td class="py-3 px-6 font-mono text-secondary">#TX-9020B</td>
+<td class="py-3 px-6 whitespace-nowrap">Oct 24, 09:15 AM</td>
+<td class="py-3 px-6 font-medium">Chidi Anagonye</td>
+<td class="py-3 px-6 text-on-surface-variant truncate max-w-[150px]" title="Introduction to Kant">Intro to Kant</td>
+<td class="py-3 px-6 text-right font-medium">$89.50</td>
+<td class="py-3 px-6">VNPay</td>
+<td class="py-3 px-6"><span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-primary-fixed text-on-primary-fixed">Success</span></td>
+</tr>
+<tr class="hover:bg-surface-container-lowest/50 transition-colors bg-error-container/10">
+<td class="py-3 px-6 font-mono text-secondary">#TX-9019C</td>
+<td class="py-3 px-6 whitespace-nowrap">Oct 23, 14:30 PM</td>
+<td class="py-3 px-6 font-medium">Jason Mendoza</td>
+<td class="py-3 px-6 text-on-surface-variant truncate max-w-[150px]" title="DJing for Beginners">DJing for Beginners</td>
+<td class="py-3 px-6 text-right font-medium text-error">-$45.00</td>
+<td class="py-3 px-6">MoMo</td>
+<td class="py-3 px-6"><span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container-highest text-on-surface-variant border border-outline-variant">Refunded</span></td>
+</tr>
+<tr class="hover:bg-surface-container-lowest/50 transition-colors">
+<td class="py-3 px-6 font-mono text-secondary">#TX-9018D</td>
+<td class="py-3 px-6 whitespace-nowrap">Oct 23, 11:05 AM</td>
+<td class="py-3 px-6 font-medium">Tahani Al-Jamil</td>
+<td class="py-3 px-6 text-on-surface-variant truncate max-w-[150px]" title="Event Management Mastery">Event Mgmt Mastery</td>
+<td class="py-3 px-6 text-right font-medium">$299.00</td>
+<td class="py-3 px-6">Stripe</td>
+<td class="py-3 px-6"><span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-primary-fixed text-on-primary-fixed">Success</span></td>
+</tr>
+<tr class="hover:bg-surface-container-lowest/50 transition-colors">
+<td class="py-3 px-6 font-mono text-secondary">#TX-9017E</td>
+<td class="py-3 px-6 whitespace-nowrap">Oct 22, 16:45 PM</td>
+<td class="py-3 px-6 font-medium">Michael</td>
+<td class="py-3 px-6 text-on-surface-variant truncate max-w-[150px]" title="Architecture of the Afterlife">Arch. of Afterlife</td>
+<td class="py-3 px-6 text-right font-medium">$199.00</td>
+<td class="py-3 px-6">Stripe</td>
+<td class="py-3 px-6"><span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-primary-fixed text-on-primary-fixed">Success</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-outline-variant bg-surface-container-lowest flex justify-between items-center text-meta-sm font-meta-sm text-secondary">
+<span>Showing 1-5 of 1,204 transactions</span>
+<div class="flex gap-2">
+<button class="px-2 py-1 border border-outline-variant rounded hover:bg-surface-container transition-colors disabled:opacity-50" disabled="">Prev</button>
+<button class="px-2 py-1 border border-outline-variant rounded hover:bg-surface-container transition-colors">Next</button>
+</div>
+</div>
+</div>
+<!-- Instructor Payouts Overview -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col h-full">
+<div class="p-6 border-b border-outline-variant">
+<h2 class="text-editorial-body font-editorial-body font-semibold text-on-surface">Instructor Payouts</h2>
+<p class="text-meta-sm font-meta-sm text-on-surface-variant mt-1">Pending balances for top earners.</p>
+</div>
+<div class="flex-1 p-6 flex flex-col gap-5 overflow-y-auto custom-scrollbar">
+<!-- Instructor Item 1 -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="Instructor avatar" class="w-10 h-10 rounded-full border border-outline-variant object-cover" data-alt="A professional headshot of a female academic instructor, slightly smiling, set against a neutral gray background. The lighting is bright and even, fitting for a modern digital dashboard interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkYTPkZLgE-_47l6p6tf_dYP_CFtDiXjpG3SvNcpvHqPeasr7Tm32xobP9T43wahLOHLSX_QOxBrBMBz6-qr9y56Nz_7lDkOoh7Q5zzzgMijFd1TcPZ5QVwzCkYXPGTIOrNyghxXmE-IVMwkktfZr6I0Vyq61vuUEmfzQQm3d5nO0PtRJBZydbJi7byZjpn4gwOSDTKMwWvfkwLX4ZN95Yz3g4L0e5Frpee13ghRskyb56PI5HPVDI92lzeZ7nS-KrS3lHbhkTlw"/>
+<div>
+<div class="text-body-standard font-body-standard font-medium text-on-surface">Dr. Sarah Chen</div>
+<div class="text-meta-sm font-meta-sm text-secondary">Data Science</div>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<div class="text-body-standard font-body-standard font-semibold text-on-surface">$4,250.00</div>
+<button class="text-label-caps font-label-caps text-primary hover:underline mt-1">Process</button>
+</div>
+</div>
+<!-- Instructor Item 2 -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="Instructor avatar" class="w-10 h-10 rounded-full border border-outline-variant object-cover" data-alt="A clear, professional portrait of a male professor with glasses, looking directly at the camera. The setting is minimal to maintain focus on the subject, matching a clean, corporate academic style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvEqtuUV8iQJB__t3MWRx_v-6GhDsBLlrf-hhCHiqW7QF2LEnDzy-gkn5mT71dqkgpuIeWZ6K9QrlohM1wpFHW50qfW0GmPf0HCYegaj6AyNtP7qCo89QzbQbgICh7S9TBLj5ooxS6fckCfos5fdBtFf7sZupmi__i0BEeT8sfMvgpu5KS0vbcgG5MeWYZHp5DpllE-E88KxbGlCrVj5vcPUB6I8Fr5ArtUpPPBocL9IoFqysy1t8xJaUihHLgUxYgqTm_NuVWYw"/>
+<div>
+<div class="text-body-standard font-body-standard font-medium text-on-surface">Prof. James Wilson</div>
+<div class="text-meta-sm font-meta-sm text-secondary">Humanities</div>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<div class="text-body-standard font-body-standard font-semibold text-on-surface">$3,120.50</div>
+<button class="text-label-caps font-label-caps text-primary hover:underline mt-1">Process</button>
+</div>
+</div>
+<!-- Instructor Item 3 -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="Instructor avatar" class="w-10 h-10 rounded-full border border-outline-variant object-cover" data-alt="A vibrant yet professional avatar of a young female instructor with dark hair, lit with soft daylight. The background is a crisp white, adhering to the application's light-mode design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQShZbqBR6N0Yzr5u9LqrsKkSI7oAzNCndmdaqaaIfPK0QRvmHmkLOtBFeEQNDD5Bu-6OWubKnJnAUCiTq8jkpk72wuguRk4kxsXyqghcaebEss9i6d4R7zMsbxelmtlZVynxHbn9sD6khh0KWItEX3OvzLihzojpEPoJr53YPea-6dqiNOTARGTHsS-A9iflPeN4Pmu7MgaGTNjjVbOoNgIdXEmIZtzBQiYhEEQxvnu0ErygI4h5fNxGib_gBZ488xb8t6pmLcg"/>
+<div>
+<div class="text-body-standard font-body-standard font-medium text-on-surface">Elena Rodriguez</div>
+<div class="text-meta-sm font-meta-sm text-secondary">Business</div>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<div class="text-body-standard font-body-standard font-semibold text-on-surface">$2,890.00</div>
+<button class="text-label-caps font-label-caps text-primary hover:underline mt-1">Process</button>
+</div>
+</div>
+<!-- Instructor Item 4 -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center text-on-surface-variant font-bold">
+                                    MK
+                                </div>
+<div>
+<div class="text-body-standard font-body-standard font-medium text-on-surface">Marcus King</div>
+<div class="text-meta-sm font-meta-sm text-secondary">Computer Science</div>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<div class="text-body-standard font-body-standard font-semibold text-on-surface">$1,450.00</div>
+<button class="text-label-caps font-label-caps text-primary hover:underline mt-1">Process</button>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-outline-variant bg-surface-container-low/50">
+<button class="w-full py-2 border border-outline-variant bg-surface-container-lowest rounded-md text-meta-sm font-meta-sm font-medium text-on-surface hover:bg-surface transition-colors">
+                            View All Payouts
+                        </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,178 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "tempAutoQueryInspect/1.0.0": {
+        "dependencies": {
+          "ServiceStack": "10.0.6",
+          "ServiceStack.Server": "10.0.6"
+        },
+        "runtime": {
+          "tempAutoQueryInspect.dll": {}
+        }
+      },
+      "ServiceStack/10.0.6": {
+        "dependencies": {
+          "ServiceStack.Client": "10.0.6",
+          "ServiceStack.Common": "10.0.6",
+          "ServiceStack.Interfaces": "10.0.6",
+          "ServiceStack.Text": "10.0.6"
+        },
+        "runtime": {
+          "lib/net10.0/ServiceStack.dll": {
+            "assemblyVersion": "6.0.0.0",
+            "fileVersion": "10.0.6.0"
+          }
+        }
+      },
+      "ServiceStack.Client/10.0.6": {
+        "dependencies": {
+          "ServiceStack.Interfaces": "10.0.6",
+          "ServiceStack.Text": "10.0.6"
+        },
+        "runtime": {
+          "lib/net10.0/ServiceStack.Client.dll": {
+            "assemblyVersion": "6.0.0.0",
+            "fileVersion": "10.0.6.0"
+          }
+        }
+      },
+      "ServiceStack.Common/10.0.6": {
+        "dependencies": {
+          "ServiceStack.Interfaces": "10.0.6",
+          "ServiceStack.Text": "10.0.6"
+        },
+        "runtime": {
+          "lib/net10.0/ServiceStack.Common.dll": {
+            "assemblyVersion": "6.0.0.0",
+            "fileVersion": "10.0.6.0"
+          }
+        }
+      },
+      "ServiceStack.Interfaces/10.0.6": {
+        "runtime": {
+          "lib/net10.0/ServiceStack.Interfaces.dll": {
+            "assemblyVersion": "6.0.0.0",
+            "fileVersion": "10.0.6.0"
+          }
+        }
+      },
+      "ServiceStack.OrmLite/10.0.6": {
+        "dependencies": {
+          "ServiceStack.Common": "10.0.6"
+        },
+        "runtime": {
+          "lib/net10.0/ServiceStack.OrmLite.dll": {
+            "assemblyVersion": "6.0.0.0",
+            "fileVersion": "10.0.6.0"
+          }
+        }
+      },
+      "ServiceStack.Redis/10.0.6": {
+        "dependencies": {
+          "ServiceStack.Common": "10.0.6",
+          "ServiceStack.Interfaces": "10.0.6",
+          "ServiceStack.Text": "10.0.6"
+        },
+        "runtime": {
+          "lib/net10.0/ServiceStack.Redis.dll": {
+            "assemblyVersion": "6.0.0.0",
+            "fileVersion": "10.0.6.0"
+          }
+        }
+      },
+      "ServiceStack.Server/10.0.6": {
+        "dependencies": {
+          "ServiceStack": "10.0.6",
+          "ServiceStack.Client": "10.0.6",
+          "ServiceStack.Common": "10.0.6",
+          "ServiceStack.Interfaces": "10.0.6",
+          "ServiceStack.OrmLite": "10.0.6",
+          "ServiceStack.Redis": "10.0.6",
+          "ServiceStack.Text": "10.0.6"
+        },
+        "runtime": {
+          "lib/net10.0/ServiceStack.Server.dll": {
+            "assemblyVersion": "6.0.0.0",
+            "fileVersion": "10.0.6.0"
+          }
+        }
+      },
+      "ServiceStack.Text/10.0.6": {
+        "runtime": {
+          "lib/net10.0/ServiceStack.Text.dll": {
+            "assemblyVersion": "6.0.0.0",
+            "fileVersion": "10.0.6.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "tempAutoQueryInspect/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "ServiceStack/10.0.6": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-8YcGCijbLcfRt0Bc2vFH6zMqueQH0GMPkGmnB0lo/qMNLiRNQLK6h5eZ463CfkOgovI3qX8/Aqs6eqqC3ui5bg==",
+      "path": "servicestack/10.0.6",
+      "hashPath": "servicestack.10.0.6.nupkg.sha512"
+    },
+    "ServiceStack.Client/10.0.6": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-1kfZ8AkKJUm/iFTaO30FHHcv/IrMWMcQwaS4HI06ZdFa1DmukInIByIO3NPHaoDcP0sfX9+WgEp4NOWlNZUDtQ==",
+      "path": "servicestack.client/10.0.6",
+      "hashPath": "servicestack.client.10.0.6.nupkg.sha512"
+    },
+    "ServiceStack.Common/10.0.6": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-xfyj4UojtldXBtruKD8sf+DVrqVzbqkg1QwxhHiEfltw6MWq5GBxV/5TmLQ+OHrfzYplqHgasM7lxNl/95Yeaw==",
+      "path": "servicestack.common/10.0.6",
+      "hashPath": "servicestack.common.10.0.6.nupkg.sha512"
+    },
+    "ServiceStack.Interfaces/10.0.6": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Rh1ccPU6nIPuzRaKWfpzDz3aDscIJYMfi9CyHJO4LT7vWYor73UKnz+wTOQd1C1zVZgt2lhg7r5G6QQJHr2qig==",
+      "path": "servicestack.interfaces/10.0.6",
+      "hashPath": "servicestack.interfaces.10.0.6.nupkg.sha512"
+    },
+    "ServiceStack.OrmLite/10.0.6": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-rDD+WLRVck8xheJej5Pu6d6OT8uq8ZjSm5+eijBUlFVUkz4LWE7bfH1ZhEku5BmsjZ5hOb4P6LVn53O/GKPonA==",
+      "path": "servicestack.ormlite/10.0.6",
+      "hashPath": "servicestack.ormlite.10.0.6.nupkg.sha512"
+    },
+    "ServiceStack.Redis/10.0.6": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-WzXHSuEcTXrP8jeGyQ8K8c1TpwZGVyc7HGgsIpFm8ZITDKTGQP0oXsDqam1PhKpepDzBMzBDkY/tv167Jw8bIg==",
+      "path": "servicestack.redis/10.0.6",
+      "hashPath": "servicestack.redis.10.0.6.nupkg.sha512"
+    },
+    "ServiceStack.Server/10.0.6": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-XKMHi1xzmWlMV+Ey/8KvMZQpqbuVMo4zEX06pFRQ4UpqbWmOSLNIqvnpAXuTGt5QTlDn9w+weBgxqriuTOCCGg==",
+      "path": "servicestack.server/10.0.6",
+      "hashPath": "servicestack.server.10.0.6.nupkg.sha512"
+    },
+    "ServiceStack.Text/10.0.6": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-TzHW0+BC681M/ShESA9uPmMjkgGIXHYEprpvRXsOv647+7MAcpKC3vdmmtuGWTkqb4SuqnXIckg/4+kEWEUYQQ==",
+      "path": "servicestack.text/10.0.6",
+      "hashPath": "servicestack.text.10.0.6.nupkg.sha512"
+    }
+  }
+}

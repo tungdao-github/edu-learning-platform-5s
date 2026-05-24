@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Search &amp; Advanced Filters - Academic Precision</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#565e74",
+                    "inverse-surface": "#2d3133",
+                    "surface-dim": "#d8dadc",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-secondary-container": "#5c647a",
+                    "inverse-on-surface": "#eff1f3",
+                    "surface-bright": "#f7f9fb",
+                    "surface-variant": "#e0e3e5",
+                    "on-secondary-fixed": "#131b2e",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#0b1c30",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-surface": "#191c1e",
+                    "tertiary-container": "#5e6e85",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "surface-container-low": "#f2f4f6",
+                    "primary-fixed": "#dbe1ff",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "primary-container": "#2563eb",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e0e3e5",
+                    "primary": "#004ac6",
+                    "tertiary": "#46566c",
+                    "on-primary-fixed": "#00174b",
+                    "secondary-fixed": "#dae2fd",
+                    "on-background": "#191c1e",
+                    "on-surface-variant": "#434655",
+                    "surface-tint": "#0053db",
+                    "outline-variant": "#c3c6d7",
+                    "on-tertiary-container": "#e9f0ff",
+                    "tertiary-fixed": "#d3e4fe",
+                    "inverse-primary": "#b4c5ff",
+                    "outline": "#737686",
+                    "surface-container-high": "#e6e8ea",
+                    "on-primary-container": "#eeefff",
+                    "surface": "#f7f9fb",
+                    "background": "#f7f9fb",
+                    "surface-container": "#eceef0",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "tertiary-fixed-dim": "#b7c8e1",
+                    "on-error-container": "#93000a",
+                    "secondary-container": "#dae2fd",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "gutter-mobile": "16px",
+                    "gutter-desktop": "32px",
+                    "container-max": "1280px",
+                    "content-max-reading": "720px",
+                    "section-gap": "80px"
+            },
+            "fontFamily": {
+                    "label-caps": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "display-lg-mobile": [
+                            "Inter"
+                    ],
+                    "body-standard": [
+                            "Inter"
+                    ],
+                    "editorial-body": [
+                            "Inter"
+                    ],
+                    "meta-sm": [
+                            "Inter"
+                    ],
+                    "display-lg": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "label-caps": [
+                            "12px",
+                            {
+                                    "lineHeight": "1",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md": [
+                            "30px",
+                            {
+                                    "lineHeight": "1.3",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-lg-mobile": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-standard": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.5",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "editorial-body": [
+                            "18px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "meta-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ]
+            }
+        },
+        },
+      }
+    </script>
+<style>
+        /* Custom scrollbar for sidebar */
+        .sidebar-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background-color: #c3c6d7;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-standard text-body-standard antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline fixed top-0 left-0 w-full z-50 flex justify-between items-center h-16 px-gutter-desktop max-w-container-max mx-auto shadow-sm">
+<div class="flex items-center gap-8 h-full">
+<a class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight" href="#">Academic Precision</a>
+<div class="hidden md:flex items-center gap-6 h-full">
+<a class="text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary pb-1 h-full flex items-center mt-[2px] opacity-80 duration-150 font-medium" href="#">Browse Courses</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors h-full flex items-center" href="#">Institutions</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors h-full flex items-center" href="#">Research</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors h-full flex items-center" href="#">About</a>
+</div>
+</div>
+<div class="flex flex-1 max-w-md mx-8">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface border border-outline-variant rounded-full text-body-standard focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors text-on-surface" placeholder="Search courses, topics..." type="text" value="Quantitative Analysis"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary transition-colors">Sign In</button>
+<button class="bg-primary-container text-on-primary-container px-4 py-2 rounded-lg font-medium hover:bg-primary hover:text-on-primary transition-colors text-meta-sm font-meta-sm">Enterprise</button>
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A small circular user profile picture showing a young professional woman with short hair, wearing a clean modern blouse against a neutral background. High key lighting, sharp focus, professional academic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgC4DmpquFmoEacJiWzpvzg_9QGS010wT7wkMhH3yLf2oA7f8awx8dWPHsu37lSUfCjeKc3SgNgSaZwCK0NlSIJrBAk9W3hg0A80L3Vuia4D2B4k2WfvmYW0QzYZrD4ULKt0goudgODgnavHx20jOorc95P2iPMCHX0TYBIyIBw7m_Wd2v7ukLSp4FsSTS6EF-K8KryQCHjEvZ1B3d7bmrDFrbee4olTUeSMcXglBJ7sD_jxKDmBeBTVOQS6uuLQABs7j-Hr2rWw"/>
+</div>
+</nav>
+<!-- Main Layout Container -->
+<div class="flex-1 flex pt-16 max-w-container-max mx-auto w-full">
+<!-- SideNavBar (Filters) -->
+<aside class="hidden lg:flex flex-col p-6 gap-4 bg-surface-container-low dark:bg-on-secondary-fixed-variant border-r border-outline-variant h-[calc(100vh-4rem)] w-64 sticky top-16 overflow-y-auto sidebar-scroll shrink-0">
+<div class="mb-2">
+<h2 class="text-body-standard font-bold text-on-surface">Filters</h2>
+<p class="text-meta-sm font-meta-sm text-on-surface-variant mt-1">Refine your search</p>
+</div>
+<!-- Categories -->
+<div class="mt-4">
+<h3 class="text-label-caps font-label-caps text-on-surface-variant mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">category</span> Category
+                </h3>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2 text-meta-sm font-meta-sm text-on-surface cursor-pointer">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span>Data Science</span>
+</label>
+<label class="flex items-center gap-2 text-meta-sm font-meta-sm text-on-surface cursor-pointer">
+<input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span>Machine Learning</span>
+</label>
+<label class="flex items-center gap-2 text-meta-sm font-meta-sm text-on-surface cursor-pointer">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span>Statistics</span>
+</label>
+<label class="flex items-center gap-2 text-meta-sm font-meta-sm text-on-surface cursor-pointer">
+<input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span>Economics</span>
+</label>
+<button class="text-primary text-meta-sm font-meta-sm text-left mt-1 hover:underline">Show 12 more</button>
+</div>
+</div>
+<hr class="border-outline-variant my-2"/>
+<!-- Price -->
+<div>
+<h3 class="text-label-caps font-label-caps text-on-surface-variant mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">payments</span> Price
+                </h3>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2 text-meta-sm font-meta-sm text-on-surface cursor-pointer">
+<input class="border-outline-variant text-primary focus:ring-primary" name="price" type="radio"/>
+<span>Free</span>
+</label>
+<label class="flex items-center gap-2 text-meta-sm font-meta-sm text-on-surface cursor-pointer">
+<input checked="" class="border-outline-variant text-primary focus:ring-primary" name="price" type="radio"/>
+<span>Paid</span>
+</label>
+</div>
+</div>
+<hr class="border-outline-variant my-2"/>
+<!-- Level -->
+<div>
+<h3 class="text-label-caps font-label-caps text-on-surface-variant mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">bar_chart</span> Level
+                </h3>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2 text-meta-sm font-meta-sm text-on-surface cursor-pointer">
+<input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span>Beginner</span>
+</label>
+<label class="flex items-center gap-2 text-meta-sm font-meta-sm text-on-surface cursor-pointer">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span>Intermediate</span>
+</label>
+<label class="flex items-center gap-2 text-meta-sm font-meta-sm text-on-surface cursor-pointer">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span>Advanced</span>
+</label>
+</div>
+</div>
+<hr class="border-outline-variant my-2"/>
+<!-- Rating -->
+<div>
+<h3 class="text-label-caps font-label-caps text-on-surface-variant mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">star</span> Rating
+                </h3>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2 text-meta-sm font-meta-sm text-on-surface cursor-pointer">
+<input checked="" class="border-outline-variant text-primary focus:ring-primary" name="rating" type="radio"/>
+<span class="flex items-center text-on-surface-variant"><span class="material-symbols-outlined text-[16px] text-[#f59e0b]" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined text-[16px] text-[#f59e0b]" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined text-[16px] text-[#f59e0b]" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined text-[16px] text-[#f59e0b]" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined text-[16px] text-[#f59e0b]" style="font-variation-settings: 'FILL' 1;">star_half</span> &amp; Up (4.5+)</span>
+</label>
+<label class="flex items-center gap-2 text-meta-sm font-meta-sm text-on-surface cursor-pointer">
+<input class="border-outline-variant text-primary focus:ring-primary" name="rating" type="radio"/>
+<span class="flex items-center text-on-surface-variant"><span class="material-symbols-outlined text-[16px] text-[#f59e0b]" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined text-[16px] text-[#f59e0b]" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined text-[16px] text-[#f59e0b]" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined text-[16px] text-[#f59e0b]" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined text-[16px] text-outline">star_outline</span> &amp; Up (4.0+)</span>
+</label>
+</div>
+</div>
+<div class="mt-auto pt-6">
+<button class="w-full bg-primary-container text-on-primary-container py-2 rounded-lg font-bold text-meta-sm hover:bg-primary hover:text-on-primary transition-colors">Apply Filters</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 p-6 md:p-10 w-full min-w-0 bg-background">
+<!-- Header Section -->
+<div class="mb-8">
+<h1 class="text-headline-md font-headline-md text-on-surface mb-2">Search Results for <span class="text-primary font-bold">"Quantitative Analysis"</span></h1>
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mt-4">
+<p class="text-body-standard font-body-standard text-on-surface-variant">124 courses found</p>
+<div class="flex items-center gap-3">
+<span class="text-meta-sm font-meta-sm text-on-surface-variant">Sort by:</span>
+<select class="bg-surface-container-lowest border border-outline-variant rounded-md py-1.5 pl-3 pr-8 text-meta-sm font-meta-sm text-on-surface focus:border-primary focus:ring-0 cursor-pointer">
+<option>Relevance</option>
+<option>Highest Rated</option>
+<option>Newest</option>
+</select>
+</div>
+</div>
+<!-- Active Filters Chips -->
+<div class="flex flex-wrap items-center gap-2 mt-6">
+<span class="text-label-caps font-label-caps text-on-surface-variant mr-1">ACTIVE FILTERS:</span>
+<div class="inline-flex items-center gap-1 bg-surface-container-high px-3 py-1 rounded-full text-meta-sm font-meta-sm text-on-surface">
+                        Data Science 
+                        <button class="material-symbols-outlined text-[16px] text-on-surface-variant hover:text-error">close</button>
+</div>
+<div class="inline-flex items-center gap-1 bg-surface-container-high px-3 py-1 rounded-full text-meta-sm font-meta-sm text-on-surface">
+                        Statistics 
+                        <button class="material-symbols-outlined text-[16px] text-on-surface-variant hover:text-error">close</button>
+</div>
+<div class="inline-flex items-center gap-1 bg-surface-container-high px-3 py-1 rounded-full text-meta-sm font-meta-sm text-on-surface">
+                        Paid 
+                        <button class="material-symbols-outlined text-[16px] text-on-surface-variant hover:text-error">close</button>
+</div>
+<div class="inline-flex items-center gap-1 bg-surface-container-high px-3 py-1 rounded-full text-meta-sm font-meta-sm text-on-surface">
+                        Intermediate/Advanced
+                        <button class="material-symbols-outlined text-[16px] text-on-surface-variant hover:text-error">close</button>
+</div>
+<button class="text-primary text-meta-sm font-meta-sm hover:underline ml-2">Clear All</button>
+</div>
+</div>
+<!-- Results Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Course Card 1 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden hover:shadow-md transition-shadow flex flex-col group cursor-pointer">
+<div class="relative h-48 w-full overflow-hidden bg-surface-container">
+<div class="absolute inset-0 bg-gradient-to-tr from-secondary-container to-primary-container opacity-20"></div>
+<img alt="Data visualization dashboard" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A modern computer screen displaying complex data visualization charts, graphs, and quantitative analysis metrics. The lighting is crisp and academic, set in a clean, modern research laboratory or office space with a bright, professional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWyufRrIa2_xhYQFZoSig10TC4ucbayOpsBzJLPAGefgbKhSJrf70fs-TcZcxNiHa7nfESvKL1BHTUbOTIfJKLIANwTKT3SQXDlXALmrhRiNxeM4TcmcKmruSqb3kq0xxKcHR5j4X_8k-A5YWQ5sPGoHVubsillAO-oNyNQrPmn3wk_uuo0HFu-ck6IjahMnDCN65SWV53N8tabsmaKF0ZDYhvAtnWtRn-mrae4V0pHM-Jl3XWmtNYdNPf_rMqu97xBiPLhY99xg"/>
+<div class="absolute top-3 left-3 bg-surface-container-lowest text-on-surface px-2 py-1 rounded text-label-caps font-label-caps shadow-sm">
+                            Advanced
+                        </div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<h3 class="text-editorial-body font-editorial-body font-bold text-on-surface mb-2 line-clamp-2 group-hover:text-primary transition-colors">Advanced Quantitative Methods in Applied Economics</h3>
+<p class="text-meta-sm font-meta-sm text-on-surface-variant mb-4 line-clamp-2">Master econometric modeling and advanced statistical techniques for rigorous economic analysis and forecasting.</p>
+<div class="mt-auto">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">person</span>
+<span class="text-meta-sm font-meta-sm text-on-surface">Dr. Elena Rostova</span>
+</div>
+<div class="flex items-center justify-between border-t border-outline-variant pt-3 mt-3">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-[#f59e0b]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-meta-sm font-meta-sm font-bold text-on-surface">4.8</span>
+<span class="text-meta-sm font-meta-sm text-on-surface-variant ml-1">(1,240)</span>
+</div>
+<div class="text-body-standard font-body-standard font-bold text-on-surface">
+                                    $149
+                                </div>
+</div>
+</div>
+</div>
+</article>
+<!-- Course Card 2 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden hover:shadow-md transition-shadow flex flex-col group cursor-pointer">
+<div class="relative h-48 w-full overflow-hidden bg-surface-container">
+<img alt="Students in lecture hall" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A brightly lit modern university lecture hall viewed from the perspective of a student desk. Sharp focus on a notebook with mathematical equations, with a blurred professor writing on a whiteboard in the background. High key, academic, professional mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLJprzNpIGqjmUW5E6oZkEoVruaJ470_RA4LBBLxxQsdMMQNJdnsZfiR9CQKsekVM6FaJPeNhLODrvMkqBO2UPd0EX_bRznABJfZsIqO0tr8K7AdYOsEBmmqjdljWaNnv7O7SXksw3hl9w74QI7rYpXTm-JvdAoKdh1F000gkTOW0WLiqCW2r9zB_0oSTxhngL7r4Hd-CT658iQnNB5cX2rIjH5chE2cJl_ESJA0KJaL3TpD2gAniWgX0cwCWPOfbOpHeXWrDW_g"/>
+<div class="absolute top-3 left-3 bg-surface-container-lowest text-on-surface px-2 py-1 rounded text-label-caps font-label-caps shadow-sm">
+                            Intermediate
+                        </div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<h3 class="text-editorial-body font-editorial-body font-bold text-on-surface mb-2 line-clamp-2 group-hover:text-primary transition-colors">Foundations of Statistical Inference</h3>
+<p class="text-meta-sm font-meta-sm text-on-surface-variant mb-4 line-clamp-2">A comprehensive grounding in probability theory, hypothesis testing, and foundational quantitative logic.</p>
+<div class="mt-auto">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">person</span>
+<span class="text-meta-sm font-meta-sm text-on-surface">Prof. Marcus Chen</span>
+</div>
+<div class="flex items-center justify-between border-t border-outline-variant pt-3 mt-3">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-[#f59e0b]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-meta-sm font-meta-sm font-bold text-on-surface">4.9</span>
+<span class="text-meta-sm font-meta-sm text-on-surface-variant ml-1">(3,892)</span>
+</div>
+<div class="text-body-standard font-body-standard font-bold text-on-surface">
+                                    $89
+                                </div>
+</div>
+</div>
+</div>
+</article>
+<!-- Course Card 3 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden hover:shadow-md transition-shadow flex flex-col group cursor-pointer">
+<div class="relative h-48 w-full overflow-hidden bg-surface-container">
+<img alt="Financial charts and graphs" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close up macro shot of printed financial documents with bar charts and line graphs overlaid with a modern tablet displaying data analytics software. The setting is a clean, bright, white desk in a corporate or academic setting. Professional and analytical mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQ0Ml9ylBUHxWThgiZ_hSkHnVXvfB2Du_BKHvokl5en2uJJ5EYVO63qIBqWOEgyND5qxGro4AiC3yh6-PqL2iT9HKKodgyCrnh-0VrBhSkqlWIaT6xcDMCOcGjgo2NSQEON4mU483idjLIDvvnWnv7SzGYDCE53WEw4sBM2-ZHDp6ZVs9h_lKh5Am15hLLT77hDML-FY2nmBZwcYNuF5kZgwaZiPmPyJFilc0A4RycbGGXp7Iwbp_ubgKW_QhyepHfUMOaYbrwpA"/>
+<div class="absolute top-3 left-3 bg-surface-container-lowest text-on-surface px-2 py-1 rounded text-label-caps font-label-caps shadow-sm">
+                            Advanced
+                        </div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<h3 class="text-editorial-body font-editorial-body font-bold text-on-surface mb-2 line-clamp-2 group-hover:text-primary transition-colors">Quantitative Finance &amp; Risk Management</h3>
+<p class="text-meta-sm font-meta-sm text-on-surface-variant mb-4 line-clamp-2">Apply stochastic calculus and time-series analysis to model financial markets and evaluate institutional risk.</p>
+<div class="mt-auto">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">person</span>
+<span class="text-meta-sm font-meta-sm text-on-surface">Sarah Jenkins, Ph.D.</span>
+</div>
+<div class="flex items-center justify-between border-t border-outline-variant pt-3 mt-3">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-[#f59e0b]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-meta-sm font-meta-sm font-bold text-on-surface">4.7</span>
+<span class="text-meta-sm font-meta-sm text-on-surface-variant ml-1">(856)</span>
+</div>
+<div class="text-body-standard font-body-standard font-bold text-on-surface">
+                                    $199
+                                </div>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- Pagination (Simplified) -->
+<div class="mt-12 flex justify-center items-center gap-2">
+<button class="w-10 h-10 rounded border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded bg-primary text-on-primary font-bold text-meta-sm font-meta-sm flex items-center justify-center">1</button>
+<button class="w-10 h-10 rounded border border-outline-variant text-on-surface font-bold text-meta-sm font-meta-sm hover:bg-surface-container-high flex items-center justify-center transition-colors">2</button>
+<button class="w-10 h-10 rounded border border-outline-variant text-on-surface font-bold text-meta-sm font-meta-sm hover:bg-surface-container-high flex items-center justify-center transition-colors">3</button>
+<span class="text-on-surface-variant mx-1">...</span>
+<button class="w-10 h-10 rounded border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant w-full mt-auto">
+<div class="w-full py-12 px-gutter-desktop flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto gap-6">
+<div class="text-body-standard font-bold text-on-surface">
+                © 2024 Academic Precision. All rights reserved.
+            </div>
+<div class="flex flex-wrap items-center gap-6 justify-center">
+<a class="text-on-surface-variant dark:text-surface-variant text-meta-sm font-meta-sm hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-surface-variant text-meta-sm font-meta-sm hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-surface-variant text-meta-sm font-meta-sm hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Help Center</a>
+<a class="text-on-surface-variant dark:text-surface-variant text-meta-sm font-meta-sm hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Contact Us</a>
+</div>
+</div>
+</footer>
+</body></html>

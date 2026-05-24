@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Global System Logs - EduPrecision</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#d3e4fe",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#b4c5ff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "inverse-surface": "#2d3133",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "on-surface-variant": "#434655",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#dae2fd",
+                        "on-error": "#ffffff",
+                        "secondary": "#565e74",
+                        "primary-container": "#2563eb",
+                        "on-secondary-container": "#5c647a",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "secondary-fixed": "#dae2fd",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-tint": "#0053db",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#00174b",
+                        "surface-dim": "#d8dadc",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-container": "#e9f0ff",
+                        "surface-variant": "#e0e3e5",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface": "#f7f9fb",
+                        "on-primary-container": "#eeefff",
+                        "primary": "#004ac6",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-background": "#191c1e",
+                        "outline-variant": "#c3c6d7",
+                        "outline": "#737686",
+                        "tertiary": "#46566c",
+                        "background": "#f7f9fb",
+                        "tertiary-container": "#5e6e85",
+                        "surface-container-high": "#e6e8ea",
+                        "primary-fixed": "#dbe1ff",
+                        "on-surface": "#191c1e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "content-max-reading": "720px",
+                        "section-gap": "80px",
+                        "gutter-desktop": "32px",
+                        "gutter-mobile": "16px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "meta-sm": ["Inter"],
+                        "editorial-body": ["Inter"],
+                        "body-standard": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-md": ["30px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "meta-sm": ["14px", { "lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "editorial-body": ["18px", { "lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "body-standard": ["16px", { "lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="hidden md:flex bg-surface dark:bg-surface-dim font-body-standard text-body-standard h-screen w-64 fixed left-0 top-0 border-r border-outline-variant dark:border-outline flex-col h-full py-gutter-desktop z-40">
+<div class="px-6 mb-8">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">EduPrecision</h1>
+<p class="text-secondary dark:text-secondary-fixed-dim text-meta-sm font-meta-sm">Admin Console</p>
+</div>
+<div class="flex-1 overflow-y-auto">
+<ul class="space-y-1 px-4">
+<li>
+<a class="flex items-center px-4 py-3 text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:opacity-80 rounded" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+                        Dashboard
+                    </a>
+</li>
+<li>
+<a class="flex items-center px-4 py-3 text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:opacity-80 rounded" href="#">
+<span class="material-symbols-outlined mr-3">menu_book</span>
+                        Curriculum
+                    </a>
+</li>
+<li>
+<a class="flex items-center px-4 py-3 text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:opacity-80 rounded" href="#">
+<span class="material-symbols-outlined mr-3">group</span>
+                        Students
+                    </a>
+</li>
+<li>
+<a class="flex items-center px-4 py-3 text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:opacity-80 rounded" href="#">
+<span class="material-symbols-outlined mr-3">monitoring</span>
+                        Analytics
+                    </a>
+</li>
+<li>
+<a class="flex items-center px-4 py-3 text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:opacity-80 rounded" href="#">
+<span class="material-symbols-outlined mr-3">payments</span>
+                        Finance
+                    </a>
+</li>
+<li>
+<a class="flex items-center px-4 py-3 text-primary dark:text-primary-fixed font-bold border-r-4 border-primary bg-surface-container-low cursor-pointer active:opacity-80 rounded-l" href="#">
+<span class="material-symbols-outlined mr-3" style="font-variation-settings: 'FILL' 1;">settings</span>
+                        Settings
+                    </a>
+</li>
+</ul>
+</div>
+<div class="px-6 mt-auto">
+<button class="w-full bg-primary-container text-on-primary py-2 px-4 rounded-lg font-body-standard text-body-standard font-bold hover:opacity-90 transition-opacity">
+                Create New Course
+            </button>
+<ul class="mt-4 space-y-1">
+<li>
+<a class="flex items-center py-2 text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined mr-3">help</span>
+                        Help Center
+                    </a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 md:ml-64 flex flex-col min-h-screen relative">
+<!-- TopNavBar -->
+<header class="hidden md:flex bg-surface-bright dark:bg-surface-container-lowest font-body-standard text-body-standard fixed top-0 right-0 left-64 h-16 border-b border-outline-variant dark:border-outline flex items-center justify-between px-gutter-desktop z-30">
+<div class="flex items-center space-x-6">
+<!-- Search could go here based on "search_bar": "on_left" -->
+<div class="relative focus-within:ring-2 focus-within:ring-primary rounded-lg">
+<span class="material-symbols-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 border border-outline-variant rounded-lg bg-surface-container-lowest text-on-surface focus:outline-none w-64 text-meta-sm font-meta-sm" placeholder="Search logs..." type="text"/>
+</div>
+</div>
+<nav class="flex items-center space-x-6">
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all py-4" href="#">Directives</a>
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all py-4" href="#">Reports</a>
+</nav>
+<div class="flex items-center space-x-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">apps</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden">
+<img alt="Administrator Profile" class="w-full h-full object-cover" data-alt="A small, circular avatar image showing the initials 'AP' for Admin Profile, using a clean, modern, blue and grey color scheme consistent with a corporate administrative interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIRnfNsmUP5KouYPr969uUamNUFzgS0jC9R3MHy80mB50LEvG6ClfsNoLJ7VghmNIPG6fZGNSc_o_o4T9uIEiJLpcA55p7kVuDK8tHQpaxgUQXB6KKaw7N5mpXin7nOnAJyyTxpvlMtYmaTcKjOaPeoa82iTN5N9KKOHG2E_3EocosRRRibOGHfazkW5Odxu6qvY3b0cZim521bVV6QpH_YI3WBVUjbhOdwsmvb-TxeIMZK-QpDIAL1I4l2AxnRaCFlhtC4AGp9w"/>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 mt-16 p-gutter-mobile md:p-gutter-desktop max-w-container-max mx-auto w-full">
+<!-- Header Section -->
+<div class="mb-8">
+<h2 class="font-headline-md text-headline-md text-on-background">Global System Logs</h2>
+<p class="font-meta-sm text-meta-sm text-secondary mt-1">Technical audit trail and security event monitoring.</p>
+</div>
+<!-- System Health Widgets -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-outline-variant shadow-sm flex flex-col">
+<span class="font-label-caps text-label-caps text-secondary mb-2 uppercase tracking-wider">Active Sessions</span>
+<div class="flex items-end justify-between">
+<span class="font-headline-md text-headline-md text-primary">1,248</span>
+<span class="text-meta-sm font-meta-sm text-green-600 flex items-center"><span class="material-symbols-outlined text-sm mr-1">trending_up</span> +5%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-outline-variant shadow-sm flex flex-col">
+<span class="font-label-caps text-label-caps text-secondary mb-2 uppercase tracking-wider">Failed Logins (24h)</span>
+<div class="flex items-end justify-between">
+<span class="font-headline-md text-headline-md text-error">42</span>
+<span class="text-meta-sm font-meta-sm text-error flex items-center"><span class="material-symbols-outlined text-sm mr-1">warning</span> Alert</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-outline-variant shadow-sm flex flex-col">
+<span class="font-label-caps text-label-caps text-secondary mb-2 uppercase tracking-wider">API Latency</span>
+<div class="flex items-end justify-between">
+<span class="font-headline-md text-headline-md text-on-background">124ms</span>
+<span class="text-meta-sm font-meta-sm text-secondary">Avg</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-outline-variant shadow-sm flex flex-col">
+<span class="font-label-caps text-label-caps text-secondary mb-2 uppercase tracking-wider">Server Load</span>
+<div class="flex items-end justify-between">
+<span class="font-headline-md text-headline-md text-on-background">34%</span>
+<div class="w-16 h-2 bg-surface-container-high rounded-full overflow-hidden self-center ml-2">
+<div class="bg-primary h-full" style="width: 34%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Logs Interface Container -->
+<div class="flex flex-col lg:flex-row gap-6 h-[800px]">
+<!-- Main Logs View -->
+<div class="flex-1 flex flex-col bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm overflow-hidden">
+<!-- Filtering Bar -->
+<div class="p-4 border-b border-outline-variant bg-surface flex flex-wrap gap-4 items-center justify-between">
+<div class="flex flex-wrap gap-3 flex-1">
+<div class="relative min-w-[200px]">
+<span class="material-symbols-outlined absolute left-2 top-1/2 transform -translate-y-1/2 text-outline text-sm">search</span>
+<input class="w-full pl-8 pr-3 py-1.5 border border-outline-variant rounded bg-surface-container-lowest text-meta-sm font-meta-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors" placeholder="User, IP, or Event ID" type="text"/>
+</div>
+<select class="border border-outline-variant rounded bg-surface-container-lowest text-meta-sm font-meta-sm py-1.5 px-3 focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+<option>Last 24 Hours</option>
+<option>Last 7 Days</option>
+<option>Last 30 Days</option>
+<option>Custom Range...</option>
+</select>
+<select class="border border-outline-variant rounded bg-surface-container-lowest text-meta-sm font-meta-sm py-1.5 px-3 focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+<option value="">All Levels</option>
+<option value="info">Info</option>
+<option value="warning">Warning</option>
+<option value="error">Error</option>
+<option value="critical">Critical</option>
+</select>
+<select class="border border-outline-variant rounded bg-surface-container-lowest text-meta-sm font-meta-sm py-1.5 px-3 focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+<option value="">All Sources</option>
+<option>Authentication</option>
+<option>Payment Gateway</option>
+<option>Database</option>
+<option>API</option>
+</select>
+</div>
+<button class="bg-surface-container-high hover:bg-surface-variant text-on-surface px-3 py-1.5 rounded font-meta-sm text-meta-sm border border-outline-variant transition-colors flex items-center">
+<span class="material-symbols-outlined text-sm mr-1">download</span> Export
+                        </button>
+</div>
+<!-- Log Table -->
+<div class="flex-1 overflow-auto bg-surface-container-lowest">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface sticky top-0 border-b border-outline-variant z-10">
+<tr>
+<th class="py-3 px-4 font-label-caps text-label-caps text-secondary uppercase tracking-wider">Timestamp</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-secondary uppercase tracking-wider">Level</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-secondary uppercase tracking-wider">Entity</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-secondary uppercase tracking-wider">IP Address</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-secondary uppercase tracking-wider">Event</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-secondary uppercase tracking-wider text-right">Action</th>
+</tr>
+</thead>
+<tbody class="font-meta-sm text-meta-sm font-mono divide-y divide-outline-variant">
+<!-- Row 1 - Error -->
+<tr class="hover:bg-surface transition-colors group cursor-pointer bg-error-container/10">
+<td class="py-3 px-4 text-secondary whitespace-nowrap">2023-10-27 14:32:01</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-error-container text-on-error-container">
+                                            ERROR
+                                        </span>
+</td>
+<td class="py-3 px-4">usr_892b4x</td>
+<td class="py-3 px-4 text-secondary">192.168.1.45</td>
+<td class="py-3 px-4 truncate max-w-xs">Failed authentication attempt (invalid password)</td>
+<td class="py-3 px-4 text-right">
+<button class="text-primary hover:text-primary-container font-semibold">View</button>
+</td>
+</tr>
+<!-- Row 2 - Info -->
+<tr class="hover:bg-surface transition-colors group cursor-pointer">
+<td class="py-3 px-4 text-secondary whitespace-nowrap">2023-10-27 14:31:15</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-tertiary-fixed text-on-tertiary-fixed">
+                                            INFO
+                                        </span>
+</td>
+<td class="py-3 px-4">sys_cron</td>
+<td class="py-3 px-4 text-secondary">10.0.0.12</td>
+<td class="py-3 px-4 truncate max-w-xs">Database backup completed successfully</td>
+<td class="py-3 px-4 text-right">
+<button class="text-primary hover:text-primary-container font-semibold">View</button>
+</td>
+</tr>
+<!-- Row 3 - Warning -->
+<tr class="hover:bg-surface transition-colors group cursor-pointer">
+<td class="py-3 px-4 text-secondary whitespace-nowrap">2023-10-27 14:28:44</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-secondary-container text-on-secondary-container">
+                                            WARN
+                                        </span>
+</td>
+<td class="py-3 px-4">api_gateway</td>
+<td class="py-3 px-4 text-secondary">-</td>
+<td class="py-3 px-4 truncate max-w-xs">High latency detected on endpoint /api/v2/reports</td>
+<td class="py-3 px-4 text-right">
+<button class="text-primary hover:text-primary-container font-semibold">View</button>
+</td>
+</tr>
+<!-- Row 4 - Critical -->
+<tr class="hover:bg-surface transition-colors group cursor-pointer bg-error/5">
+<td class="py-3 px-4 text-secondary whitespace-nowrap">2023-10-27 14:15:00</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-error text-on-error">
+                                            CRIT
+                                        </span>
+</td>
+<td class="py-3 px-4">payment_svc</td>
+<td class="py-3 px-4 text-secondary">203.0.113.5</td>
+<td class="py-3 px-4 truncate max-w-xs font-semibold">Connection to payment gateway lost</td>
+<td class="py-3 px-4 text-right">
+<button class="text-primary hover:text-primary-container font-semibold">View</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Detail Panel (Placeholder) -->
+<div class="w-full lg:w-96 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm flex flex-col overflow-hidden">
+<div class="p-4 border-b border-outline-variant bg-surface flex justify-between items-center">
+<h3 class="font-body-standard text-body-standard font-semibold">Log Details</h3>
+<button class="text-outline hover:text-on-surface"><span class="material-symbols-outlined text-sm">close</span></button>
+</div>
+<div class="p-4 overflow-auto flex-1 bg-[#1e1e1e] text-[#d4d4d4] font-mono text-xs">
+<pre><code>{
+  "timestamp": "2023-10-27T14:32:01Z",
+  "level": "ERROR",
+  "source": "Authentication",
+  "event_id": "evt_90823xjf",
+  "entity": {
+    "type": "user",
+    "id": "usr_892b4x"
+  },
+  "network": {
+    "ip": "192.168.1.45",
+    "user_agent": "Mozilla/5.0..."
+  },
+  "message": "Failed authentication attempt",
+  "details": {
+    "reason": "invalid_password",
+    "attempts_count": 3
+  }
+}</code></pre>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

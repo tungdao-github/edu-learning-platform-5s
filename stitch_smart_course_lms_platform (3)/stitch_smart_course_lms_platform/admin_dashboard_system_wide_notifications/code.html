@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>System-wide Notifications - EduPrecision</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#5e6e85",
+                        "surface": "#f7f9fb",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-low": "#f2f4f6",
+                        "inverse-primary": "#b4c5ff",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "tertiary-fixed": "#d3e4fe",
+                        "on-primary-container": "#eeefff",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#5c647a",
+                        "on-tertiary-container": "#e9f0ff",
+                        "primary-container": "#2563eb",
+                        "tertiary": "#46566c",
+                        "outline-variant": "#c3c6d7",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#2d3133",
+                        "secondary": "#565e74",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-dim": "#d8dadc",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "background": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#dae2fd",
+                        "primary": "#004ac6",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-container": "#eceef0",
+                        "secondary-fixed": "#dae2fd",
+                        "on-surface": "#191c1e",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-tint": "#0053db",
+                        "surface-bright": "#f7f9fb",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#434655",
+                        "on-background": "#191c1e",
+                        "outline": "#737686",
+                        "inverse-on-surface": "#eff1f3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter-desktop": "32px",
+                        "base": "4px",
+                        "section-gap": "80px",
+                        "gutter-mobile": "16px",
+                        "content-max-reading": "720px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "meta-sm": ["Inter"],
+                        "editorial-body": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-standard": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["30px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "meta-sm": ["14px", { "lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "editorial-body": ["18px", { "lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-standard": ["16px", { "lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex">
+<!-- SideNavBar (Shared Component) -->
+<nav class="bg-surface dark:bg-surface-dim font-body-standard text-body-standard h-screen w-64 fixed left-0 top-0 border-r border-outline-variant dark:border-outline flex flex-col h-full py-gutter-desktop z-40 hidden md:flex">
+<div class="px-6 mb-8 flex items-center space-x-3 cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined text-primary text-3xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed leading-none">EduPrecision</h1>
+<p class="font-meta-sm text-meta-sm text-secondary">Admin Console</p>
+</div>
+</div>
+<div class="flex-grow flex flex-col space-y-1">
+<a class="flex items-center space-x-3 px-6 py-3 text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 px-6 py-3 text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span>Curriculum</span>
+</a>
+<a class="flex items-center space-x-3 px-6 py-3 text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Students</span>
+</a>
+<a class="flex items-center space-x-3 px-6 py-3 text-primary dark:text-primary-fixed font-bold border-r-4 border-primary bg-surface-container-low hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">campaign</span>
+<span>Notifications</span>
+</a>
+<a class="flex items-center space-x-3 px-6 py-3 text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center space-x-3 px-6 py-3 text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span>Finance</span>
+</a>
+<a class="flex items-center space-x-3 px-6 py-3 text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</div>
+<div class="px-6 mt-auto">
+<button class="w-full bg-primary-container text-on-primary font-body-standard text-body-standard font-bold py-2 rounded-lg hover:bg-primary transition-colors mb-4 flex justify-center items-center space-x-2">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>Create New Course</span>
+</button>
+<a class="flex items-center space-x-3 text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-meta-sm text-meta-sm">Help Center</span>
+</a>
+</div>
+</nav>
+<!-- TopNavBar (Shared Component) -->
+<header class="bg-surface-bright dark:bg-surface-container-lowest font-body-standard text-body-standard fixed top-0 right-0 left-0 md:left-64 h-16 border-b border-outline-variant dark:border-outline flex items-center justify-between px-gutter-desktop w-full md:w-[calc(100%-16rem)] z-30 hidden md:flex">
+<div class="flex items-center w-1/3">
+<div class="relative w-full max-w-md focus-within:ring-2 focus-within:ring-primary rounded-lg">
+<span class="material-symbols-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg font-meta-sm text-meta-sm text-on-surface focus:outline-none focus:border-primary" placeholder="Search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-6">
+<nav class="flex space-x-4">
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all" href="#">Directives</a>
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all" href="#">Reports</a>
+</nav>
+<div class="flex items-center space-x-3 border-l border-outline-variant pl-6">
+<button class="text-on-surface-variant hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">apps</span>
+</button>
+<img alt="Administrator Profile" class="w-8 h-8 rounded-full border border-outline-variant cursor-pointer" data-alt="A professional headshot of a person, serving as an avatar for an administrator profile. The image is a placeholder and should look like a standard user profile picture in a clean, modern UI context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1JYLHPtlOfhKaGLOUlyjNAPeIvaeejwD0xf_RUG9mjIq7o5QOPCheSyzfop6lR2yw7T3OJKtZ80q9ZxcpbAEOpz4tjUcI2ftvERkpFvaC9NJoA2oM_dhXPwazVmGIS7iYyRX6y5OYcXHw5Ptet2z1oG91SaJ5RHPMlBqaw2YJ0FS6CM3sELVWpBpVl44xenwfiq_5dw3G3ZguI1r0zTuD_hqlfLeYYtu5N_3IcNrj2Va9iC6ZDyMmCo8fYTjg8cME5exkWgvu7Q"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-0 md:ml-64 mt-0 md:mt-16 p-gutter-mobile md:p-gutter-desktop overflow-y-auto">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-1">System-wide Notifications</h2>
+<p class="font-meta-sm text-meta-sm text-secondary">Manage and monitor institutional announcements and broadcasts.</p>
+</div>
+<button class="bg-primary-container text-on-primary font-body-standard text-body-standard font-bold py-2.5 px-5 rounded-lg hover:bg-primary transition-colors flex items-center shadow-sm">
+<span class="material-symbols-outlined mr-2 text-[20px]">campaign</span>
+                Create New Announcement
+            </button>
+</div>
+<!-- Quick Stats (Bento Grid Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary">groups</span>
+</div>
+<span class="font-label-caps text-label-caps text-secondary mb-2 uppercase tracking-wider">Total Reach (30d)</span>
+<div class="flex items-end space-x-2">
+<span class="font-display-lg text-display-lg text-on-surface leading-none">14.2k</span>
+<span class="font-meta-sm text-meta-sm text-green-600 flex items-center mb-1"><span class="material-symbols-outlined text-[16px]">arrow_upward</span> 12%</span>
+</div>
+<p class="font-meta-sm text-meta-sm text-secondary mt-2">Active users targeted</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary">mark_email_read</span>
+</div>
+<span class="font-label-caps text-label-caps text-secondary mb-2 uppercase tracking-wider">Avg. Open Rate</span>
+<div class="flex items-end space-x-2">
+<span class="font-display-lg text-display-lg text-on-surface leading-none">68%</span>
+<span class="font-meta-sm text-meta-sm text-green-600 flex items-center mb-1"><span class="material-symbols-outlined text-[16px]">arrow_upward</span> 4%</span>
+</div>
+<p class="font-meta-sm text-meta-sm text-secondary mt-2">Across all audience segments</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary">ads_click</span>
+</div>
+<span class="font-label-caps text-label-caps text-secondary mb-2 uppercase tracking-wider">Click-Through Rate</span>
+<div class="flex items-end space-x-2">
+<span class="font-display-lg text-display-lg text-on-surface leading-none">24%</span>
+<span class="font-meta-sm text-meta-sm text-secondary flex items-center mb-1"><span class="material-symbols-outlined text-[16px]">horizontal_rule</span> 0%</span>
+</div>
+<p class="font-meta-sm text-meta-sm text-secondary mt-2">Actionable link engagement</p>
+</div>
+</div>
+<!-- Filter & Search Bar -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-4 mb-6 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center space-x-4 w-full md:w-auto">
+<div class="relative flex-grow md:w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full pl-9 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-meta-sm text-meta-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-shadow" placeholder="Search announcements..." type="text"/>
+</div>
+<div class="h-6 w-px bg-outline-variant hidden md:block"></div>
+<select class="bg-surface-container-lowest border border-outline-variant rounded-lg font-meta-sm text-meta-sm text-on-surface py-2 px-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+<option value="all">All Audiences</option>
+<option value="students">Students</option>
+<option value="instructors">Instructors</option>
+<option value="staff">Staff</option>
+</select>
+</div>
+<div class="flex space-x-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 hide-scrollbar">
+<button class="px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-caps text-label-caps border border-transparent whitespace-nowrap">All Status</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-lowest text-secondary font-label-caps text-label-caps border border-outline-variant hover:bg-surface-container-low transition-colors whitespace-nowrap">Active</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-lowest text-secondary font-label-caps text-label-caps border border-outline-variant hover:bg-surface-container-low transition-colors whitespace-nowrap">Scheduled</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-lowest text-secondary font-label-caps text-label-caps border border-outline-variant hover:bg-surface-container-low transition-colors whitespace-nowrap">Drafts</button>
+</div>
+</div>
+<!-- Announcements Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden mb-10">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant font-label-caps text-label-caps text-secondary">
+<th class="p-4 font-semibold uppercase tracking-wider">Announcement Title</th>
+<th class="p-4 font-semibold uppercase tracking-wider">Target Audience</th>
+<th class="p-4 font-semibold uppercase tracking-wider">Status</th>
+<th class="p-4 font-semibold uppercase tracking-wider">Engagement</th>
+<th class="p-4 font-semibold uppercase tracking-wider">Last Updated</th>
+<th class="p-4 font-semibold uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-meta-sm text-meta-sm text-on-surface divide-y divide-outline-variant">
+<!-- Row 1: Active -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="p-4">
+<div class="font-medium text-on-surface mb-1">Fall Semester Registration Open</div>
+<div class="text-secondary truncate w-64">Important dates and deadlines for the upcoming Fall semester registration period.</div>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center bg-[#f1f5f9] text-[#64748b] px-2 py-1 rounded font-label-caps text-[10px]"><span class="material-symbols-outlined text-[14px] mr-1">school</span> Students</span>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center text-green-700 bg-green-50 px-2.5 py-0.5 rounded-full font-label-caps text-label-caps border border-green-200">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500 mr-1.5"></span> Active
+                                </span>
+</td>
+<td class="p-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center text-xs text-secondary"><span class="material-symbols-outlined text-[14px] mr-1">visibility</span> 4.2k views</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5"><div class="bg-primary h-1.5 rounded-full" style="width: 45%"></div></div>
+</div>
+</td>
+<td class="p-4 text-secondary">Today, 09:00 AM</td>
+<td class="p-4 text-right">
+<div class="flex justify-end space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 text-secondary hover:text-primary transition-colors" title="Edit"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-1 text-secondary hover:text-primary transition-colors" title="Preview"><span class="material-symbols-outlined text-[20px]">preview</span></button>
+<button class="p-1 text-secondary hover:text-error transition-colors" title="Deactivate"><span class="material-symbols-outlined text-[20px]">block</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Scheduled -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="p-4">
+<div class="font-medium text-on-surface mb-1">System Maintenance Notice</div>
+<div class="text-secondary truncate w-64">Scheduled downtime for LMS upgrade this weekend.</div>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center bg-[#f1f5f9] text-[#64748b] px-2 py-1 rounded font-label-caps text-[10px]"><span class="material-symbols-outlined text-[14px] mr-1">public</span> All Users</span>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full font-label-caps text-label-caps border border-blue-200">
+<span class="material-symbols-outlined text-[12px] mr-1">schedule</span> Scheduled
+                                </span>
+<div class="text-[10px] text-secondary mt-1">for Oct 24, 2:00 AM</div>
+</td>
+<td class="p-4 text-secondary text-xs italic">Awaiting broadcast</td>
+<td class="p-4 text-secondary">Yesterday, 4:30 PM</td>
+<td class="p-4 text-right">
+<div class="flex justify-end space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 text-secondary hover:text-primary transition-colors" title="Edit"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-1 text-secondary hover:text-primary transition-colors" title="Preview"><span class="material-symbols-outlined text-[20px]">preview</span></button>
+<button class="p-1 text-secondary hover:text-error transition-colors" title="Cancel"><span class="material-symbols-outlined text-[20px]">cancel</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Draft -->
+<tr class="hover:bg-surface-container-low transition-colors group bg-surface-container-low/30">
+<td class="p-4">
+<div class="font-medium text-on-surface mb-1 text-on-surface-variant">New Faculty Onboarding Procedures</div>
+<div class="text-secondary truncate w-64">Updated guidelines for Q4 faculty integration.</div>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center bg-[#f1f5f9] text-[#64748b] px-2 py-1 rounded font-label-caps text-[10px]"><span class="material-symbols-outlined text-[14px] mr-1">person_4</span> Instructors</span>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center text-secondary bg-surface-variant px-2.5 py-0.5 rounded-full font-label-caps text-label-caps border border-outline-variant">
+                                    Draft
+                                </span>
+</td>
+<td class="p-4 text-secondary text-xs">—</td>
+<td class="p-4 text-secondary">Oct 20, 11:15 AM</td>
+<td class="p-4 text-right">
+<div class="flex justify-end space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 text-secondary hover:text-primary transition-colors" title="Edit"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-1 text-secondary hover:text-primary transition-colors" title="Preview"><span class="material-symbols-outlined text-[20px]">preview</span></button>
+<button class="p-1 text-secondary hover:text-error transition-colors" title="Delete"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Expired -->
+<tr class="hover:bg-surface-container-low transition-colors group opacity-75">
+<td class="p-4">
+<div class="font-medium text-on-surface mb-1">Library Holiday Hours</div>
+<div class="text-secondary truncate w-64">Adjusted schedule for the upcoming national holiday.</div>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center bg-[#f1f5f9] text-[#64748b] px-2 py-1 rounded font-label-caps text-[10px]"><span class="material-symbols-outlined text-[14px] mr-1">public</span> All Users</span>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center text-on-surface-variant bg-surface-variant px-2.5 py-0.5 rounded-full font-label-caps text-label-caps border border-outline-variant">
+                                    Expired
+                                </span>
+</td>
+<td class="p-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center text-xs text-secondary"><span class="material-symbols-outlined text-[14px] mr-1">visibility</span> 8.9k views</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5"><div class="bg-secondary h-1.5 rounded-full" style="width: 85%"></div></div>
+</div>
+</td>
+<td class="p-4 text-secondary">Oct 10, 08:00 AM</td>
+<td class="p-4 text-right">
+<div class="flex justify-end space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 text-secondary hover:text-primary transition-colors" title="Duplicate"><span class="material-symbols-outlined text-[20px]">content_copy</span></button>
+<button class="p-1 text-secondary hover:text-primary transition-colors" title="Analytics"><span class="material-symbols-outlined text-[20px]">bar_chart</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="bg-surface-container-lowest border-t border-outline-variant p-4 flex items-center justify-between font-meta-sm text-meta-sm text-secondary">
+<span>Showing 1 to 4 of 24 announcements</span>
+<div class="flex space-x-1">
+<button class="px-3 py-1 border border-outline-variant rounded hover:bg-surface-container-low transition-colors disabled:opacity-50" disabled="">Prev</button>
+<button class="px-3 py-1 border border-primary bg-primary-container text-on-primary-container rounded font-medium">1</button>
+<button class="px-3 py-1 border border-outline-variant rounded hover:bg-surface-container-low transition-colors">2</button>
+<button class="px-3 py-1 border border-outline-variant rounded hover:bg-surface-container-low transition-colors">3</button>
+<span class="px-2 py-1">...</span>
+<button class="px-3 py-1 border border-outline-variant rounded hover:bg-surface-container-low transition-colors">Next</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quiz Results - ScholarTrack</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#004ac6",
+                        "on-surface": "#191c1e",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "inverse-on-surface": "#eff1f3",
+                        "secondary-container": "#dae2fd",
+                        "on-primary-container": "#eeefff",
+                        "inverse-surface": "#2d3133",
+                        "surface-container-highest": "#e0e3e5",
+                        "outline-variant": "#c3c6d7",
+                        "on-surface-variant": "#434655",
+                        "surface-variant": "#e0e3e5",
+                        "surface": "#f7f9fb",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#5e6e85",
+                        "outline": "#737686",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "on-background": "#191c1e",
+                        "surface-bright": "#f7f9fb",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-tint": "#0053db",
+                        "background": "#f7f9fb",
+                        "on-tertiary-container": "#e9f0ff",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary-fixed": "#dae2fd",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "tertiary-fixed": "#d3e4fe",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "primary-container": "#2563eb",
+                        "on-secondary-container": "#5c647a",
+                        "surface-dim": "#d8dadc",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "primary-fixed": "#dbe1ff",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "tertiary": "#46566c",
+                        "on-primary-fixed": "#00174b",
+                        "secondary": "#565e74"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "container-max": "1280px",
+                        "gutter-desktop": "32px",
+                        "section-gap": "80px",
+                        "gutter-mobile": "16px",
+                        "content-max-reading": "720px",
+                        "base": "4px"
+                    },
+                    fontFamily: {
+                        "label-caps": ["Inter"],
+                        "editorial-body": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-standard": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "meta-sm": ["Inter"]
+                    },
+                    fontSize: {
+                        "label-caps": ["12px", { lineHeight: "1", letterSpacing: "0.05em", fontWeight: "600" }],
+                        "editorial-body": ["18px", { lineHeight: "1.6", letterSpacing: "0em", fontWeight: "400" }],
+                        "display-lg": ["48px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "body-standard": ["16px", { lineHeight: "1.5", letterSpacing: "0em", fontWeight: "400" }],
+                        "headline-md": ["30px", { lineHeight: "1.3", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "display-lg-mobile": ["32px", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "700" }],
+                        "meta-sm": ["14px", { lineHeight: "1.4", letterSpacing: "0em", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar from JSON -->
+<header class="bg-surface dark:bg-on-background border-b border-outline-variant dark:border-on-surface-variant flex justify-between items-center w-full px-gutter-mobile md:px-gutter-desktop h-16 max-w-container-max mx-auto docked full-width top-0">
+<div class="flex items-center gap-8">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">ScholarTrack</h1>
+<nav class="hidden md:flex gap-6">
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 uppercase tracking-widest" href="#">Curriculum</a>
+<a class="font-label-caps text-label-caps text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1 opacity-80 transition-opacity uppercase tracking-widest" href="#">Library</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 uppercase tracking-widest" href="#">Resources</a>
+</nav>
+</div>
+<div class="flex items-center gap-4 text-primary dark:text-primary-fixed-dim">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" data-icon="account_circle">account_circle</span>
+</div>
+</header>
+<main class="flex-grow w-full max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 pb-32 md:pb-16">
+<!-- Left Column: Results & Feedback -->
+<div class="lg:col-span-8 flex flex-col gap-section-gap">
+<!-- Result Summary Hero -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-8 shadow-[0_4px_20px_rgba(0,0,0,0.04)] flex flex-col md:flex-row items-center gap-8">
+<div class="relative w-32 h-32 flex-shrink-0 flex items-center justify-center rounded-full border-8 border-surface-container">
+<svg class="absolute inset-0 w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle class="stroke-surface-container" cx="50" cy="50" fill="none" r="46" stroke-width="8"></circle>
+<circle class="stroke-primary" cx="50" cy="50" fill="none" r="46" stroke-dasharray="289" stroke-dashoffset="58" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="text-center relative z-10">
+<div class="font-display-lg text-display-lg text-on-surface">80<span class="text-2xl">%</span></div>
+</div>
+</div>
+<div class="flex flex-col gap-4 text-center md:text-left">
+<div class="flex items-center justify-center md:justify-start gap-3">
+<h2 class="font-headline-md text-headline-md text-on-surface">Module 4: Neural Networks</h2>
+<span class="font-label-caps text-label-caps bg-surface-container-low text-primary px-3 py-1 rounded-full uppercase border border-outline-variant">Passed</span>
+</div>
+<p class="font-editorial-body text-editorial-body text-on-surface-variant max-w-xl">
+                        Excellent work! You have a strong grasp of Neural Network fundamentals. Review the questions you missed to reinforce your understanding before moving on.
+                    </p>
+<div class="flex flex-wrap items-center justify-center md:justify-start gap-4 mt-2">
+<button class="bg-primary hover:bg-primary-container text-on-primary font-body-standard text-body-standard font-bold py-3 px-6 rounded-lg transition-colors shadow-sm">
+                            Continue to Next Lesson
+                        </button>
+<button class="bg-surface-container-low hover:bg-surface-container-high border border-outline-variant text-on-surface font-body-standard text-body-standard py-3 px-6 rounded-lg transition-colors">
+                            Retake Quiz
+                        </button>
+</div>
+</div>
+</section>
+<!-- Question Breakdown -->
+<section class="flex flex-col gap-6">
+<h3 class="font-headline-md text-headline-md text-on-surface border-b border-outline-variant pb-4">Detailed Breakdown</h3>
+<!-- Question 1 (Correct) -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+<div class="flex gap-4 mb-4">
+<div class="flex-shrink-0 mt-1">
+<span class="material-symbols-outlined text-[#10b981]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<p class="font-body-standard text-body-standard font-semibold text-on-surface mb-2">1. What is the primary function of an activation function in a neural network?</p>
+<div class="bg-surface-container px-4 py-3 rounded border border-outline-variant mb-4">
+<p class="font-body-standard text-body-standard text-on-surface"><span class="font-semibold text-on-surface-variant mr-2">Your Answer:</span> To introduce non-linearity into the network.</p>
+</div>
+<div class="bg-surface-bright px-4 py-3 rounded border-l-4 border-outline-variant">
+<p class="font-meta-sm text-meta-sm text-on-surface-variant">
+<span class="font-semibold text-on-surface block mb-1">Explanation:</span>
+                                    Correct. Without non-linear activation functions, a multi-layer neural network would simply behave like a single-layer linear model, regardless of how many layers it has.
+                                </p>
+</div>
+</div>
+</div>
+</article>
+<!-- Question 2 (Incorrect) -->
+<article class="bg-surface-container-lowest border border-error-container rounded-lg p-6 shadow-[0_4px_20px_rgba(0,0,0,0.04)] relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-error"></div>
+<div class="flex gap-4 mb-4">
+<div class="flex-shrink-0 mt-1">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">cancel</span>
+</div>
+<div class="flex-grow">
+<p class="font-body-standard text-body-standard font-semibold text-on-surface mb-2">2. In the context of backpropagation, what does the learning rate determine?</p>
+<div class="bg-error-container bg-opacity-20 px-4 py-3 rounded border border-error-container mb-2">
+<p class="font-body-standard text-body-standard text-on-surface"><span class="font-semibold text-error mr-2">Your Answer:</span> The number of hidden layers in the network.</p>
+</div>
+<div class="bg-surface-container px-4 py-3 rounded border border-outline-variant mb-4">
+<p class="font-body-standard text-body-standard text-on-surface"><span class="font-semibold text-on-surface-variant mr-2">Correct Answer:</span> The step size taken towards the minimum of the loss function.</p>
+</div>
+<div class="bg-surface-bright px-4 py-3 rounded border-l-4 border-outline-variant">
+<p class="font-meta-sm text-meta-sm text-on-surface-variant">
+<span class="font-semibold text-on-surface block mb-1">Review Recommendation:</span>
+                                    The learning rate is a hyperparameter that controls how much to change the model in response to the estimated error each time the model weights are updated. Consider reviewing the section on Gradient Descent.
+                                </p>
+</div>
+</div>
+</div>
+</article>
+<!-- Question 3 (Correct) -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+<div class="flex gap-4 mb-4">
+<div class="flex-shrink-0 mt-1">
+<span class="material-symbols-outlined text-[#10b981]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<p class="font-body-standard text-body-standard font-semibold text-on-surface mb-2">3. Which of the following problems is the vanishing gradient problem most associated with?</p>
+<div class="bg-surface-container px-4 py-3 rounded border border-outline-variant mb-4">
+<p class="font-body-standard text-body-standard text-on-surface"><span class="font-semibold text-on-surface-variant mr-2">Your Answer:</span> Deep networks with sigmoid activation functions.</p>
+</div>
+<div class="bg-surface-bright px-4 py-3 rounded border-l-4 border-outline-variant">
+<p class="font-meta-sm text-meta-sm text-on-surface-variant">
+<span class="font-semibold text-on-surface block mb-1">Explanation:</span>
+                                    Spot on. The sigmoid function's derivative is small, and multiplying these small gradients through many layers causes the gradient to vanish, making early layers very slow to train.
+                                </p>
+</div>
+</div>
+</div>
+</article>
+</section>
+</div>
+<!-- Right Column: Sidebar -->
+<aside class="lg:col-span-4 flex flex-col gap-8">
+<!-- Topic Mastery Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.04)] sticky top-24">
+<h4 class="font-body-standard text-body-standard font-semibold text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">analytics</span>
+                    Topic Mastery
+                </h4>
+<ul class="flex flex-col gap-5">
+<li>
+<div class="flex justify-between items-end mb-2">
+<span class="font-meta-sm text-meta-sm text-on-surface">Forward Propagation</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">100%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-2 rounded-full" style="width: 100%"></div>
+</div>
+</li>
+<li>
+<div class="flex justify-between items-end mb-2">
+<span class="font-meta-sm text-meta-sm text-on-surface">Activation Functions</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">100%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-2 rounded-full" style="width: 100%"></div>
+</div>
+</li>
+<li>
+<div class="flex justify-between items-end mb-2">
+<span class="font-meta-sm text-meta-sm text-on-surface">Backpropagation</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">60%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2 overflow-hidden">
+<div class="bg-outline h-2 rounded-full" style="width: 60%"></div>
+</div>
+</li>
+<li>
+<div class="flex justify-between items-end mb-2">
+<span class="font-meta-sm text-meta-sm text-on-surface">Loss Functions</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">85%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-2 rounded-full" style="width: 85%"></div>
+</div>
+</li>
+</ul>
+<div class="mt-8 bg-surface-bright p-4 rounded-lg border border-outline-variant">
+<p class="font-meta-sm text-meta-sm text-on-surface-variant">
+                        Focus your next study session on <strong class="text-on-surface">Backpropagation</strong> to improve your overall module mastery.
+                    </p>
+</div>
+</div>
+</aside>
+</main>
+<!-- BottomNavBar from JSON (Mobile Only) -->
+<nav class="md:hidden bg-surface dark:bg-on-background border-t border-outline-variant dark:border-on-surface-variant fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-4 pb-safe flat no shadows">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-200" href="#">
+<span class="material-symbols-outlined mb-1">school</span>
+<span class="font-label-caps text-label-caps-mobile">Courses</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim bg-secondary-container dark:bg-on-tertiary-fixed-variant rounded-xl px-4 py-1 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-200 scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-caps text-label-caps-mobile">Results</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-200" href="#">
+<span class="material-symbols-outlined mb-1">menu_book</span>
+<span class="font-label-caps text-label-caps-mobile">Research</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all duration-200" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-caps text-label-caps-mobile">Profile</span>
+</a>
+</nav>
+</body></html>

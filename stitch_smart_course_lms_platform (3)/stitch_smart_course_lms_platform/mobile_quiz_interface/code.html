@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quiz: Advanced Machine Learning</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#46566c",
+                    "on-surface": "#191c1e",
+                    "inverse-primary": "#b4c5ff",
+                    "on-primary-container": "#eeefff",
+                    "surface-tint": "#0053db",
+                    "surface-bright": "#f7f9fb",
+                    "on-primary-fixed": "#00174b",
+                    "primary-container": "#2563eb",
+                    "surface-dim": "#d8dadc",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed": "#dae2fd",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#131b2e",
+                    "surface-container-low": "#f2f4f6",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "inverse-surface": "#2d3133",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#e6e8ea",
+                    "surface": "#f7f9fb",
+                    "secondary": "#565e74",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "on-background": "#191c1e",
+                    "surface-variant": "#e0e3e5",
+                    "surface-container-highest": "#e0e3e5",
+                    "tertiary-fixed-dim": "#b7c8e1",
+                    "outline": "#737686",
+                    "on-secondary-container": "#5c647a",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#eff1f3",
+                    "tertiary-container": "#5e6e85",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#eceef0",
+                    "primary-fixed": "#dbe1ff",
+                    "secondary-container": "#dae2fd",
+                    "on-error-container": "#93000a",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-tertiary-container": "#e9f0ff",
+                    "on-tertiary-fixed": "#0b1c30",
+                    "background": "#f7f9fb",
+                    "primary": "#004ac6",
+                    "on-surface-variant": "#434655",
+                    "tertiary-fixed": "#d3e4fe",
+                    "outline-variant": "#c3c6d7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "gutter-mobile": "16px",
+                    "container-max": "1280px",
+                    "gutter-desktop": "32px",
+                    "section-gap": "80px",
+                    "content-max-reading": "720px"
+            },
+            "fontFamily": {
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "editorial-body": [
+                            "Inter"
+                    ],
+                    "display-lg": [
+                            "Inter"
+                    ],
+                    "body-standard": [
+                            "Inter"
+                    ],
+                    "label-caps": [
+                            "Inter"
+                    ],
+                    "display-lg-mobile": [
+                            "Inter"
+                    ],
+                    "meta-sm": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "headline-md": [
+                            "30px",
+                            {
+                                    "lineHeight": "1.3",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "editorial-body": [
+                            "18px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-standard": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.5",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-caps": [
+                            "12px",
+                            {
+                                    "lineHeight": "1",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-lg-mobile": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "meta-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-standard font-sans antialiased md:max-w-[480px] md:mx-auto md:border-x md:border-outline-variant md:shadow-lg relative overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface w-full top-0 border-b border-outline-variant flex justify-between items-center px-gutter-mobile py-4 sticky z-20">
+<button aria-label="Close Quiz" class="text-on-surface-variant hover:bg-surface-container-low transition-colors p-2 rounded-full active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<div class="flex flex-col items-center">
+<h1 class="text-meta-sm font-meta-sm text-on-surface-variant font-semibold">Quiz 3: Neural Networks</h1>
+<div class="text-label-caps font-label-caps text-primary mt-1">Question 4 of 10</div>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-meta-sm text-meta-sm">
+<span class="material-symbols-outlined" data-icon="timer" style="font-size: 18px;">timer</span>
+<span class="font-mono font-medium" id="timer-display">12:45</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col px-gutter-mobile py-6 overflow-y-auto pb-32">
+<!-- Progress Bar -->
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="40" class="w-full bg-surface-container-high h-2 rounded-full mb-8 overflow-hidden" role="progressbar">
+<div class="bg-primary h-full rounded-full transition-all duration-500 ease-in-out" style="width: 40%;"></div>
+</div>
+<!-- Question Section -->
+<div class="mb-8">
+<div class="flex justify-between items-start mb-4">
+<span class="inline-block bg-surface-container-low text-on-surface-variant text-label-caps font-label-caps px-3 py-1 rounded">Multiple Choice</span>
+<button aria-label="Flag for review" class="flex items-center gap-1 text-meta-sm font-meta-sm text-on-surface-variant hover:text-primary transition-colors focus:outline-none" id="flag-btn">
+<span class="material-symbols-outlined" data-icon="flag">flag</span>
+                    Flag
+                </button>
+</div>
+<h2 class="text-editorial-body font-editorial-body text-on-surface font-medium leading-relaxed">
+                In the context of training deep neural networks, what is the primary purpose of applying Batch Normalization?
+            </h2>
+</div>
+<!-- Options Form -->
+<form class="flex flex-col gap-4" id="quiz-form">
+<!-- Option A -->
+<label class="relative flex items-center p-4 rounded-lg border border-outline-variant bg-surface-container-lowest cursor-pointer transition-all duration-200 hover:bg-surface-container-low hover:border-primary-fixed-dim focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-1 group">
+<input class="peer sr-only" name="answer" type="radio" value="A"/>
+<div class="w-6 h-6 rounded-full border-2 border-outline peer-checked:border-primary peer-checked:border-[6px] flex-shrink-0 transition-all duration-200 mr-4"></div>
+<span class="text-body-standard font-body-standard text-on-surface flex-1">To increase the learning rate unconditionally across all layers.</span>
+</label>
+<!-- Option B -->
+<label class="relative flex items-center p-4 rounded-lg border border-outline-variant bg-surface-container-lowest cursor-pointer transition-all duration-200 hover:bg-surface-container-low hover:border-primary-fixed-dim focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-1 group">
+<input class="peer sr-only" name="answer" type="radio" value="B"/>
+<div class="w-6 h-6 rounded-full border-2 border-outline peer-checked:border-primary peer-checked:border-[6px] flex-shrink-0 transition-all duration-200 mr-4"></div>
+<span class="text-body-standard font-body-standard text-on-surface flex-1">To reduce internal covariate shift by normalizing the inputs of each layer.</span>
+</label>
+<!-- Option C -->
+<label class="relative flex items-center p-4 rounded-lg border border-outline-variant bg-surface-container-lowest cursor-pointer transition-all duration-200 hover:bg-surface-container-low hover:border-primary-fixed-dim focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-1 group">
+<input class="peer sr-only" name="answer" type="radio" value="C"/>
+<div class="w-6 h-6 rounded-full border-2 border-outline peer-checked:border-primary peer-checked:border-[6px] flex-shrink-0 transition-all duration-200 mr-4"></div>
+<span class="text-body-standard font-body-standard text-on-surface flex-1">To prevent overfitting by randomly dropping out neurons during the forward pass.</span>
+</label>
+<!-- Option D -->
+<label class="relative flex items-center p-4 rounded-lg border border-outline-variant bg-surface-container-lowest cursor-pointer transition-all duration-200 hover:bg-surface-container-low hover:border-primary-fixed-dim focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-1 group">
+<input class="peer sr-only" name="answer" type="radio" value="D"/>
+<div class="w-6 h-6 rounded-full border-2 border-outline peer-checked:border-primary peer-checked:border-[6px] flex-shrink-0 transition-all duration-200 mr-4"></div>
+<span class="text-body-standard font-body-standard text-on-surface flex-1">To convert non-linear activation functions into linear ones for faster computation.</span>
+</label>
+</form>
+</main>
+<!-- Bottom Action Bar -->
+<div class="fixed bottom-0 w-full md:w-[480px] bg-surface border-t border-outline-variant px-gutter-mobile py-4 pb-safe z-30 flex gap-4">
+<button class="flex-1 py-3 px-4 rounded-lg border border-outline-variant text-on-surface font-body-standard text-body-standard font-semibold bg-surface-container-lowest hover:bg-surface-container-low transition-colors focus:outline-none focus:ring-2 focus:ring-primary" id="prev-btn">
+            Previous
+        </button>
+<button class="flex-[2] py-3 px-4 rounded-lg bg-primary text-on-primary font-body-standard text-body-standard font-bold hover:bg-on-primary-fixed-variant transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed" disabled="" id="submit-btn">
+            Submit Answer
+        </button>
+</div>
+<script>
+        // Form interaction logic
+        const form = document.getElementById('quiz-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const labels = form.querySelectorAll('label');
+
+        form.addEventListener('change', () => {
+            // Enable submit button
+            submitBtn.disabled = false;
+            
+            // Handle active styling for selected label
+            labels.forEach(label => {
+                const input = label.querySelector('input');
+                if (input.checked) {
+                    label.classList.add('bg-primary-fixed', 'border-primary', 'shadow-sm');
+                    label.classList.remove('bg-surface-container-lowest', 'border-outline-variant');
+                } else {
+                    label.classList.remove('bg-primary-fixed', 'border-primary', 'shadow-sm');
+                    label.classList.add('bg-surface-container-lowest', 'border-outline-variant');
+                }
+            });
+        });
+
+        // Flag toggle logic
+        const flagBtn = document.getElementById('flag-btn');
+        const flagIcon = flagBtn.querySelector('.material-symbols-outlined');
+        let isFlagged = false;
+
+        flagBtn.addEventListener('click', () => {
+            isFlagged = !isFlagged;
+            if (isFlagged) {
+                flagBtn.classList.remove('text-on-surface-variant');
+                flagBtn.classList.add('text-error');
+                flagIcon.setAttribute('data-weight', 'fill');
+                flagIcon.style.fontVariationSettings = "'FILL' 1";
+            } else {
+                flagBtn.classList.add('text-on-surface-variant');
+                flagBtn.classList.remove('text-error');
+                flagIcon.removeAttribute('data-weight');
+                flagIcon.style.fontVariationSettings = "'FILL' 0";
+            }
+        });
+
+        // Simple timer logic (visual only for this demo)
+        const timerDisplay = document.getElementById('timer-display');
+        let totalSeconds = 12 * 60 + 45; // 12:45
+
+        setInterval(() => {
+            if (totalSeconds <= 0) return;
+            totalSeconds--;
+            
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+            
+            timerDisplay.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Add warning color if less than 2 minutes
+            if (totalSeconds < 120 && totalSeconds % 2 === 0) {
+                timerDisplay.parentElement.classList.add('text-error');
+            } else {
+                 timerDisplay.parentElement.classList.remove('text-error');
+            }
+        }, 1000);
+    </script>
+</body></html>

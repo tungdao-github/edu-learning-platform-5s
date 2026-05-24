@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Global System Logs - EduPrecision</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "tertiary": "#46566c",
+                        "on-primary-fixed": "#00174b",
+                        "outline-variant": "#c3c6d7",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "surface": "#f7f9fb",
+                        "outline": "#737686",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-container-low": "#f2f4f6",
+                        "primary-container": "#2563eb",
+                        "on-tertiary-container": "#e9f0ff",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "tertiary-container": "#5e6e85",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "surface-container-highest": "#e0e3e5",
+                        "background": "#f7f9fb",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#0053db",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-fixed": "#d3e4fe",
+                        "on-secondary-fixed": "#131b2e",
+                        "primary": "#004ac6",
+                        "surface-container-high": "#e6e8ea",
+                        "on-surface-variant": "#434655",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#5c647a",
+                        "secondary-fixed": "#dae2fd",
+                        "inverse-primary": "#b4c5ff",
+                        "inverse-surface": "#2d3133",
+                        "secondary-container": "#dae2fd",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "secondary": "#565e74",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "surface-dim": "#d8dadc",
+                        "on-primary-container": "#eeefff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-background": "#191c1e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "80px",
+                        "gutter-mobile": "16px",
+                        "gutter-desktop": "32px",
+                        "content-max-reading": "720px",
+                        "container-max": "1280px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "body-standard": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "editorial-body": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "meta-sm": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-standard": ["16px", { "lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "editorial-body": ["18px", { "lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "meta-sm": ["14px", { "lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "headline-md": ["30px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Mobile specific adjustments to ensure BottomNavBar isn't overlapped */
+        body { padding-bottom: 80px; }
+        @media (min-width: 768px) { body { padding-bottom: 0; padding-left: 16rem; } }
+        
+        /* Hide scrollbar for horizontal scrolling filter chips */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-standard antialiased">
+<!-- Top Navigation (Mobile Version) -->
+<header class="md:hidden sticky top-0 z-40 bg-surface-bright border-b border-outline-variant flex items-center justify-between px-gutter-mobile h-16 w-full">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" onclick="alert('Menu opened')">menu</span>
+<div class="font-headline-md text-headline-md font-bold text-primary">EduPrecision</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">notifications</span>
+<img alt="Administrator Profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A close up, high resolution headshot of an administrative professional in a bright, modern corporate setting. The lighting is soft and natural, creating a clean, institutional aesthetic. The subject is wearing business casual attire. The image adheres to a high-end, reliable visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDncG9NrGb630PqUxbgsnvEIPffZ5JcAMk5sTLZzUxaUFo8YCu86xMgRZOvVozA3orAEdXmmGwSyehxTMI8SZeseCHRKcERCwr9jFJ3FVUYxwe9N5MBLUN9lsrNZ0XzlhhPM_wy8S0SeAFq7v-9Cebnq3Ud0DyhtdLhWUD6zXPINflmtufKbbT16DCHncRWzKt9OEfDTsDOEJZnN6cMmem_1feP_QFKW44Br9zc6huH2-_Ns1BIoWCU2Occ-8nyb5fp6TTIy03jg"/>
+</div>
+</header>
+<!-- Side Navigation (Desktop/Web Version) -->
+<nav class="hidden md:flex flex-col bg-surface border-r border-outline-variant h-screen w-64 fixed left-0 top-0 py-gutter-desktop z-50">
+<div class="px-gutter-desktop mb-8">
+<div class="flex items-center gap-3">
+<img alt="EduPrecision Logo" class="w-8 h-8 rounded-DEFAULT" data-alt="A minimalist, modern geometric logo icon featuring abstract interlocking shapes in deep blues and crisp whites. The design is clean, corporate, and evokes a sense of academic precision and structured data. Set against a pure white background with subtle studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDen9_Iam3E_1uq5pTLh0EU5gkPL-RJfcEmIH58_a5EXyuYEqEAkoFOeBCwa4E70CHTygo5_ao0hu-AL6fZZtMpM7mx6wEnerXoqLsVp1V6Y8njtUOb20FdvKqeGWzMhaB41pFZq-UIybc7stoz7tmZpahCR5tMIz63REIeJvOvZqUoma8LwXxQbQ0zcohmkjQisb6RQz7IidJy5cClUD45zX82UHCPlW_sEggrx5hHhBj1hmJuK5y6bsWNRFcEpHslQMMtBBfzLQ"/>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary leading-tight">EduPrecision</h1>
+<span class="font-meta-sm text-meta-sm text-secondary">Admin Console</span>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto">
+<ul class="flex flex-col">
+<!-- Dashboard -->
+<li class="px-gutter-desktop py-3 cursor-pointer hover:bg-surface-container-high transition-colors text-secondary">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</div>
+</li>
+<!-- Curriculum -->
+<li class="px-gutter-desktop py-3 cursor-pointer hover:bg-surface-container-high transition-colors text-secondary">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined">menu_book</span>
+<span>Curriculum</span>
+</div>
+</li>
+<!-- Students -->
+<li class="px-gutter-desktop py-3 cursor-pointer hover:bg-surface-container-high transition-colors text-secondary">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined">group</span>
+<span>Students</span>
+</div>
+</li>
+<!-- Analytics (Active semantic match for Logs) -->
+<li class="px-gutter-desktop py-3 cursor-pointer hover:bg-surface-container-high transition-colors text-primary font-bold border-r-4 border-primary bg-surface-container-low">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<span>Analytics</span>
+</div>
+</li>
+<!-- Finance -->
+<li class="px-gutter-desktop py-3 cursor-pointer hover:bg-surface-container-high transition-colors text-secondary">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined">payments</span>
+<span>Finance</span>
+</div>
+</li>
+<!-- Settings -->
+<li class="px-gutter-desktop py-3 cursor-pointer hover:bg-surface-container-high transition-colors text-secondary">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</div>
+</li>
+</ul>
+</div>
+<div class="px-gutter-desktop mt-auto pt-6">
+<button class="w-full bg-primary-container text-on-primary font-body-standard font-bold text-body-standard py-2 rounded-lg hover:bg-primary transition-colors mb-4">
+                Create New Course
+            </button>
+<ul class="flex flex-col border-t border-outline-variant pt-4">
+<li class="py-3 cursor-pointer hover:bg-surface-container-high transition-colors text-secondary flex items-center gap-4">
+<span class="material-symbols-outlined">help</span>
+<span>Help Center</span>
+</li>
+</ul>
+</div>
+</nav>
+<!-- TopNavBar (Desktop/Web Version) -->
+<header class="hidden md:flex bg-surface-bright border-b border-outline-variant fixed top-0 right-0 left-64 h-16 z-40 items-center justify-between px-gutter-desktop w-[calc(100%-16rem)]">
+<div class="flex items-center gap-6 h-full">
+<nav class="h-full flex items-center gap-6">
+<a class="h-full flex items-center text-on-surface-variant hover:text-primary transition-all" href="#">Directives</a>
+<a class="h-full flex items-center text-primary font-bold border-b-2 border-primary" href="#">Reports</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative focus-within:ring-2 focus-within:ring-primary rounded-lg">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-standard font-body-standard w-64 focus:outline-none focus:border-primary" placeholder="Search logs..." type="text"/>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-all">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-all">apps</span>
+<img alt="Administrator Profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover cursor-pointer" data-alt="A close up, high resolution headshot of an administrative professional in a bright, modern corporate setting. The lighting is soft and natural, creating a clean, institutional aesthetic. The subject is wearing business casual attire. The image adheres to a high-end, reliable visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANa9-YUWjOJlSRxnjNzPOxt8IL8toE_WvPvrdrHEVqexzUSz5ZlDf2ok3jgU2hp4__cDscVohjBs3gUZCTad43LMXDwWtHJ2vjtYC4ZPurKUaKZCdsZDVXPce8RSHT9KQJvFz_0J4MHVWhD9EHxM0M0h1bke2Y8HM4_8pQKg4wHctkJi17R7mNFpQqQiNPovWUOsFpfnqY7rDWsy3ND1I4CcQE-i8tpeS5WgX9VYtn8A77-9crMzxz_-t5sK_pN_zdqz5eu850Wg"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="md:mt-16 w-full max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop py-6">
+<!-- Page Header -->
+<div class="mb-6">
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-background mb-2">System Logs</h2>
+<p class="font-editorial-body text-editorial-body text-secondary">Real-time monitoring of system events and operational status.</p>
+</div>
+<!-- Status Bar / Engagement Overview -->
+<section class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-4 flex flex-col justify-between" style="box-shadow: 0px 4px 20px rgba(0,0,0,0.04);">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-caps text-label-caps text-secondary uppercase tracking-wider">Total Events</span>
+<span class="material-symbols-outlined text-secondary text-sm">bar_chart</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-background">14,209</div>
+<div class="font-meta-sm text-meta-sm text-secondary mt-1">Last 24 hours</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-4 flex flex-col justify-between" style="box-shadow: 0px 4px 20px rgba(0,0,0,0.04);">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-caps text-label-caps text-secondary uppercase tracking-wider">Error Rate</span>
+<span class="material-symbols-outlined text-error text-sm">warning</span>
+</div>
+<div class="font-headline-md text-headline-md text-error">0.4%</div>
+<div class="font-meta-sm text-meta-sm text-secondary mt-1">+0.1% vs yesterday</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-4 flex flex-col justify-between" style="box-shadow: 0px 4px 20px rgba(0,0,0,0.04);">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-caps text-label-caps text-secondary uppercase tracking-wider">System Health</span>
+<span class="material-symbols-outlined text-primary text-sm">verified_user</span>
+</div>
+<div class="font-headline-md text-headline-md text-primary">Stable</div>
+<div class="font-meta-sm text-meta-sm text-secondary mt-1">All core services operational</div>
+</div>
+</section>
+<!-- Search and Filters -->
+<section class="mb-6">
+<div class="relative mb-4 md:hidden">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-standard font-body-standard focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Search by ID, IP, or Event..." type="text"/>
+</div>
+<div class="flex overflow-x-auto no-scrollbar gap-2 pb-2">
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-caps text-label-caps border border-transparent">All</button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-surface-container-lowest text-secondary font-label-caps text-label-caps border border-outline-variant hover:bg-surface-container-low transition-colors flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+                    Critical
+                </button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-surface-container-lowest text-secondary font-label-caps text-label-caps border border-outline-variant hover:bg-surface-container-low transition-colors flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-orange-500"></div>
+                    Error
+                </button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-surface-container-lowest text-secondary font-label-caps text-label-caps border border-outline-variant hover:bg-surface-container-low transition-colors flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-yellow-500"></div>
+                    Warning
+                </button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-surface-container-lowest text-secondary font-label-caps text-label-caps border border-outline-variant hover:bg-surface-container-low transition-colors flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+                    Info
+                </button>
+</div>
+</section>
+<!-- Log Entries List -->
+<section class="flex flex-col gap-3">
+<!-- Log Card 1: Critical -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col sm:flex-row sm:items-start gap-4 hover:bg-surface-container-low transition-colors cursor-pointer group" style="box-shadow: 0px 2px 8px rgba(0,0,0,0.02);">
+<div class="flex-shrink-0 pt-1">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">error</span>
+</div>
+<div class="flex-grow">
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="bg-error-container text-on-error-container px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest">Critical</span>
+<span class="font-meta-sm text-meta-sm text-secondary">2 mins ago</span>
+<span class="font-meta-sm text-meta-sm text-outline hidden sm:inline">•</span>
+<span class="font-meta-sm text-meta-sm text-secondary hidden sm:inline">ID: ERR-9921A</span>
+</div>
+<h3 class="font-body-standard text-body-standard font-semibold text-on-background mb-1 group-hover:text-primary transition-colors">Unauthorized Login Attempt</h3>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant mb-2">Multiple failed login attempts from IP 192.168.1.104 targeting administrative account.</p>
+<div class="flex items-center gap-2">
+<span class="bg-surface-dim text-secondary px-2 py-0.5 rounded text-[10px] uppercase font-semibold">Auth Service</span>
+</div>
+</div>
+<div class="flex-shrink-0 sm:self-center mt-2 sm:mt-0 text-right">
+<button class="text-primary hover:text-primary-fixed-dim font-meta-sm text-meta-sm font-semibold flex items-center gap-1">
+                        Details <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Log Card 2: Error -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col sm:flex-row sm:items-start gap-4 hover:bg-surface-container-low transition-colors cursor-pointer group" style="box-shadow: 0px 2px 8px rgba(0,0,0,0.02);">
+<div class="flex-shrink-0 pt-1">
+<span class="material-symbols-outlined text-orange-500" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex-grow">
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="bg-orange-100 text-orange-800 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest">Error</span>
+<span class="font-meta-sm text-meta-sm text-secondary">15 mins ago</span>
+<span class="font-meta-sm text-meta-sm text-outline hidden sm:inline">•</span>
+<span class="font-meta-sm text-meta-sm text-secondary hidden sm:inline">ID: DB-TIMEOUT-44</span>
+</div>
+<h3 class="font-body-standard text-body-standard font-semibold text-on-background mb-1 group-hover:text-primary transition-colors">Database Connection Timeout</h3>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant mb-2">Query execution exceeded 3000ms threshold on 'student_records' table.</p>
+<div class="flex items-center gap-2">
+<span class="bg-surface-dim text-secondary px-2 py-0.5 rounded text-[10px] uppercase font-semibold">Database Node 2</span>
+</div>
+</div>
+<div class="flex-shrink-0 sm:self-center mt-2 sm:mt-0 text-right">
+<button class="text-primary hover:text-primary-fixed-dim font-meta-sm text-meta-sm font-semibold flex items-center gap-1">
+                        Details <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Log Card 3: Info -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col sm:flex-row sm:items-start gap-4 hover:bg-surface-container-low transition-colors cursor-pointer group" style="box-shadow: 0px 2px 8px rgba(0,0,0,0.02);">
+<div class="flex-shrink-0 pt-1">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">info</span>
+</div>
+<div class="flex-grow">
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest">Info</span>
+<span class="font-meta-sm text-meta-sm text-secondary">1 hr ago</span>
+<span class="font-meta-sm text-meta-sm text-outline hidden sm:inline">•</span>
+<span class="font-meta-sm text-meta-sm text-secondary hidden sm:inline">ID: SYS-UP-001</span>
+</div>
+<h3 class="font-body-standard text-body-standard font-semibold text-on-background mb-1 group-hover:text-primary transition-colors">Scheduled Backup Completed</h3>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant mb-2">Automated curriculum data backup finished successfully. Size: 4.2GB.</p>
+<div class="flex items-center gap-2">
+<span class="bg-surface-dim text-secondary px-2 py-0.5 rounded text-[10px] uppercase font-semibold">Storage Service</span>
+</div>
+</div>
+<div class="flex-shrink-0 sm:self-center mt-2 sm:mt-0 text-right">
+<button class="text-primary hover:text-primary-fixed-dim font-meta-sm text-meta-sm font-semibold flex items-center gap-1">
+                        Details <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Load More -->
+<div class="mt-4 flex justify-center">
+<button class="bg-surface text-primary border border-outline-variant hover:bg-surface-container-high transition-colors font-label-caps text-label-caps px-6 py-2 rounded-full uppercase tracking-wider">
+                    Load More Logs
+                </button>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface-bright border-t border-outline-variant z-50 flex justify-around items-center h-[72px] pb-safe">
+<div class="flex flex-col items-center justify-center w-full h-full text-secondary hover:text-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[24px] mb-1">dashboard</span>
+<span class="font-label-caps text-[10px] tracking-wide">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center w-full h-full text-secondary hover:text-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[24px] mb-1">menu_book</span>
+<span class="font-label-caps text-[10px] tracking-wide">Learn</span>
+</div>
+<div class="flex flex-col items-center justify-center w-full h-full text-primary font-bold border-t-2 border-primary -mt-[2px] cursor-pointer">
+<span class="material-symbols-outlined text-[24px] mb-1" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<span class="font-label-caps text-[10px] tracking-wide">Logs</span>
+</div>
+<div class="flex flex-col items-center justify-center w-full h-full text-secondary hover:text-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[24px] mb-1">settings</span>
+<span class="font-label-caps text-[10px] tracking-wide">Settings</span>
+</div>
+</nav>
+</body></html>

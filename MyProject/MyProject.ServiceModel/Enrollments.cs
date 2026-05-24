@@ -1,0 +1,130 @@
+using System;
+using System.IO;
+using System.Collections;
+using System.Collections.Generic;
+using System.Runtime.Serialization;
+using ServiceStack;
+using ServiceStack.DataAnnotations;
+using MyProject;
+
+namespace MyProject.ServiceModel;
+
+[Tag("Learning")]
+[AutoApply(Behavior.AuditQuery)]
+[ValidateIsAuthenticated]
+public class QueryEnrollments : QueryDb<Enrollment>
+{
+    public int? Id { get; set; }
+    public List<int>? Ids { get; set; }
+}
+
+[Tag("Learning")]
+[AutoApply(Behavior.AuditCreate)]
+[ValidateIsAuthenticated]
+public class CreateEnrollment : ICreateDb<Enrollment>, IReturn<IdResponse>
+{
+    public int CourseId { get; set; }
+    [ValidateNotEmpty]
+    public string StudentId { get; set; }
+    [ValidateInclusiveBetween(0,100)]
+    public decimal ProgressPercent { get; set; }
+    public DateTime? CompletedDate { get; set; }
+    public string? CertificateUrl { get; set; }
+}
+
+[Tag("Learning")]
+[AutoApply(Behavior.AuditModify)]
+[ValidateIsAuthenticated]
+public class UpdateEnrollment : IPatchDb<Enrollment>, IReturn<IdResponse>
+{
+    public int Id { get; set; }
+    public int? CourseId { get; set; }
+    public string? StudentId { get; set; }
+    [ValidateInclusiveBetween(0,100)]
+    public decimal? ProgressPercent { get; set; }
+    public DateTime? CompletedDate { get; set; }
+    public string? CertificateUrl { get; set; }
+}
+
+[Tag("Learning")]
+[AutoApply(Behavior.AuditSoftDelete)]
+[ValidateHasRole("Admin")]
+[ValidateIsAuthenticated]
+public class DeleteEnrollment : IDeleteDb<Enrollment>, IReturnVoid
+{
+    public int? Id { get; set; }
+    public List<int>? Ids { get; set; }
+}
+
+[Tag("Learning")]
+[AutoApply(Behavior.AuditQuery)]
+[ValidateIsAuthenticated]
+public class QueryLessonProgresses : QueryDb<LessonProgress>
+{
+    public int? Id { get; set; }
+    public List<int>? Ids { get; set; }
+}
+
+[Tag("Learning")]
+[AutoApply(Behavior.AuditCreate)]
+[ValidateIsAuthenticated]
+public class CreateLessonProgress : ICreateDb<LessonProgress>, IReturn<IdResponse>
+{
+    public int EnrollmentId { get; set; }
+    public int LessonId { get; set; }
+    public bool IsCompleted { get; set; }
+    public int? LastPositionSeconds { get; set; }
+    public DateTime? CompletedDate { get; set; }
+}
+
+[Tag("Learning")]
+[AutoApply(Behavior.AuditModify)]
+[ValidateIsAuthenticated]
+public class UpdateLessonProgress : IPatchDb<LessonProgress>, IReturn<IdResponse>
+{
+    public int Id { get; set; }
+    public int? EnrollmentId { get; set; }
+    public int? LessonId { get; set; }
+    public bool? IsCompleted { get; set; }
+    public int? LastPositionSeconds { get; set; }
+    public DateTime? CompletedDate { get; set; }
+}
+
+[Tag("Learning")]
+[AutoApply(Behavior.AuditSoftDelete)]
+[ValidateHasRole("Admin")]
+[ValidateIsAuthenticated]
+public class DeleteLessonProgress : IDeleteDb<LessonProgress>, IReturnVoid
+{
+    public int? Id { get; set; }
+    public List<int>? Ids { get; set; }
+}
+
+
+[Icon(Svg="<svg xmlns='http://www.w3.org/2000/svg' width='1em' height='1em' viewBox='0 0 14 14'><g fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round'><path d='M6.35.5h6.302c.469 0 .849.38.849.849v6.778c0 .47-.38.85-.849.85H7.5M3.149 4.001a1.75 1.75 0 1 0 0-3.501a1.75 1.75 0 0 0 0 3.501'/><path d='M9 5.527C9 4.96 8.54 4.5 7.973 4.5H3.149v0A2.65 2.65 0 0 0 .5 7.149V9.5h1.135l.379 4h2.27l.872-6.945h2.817C8.54 6.555 9 6.095 9 5.527'/></g></svg>")]
+public class Enrollment : AuditBase
+{
+    [AutoIncrement]
+    public int Id { get; set; }
+    [References(typeof(Course))]
+    public int CourseId { get; set; }
+    public string StudentId { get; set; }
+    public decimal ProgressPercent { get; set; }
+    public DateTime? CompletedDate { get; set; }
+    public string? CertificateUrl { get; set; }
+}
+
+[Icon(Svg="<svg xmlns='http://www.w3.org/2000/svg' width='1em' height='1em' viewBox='0 0 24 24'><path fill='currentColor' d='M19 15q-1.275 0-2.137-.862T16 12t.863-2.137T19 9t2.138.863T22 12t-.862 2.138T19 15M9 17l-1.4-1.425L10.175 13H2v-2h8.175L7.6 8.4L9 7l5 5z'/></svg>")]
+public class LessonProgress : AuditBase
+{
+    [AutoIncrement]
+    public int Id { get; set; }
+    [References(typeof(Enrollment))]
+    public int EnrollmentId { get; set; }
+    [References(typeof(Lesson))]
+    public int LessonId { get; set; }
+    public bool IsCompleted { get; set; }
+    public int? LastPositionSeconds { get; set; }
+    public DateTime? CompletedDate { get; set; }
+}
+

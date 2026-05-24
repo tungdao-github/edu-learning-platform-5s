@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>System Customization &amp; Branding - EduPrecision Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed": "#dbe1ff",
+                      "outline": "#737686",
+                      "on-secondary-fixed": "#131b2e",
+                      "surface-variant": "#e0e3e5",
+                      "on-primary": "#ffffff",
+                      "outline-variant": "#c3c6d7",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "tertiary-fixed": "#d3e4fe",
+                      "secondary-container": "#dae2fd",
+                      "on-error-container": "#93000a",
+                      "error": "#ba1a1a",
+                      "secondary-fixed": "#dae2fd",
+                      "on-tertiary-container": "#e9f0ff",
+                      "surface-tint": "#0053db",
+                      "on-surface-variant": "#434655",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "error-container": "#ffdad6",
+                      "surface-bright": "#f7f9fb",
+                      "on-surface": "#191c1e",
+                      "inverse-on-surface": "#eff1f3",
+                      "on-tertiary-fixed-variant": "#38485d",
+                      "surface-container": "#eceef0",
+                      "surface": "#f7f9fb",
+                      "on-tertiary": "#ffffff",
+                      "secondary": "#565e74",
+                      "primary-container": "#2563eb",
+                      "primary": "#004ac6",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "on-background": "#191c1e",
+                      "tertiary": "#46566c",
+                      "surface-container-high": "#e6e8ea",
+                      "tertiary-fixed-dim": "#b7c8e1",
+                      "on-tertiary-fixed": "#0b1c30",
+                      "inverse-primary": "#b4c5ff",
+                      "tertiary-container": "#5e6e85",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "surface-dim": "#d8dadc",
+                      "on-primary-container": "#eeefff",
+                      "background": "#f7f9fb",
+                      "on-primary-fixed": "#00174b",
+                      "on-secondary-container": "#5c647a",
+                      "on-secondary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "surface-container-highest": "#e0e3e5",
+                      "surface-container-low": "#f2f4f6",
+                      "inverse-surface": "#2d3133"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "content-max-reading": "720px",
+                      "base": "4px",
+                      "section-gap": "80px",
+                      "gutter-mobile": "16px",
+                      "gutter-desktop": "32px"
+              },
+              "fontFamily": {
+                      "display-lg-mobile": [
+                              "Inter"
+                      ],
+                      "editorial-body": [
+                              "Inter"
+                      ],
+                      "body-standard": [
+                              "Inter"
+                      ],
+                      "meta-sm": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "editorial-body": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-standard": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "meta-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "30px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen">
+<!-- SideNavBar -->
+<nav class="bg-surface dark:bg-surface-dim h-screen w-64 fixed left-0 top-0 border-r border-outline-variant dark:border-outline flex flex-col h-full py-gutter-desktop z-20">
+<div class="px-6 mb-8 flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold">EP</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">EduPrecision</h1>
+<p class="font-meta-sm text-meta-sm text-secondary">Admin Console</p>
+</div>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full bg-primary-container text-on-primary-container rounded-lg py-2 px-4 font-body-standard text-body-standard font-bold hover:bg-primary transition-colors flex items-center justify-center space-x-2">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>Create New Course</span>
+</button>
+</div>
+<div class="flex-1 px-4 space-y-1">
+<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-standard text-body-standard">Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-body-standard text-body-standard">Curriculum</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-standard text-body-standard">Students</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-body-standard text-body-standard">Analytics</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-body-standard text-body-standard">Finance</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-primary dark:text-primary-fixed font-bold border-r-4 border-primary hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-standard text-body-standard">Settings</span>
+</a>
+</div>
+<div class="mt-auto px-4 pt-4 border-t border-outline-variant dark:border-outline">
+<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-standard text-body-standard">Help Center</span>
+</a>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="bg-surface-bright dark:bg-surface-container-lowest fixed top-0 right-0 left-64 h-16 border-b border-outline-variant dark:border-outline flex items-center justify-between px-gutter-desktop w-auto ml-64 z-10 focus-within:ring-2 focus-within:ring-primary">
+<div class="flex items-center space-x-6 h-full">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed hidden md:block">EduPrecision</div>
+<nav class="hidden md:flex items-center space-x-6 h-full">
+<a class="h-full flex items-center text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all font-body-standard text-body-standard" href="#">Directives</a>
+<a class="h-full flex items-center text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all font-body-standard text-body-standard" href="#">Reports</a>
+</nav>
+</div>
+<div class="flex items-center space-x-4">
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">apps</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="Administrator Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz0yY3njsHXsqZy7nJ0p0MCr1i0SldviFm-58EOcLi3-Kyp3rDV4_uZ-8sa_2fHYvHaTONy6ps2tZreRjp0G2O6pCE3YVlmnrjheNHOw8e7wtMpo8CfFY-WSppVfnFwcr7bnnZSV7SUZfvZWNc11K65Ty-0paO3pwJMfirt2vhf3JWxuZun4HpWNrJHz_OOJcRYg5MydPEnWovLGO1T3DtYAiBYpukpiG_h7iAn_lWM_qFTOkf2gt4WqmW8e99aDYn1SUZk-Rslg"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 mt-16 p-gutter-desktop max-w-container-max mx-auto">
+<!-- Header Section -->
+<div class="mb-12">
+<h2 class="font-display-lg text-display-lg text-on-background mb-4">System Customization &amp; Branding</h2>
+<p class="font-editorial-body text-editorial-body text-on-surface-variant max-w-3xl">Manage your institution's visual identity, logo assets, and platform-wide theme settings to maintain a consistent professional aesthetic across the educational environment.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Branding Assets -->
+<div class="lg:col-span-8 space-y-8">
+<!-- Brand Identity Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 shadow-sm">
+<h3 class="font-headline-md text-headline-md text-on-background mb-6 border-b border-outline-variant pb-2">Brand Identity</h3>
+<div class="space-y-6">
+<!-- Logos -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block font-meta-sm text-meta-sm text-on-surface-variant mb-2">Primary Logo (Light Theme)</label>
+<div class="border-2 border-dashed border-outline-variant rounded-lg p-6 flex flex-col items-center justify-center bg-surface hover:bg-surface-container transition-colors cursor-pointer h-32">
+<span class="material-symbols-outlined text-secondary mb-2">upload_file</span>
+<span class="font-meta-sm text-meta-sm text-secondary">Drop image or click to upload</span>
+</div>
+<div class="mt-2 p-4 bg-surface-container-low rounded border border-outline-variant flex items-center justify-center h-16">
+<span class="font-bold text-primary">EduPrecision</span>
+</div>
+</div>
+<div>
+<label class="block font-meta-sm text-meta-sm text-on-surface-variant mb-2">Secondary Logo (Dark Theme)</label>
+<div class="border-2 border-dashed border-outline-variant rounded-lg p-6 flex flex-col items-center justify-center bg-surface hover:bg-surface-container transition-colors cursor-pointer h-32">
+<span class="material-symbols-outlined text-secondary mb-2">upload_file</span>
+<span class="font-meta-sm text-meta-sm text-secondary">Drop image or click to upload</span>
+</div>
+<div class="mt-2 p-4 bg-inverse-surface rounded border border-outline-variant flex items-center justify-center h-16">
+<span class="font-bold text-inverse-primary">EduPrecision</span>
+</div>
+</div>
+</div>
+<!-- Favicon -->
+<div>
+<label class="block font-meta-sm text-meta-sm text-on-surface-variant mb-2">Favicon</label>
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 rounded bg-surface border border-outline-variant flex items-center justify-center">
+<span class="font-bold text-primary text-xs">EP</span>
+</div>
+<button class="px-4 py-2 bg-surface-container border border-outline-variant rounded-lg font-body-standard text-body-standard text-on-surface hover:bg-surface-container-high transition-colors">Change Favicon</button>
+<span class="font-meta-sm text-meta-sm text-secondary">Recommended: 32x32px .ico or .png</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Typography & Component Styling -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 shadow-sm">
+<h3 class="font-headline-md text-headline-md text-on-background mb-6 border-b border-outline-variant pb-2">Layout &amp; Typography</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Typography -->
+<div>
+<h4 class="font-body-standard text-body-standard font-bold text-on-background mb-4">Font Family Selection</h4>
+<div class="space-y-4">
+<div>
+<label class="block font-meta-sm text-meta-sm text-on-surface-variant mb-1">Headings</label>
+<select class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 font-body-standard text-body-standard focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+<option>Inter (Default)</option>
+<option>Roboto</option>
+<option>Merriweather</option>
+</select>
+</div>
+<div>
+<label class="block font-meta-sm text-meta-sm text-on-surface-variant mb-1">Body Text</label>
+<select class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 font-body-standard text-body-standard focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+<option>Inter (Default)</option>
+<option>Open Sans</option>
+<option>Lato</option>
+</select>
+</div>
+</div>
+<div class="mt-6 p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<h5 class="font-headline-md text-headline-md mb-2">Heading Preview</h5>
+<p class="font-editorial-body text-editorial-body text-on-surface-variant">This is a preview of the body text. It demonstrates the line height and character spacing for optimal readability.</p>
+</div>
+</div>
+<!-- Component Styling -->
+<div>
+<h4 class="font-body-standard text-body-standard font-bold text-on-background mb-4">Component Structure</h4>
+<div class="space-y-6">
+<div>
+<label class="block font-meta-sm text-meta-sm text-on-surface-variant mb-2">Border Radius (Roundness)</label>
+<div class="flex space-x-2">
+<button class="flex-1 py-2 border border-outline-variant bg-surface text-center font-meta-sm text-meta-sm hover:bg-surface-container-high transition-colors">None</button>
+<button class="flex-1 py-2 border border-primary bg-primary-container text-on-primary-container text-center font-meta-sm text-meta-sm rounded-lg">Small (8px)</button>
+<button class="flex-1 py-2 border border-outline-variant bg-surface text-center font-meta-sm text-meta-sm rounded-xl hover:bg-surface-container-high transition-colors">Medium</button>
+<button class="flex-1 py-2 border border-outline-variant bg-surface text-center font-meta-sm text-meta-sm rounded-full hover:bg-surface-container-high transition-colors">Large</button>
+</div>
+</div>
+<div>
+<label class="block font-meta-sm text-meta-sm text-on-surface-variant mb-2">Spacing Density</label>
+<div class="grid grid-cols-2 gap-4">
+<label class="flex items-center space-x-2 cursor-pointer p-3 border border-outline-variant rounded-lg hover:bg-surface-container transition-colors">
+<input checked="" class="text-primary focus:ring-primary" name="density" type="radio"/>
+<span class="font-body-standard text-body-standard">Comfortable</span>
+</label>
+<label class="flex items-center space-x-2 cursor-pointer p-3 border border-outline-variant rounded-lg hover:bg-surface-container transition-colors">
+<input class="text-primary focus:ring-primary" name="density" type="radio"/>
+<span class="font-body-standard text-body-standard">Compact</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Theme & Preview -->
+<div class="lg:col-span-4 space-y-8">
+<!-- Theme Settings -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 shadow-sm sticky top-24">
+<h3 class="font-headline-md text-headline-md text-on-background mb-6 border-b border-outline-variant pb-2">Theme Settings</h3>
+<div class="space-y-6">
+<!-- Global Theme -->
+<div>
+<label class="block font-meta-sm text-meta-sm text-on-surface-variant mb-3">Global Interface Theme</label>
+<div class="flex flex-col space-y-2">
+<label class="flex items-center justify-between p-3 border border-primary bg-primary-fixed rounded-lg cursor-pointer">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-primary">light_mode</span>
+<span class="font-body-standard text-body-standard font-bold text-primary">Light Theme</span>
+</div>
+<input checked="" class="text-primary focus:ring-primary" name="theme" type="radio"/>
+</label>
+<label class="flex items-center justify-between p-3 border border-outline-variant bg-surface rounded-lg cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-secondary">dark_mode</span>
+<span class="font-body-standard text-body-standard text-on-surface">Dark Theme</span>
+</div>
+<input class="text-primary focus:ring-primary" name="theme" type="radio"/>
+</label>
+<label class="flex items-center justify-between p-3 border border-outline-variant bg-surface rounded-lg cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-secondary">desktop_windows</span>
+<span class="font-body-standard text-body-standard text-on-surface">System Default</span>
+</div>
+<input class="text-primary focus:ring-primary" name="theme" type="radio"/>
+</label>
+</div>
+</div>
+<!-- Primary Color -->
+<div>
+<label class="block font-meta-sm text-meta-sm text-on-surface-variant mb-3">Institutional Primary Color</label>
+<div class="flex items-center space-x-3 mb-4">
+<input class="h-10 w-10 rounded cursor-pointer border border-outline-variant p-0" type="color" value="#004ac6"/>
+<input class="flex-1 bg-surface border border-outline-variant rounded-lg px-3 py-2 font-mono text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none uppercase" type="text" value="#004AC6"/>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="w-8 h-8 rounded-full bg-primary ring-2 ring-offset-2 ring-primary border border-outline-variant" title="Academic Blue"></button>
+<button class="w-8 h-8 rounded-full bg-emerald-700 border border-outline-variant" title="Campus Green"></button>
+<button class="w-8 h-8 rounded-full bg-rose-700 border border-outline-variant" title="University Red"></button>
+<button class="w-8 h-8 rounded-full bg-slate-800 border border-outline-variant" title="Classic Slate"></button>
+<button class="w-8 h-8 rounded-full bg-amber-600 border border-outline-variant" title="Gold"></button>
+</div>
+</div>
+<!-- Color Impact Preview -->
+<div class="mt-6 p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<h4 class="font-meta-sm text-meta-sm font-bold text-on-surface-variant mb-3">UI Impact Preview</h4>
+<div class="space-y-3">
+<button class="w-full bg-primary text-on-primary rounded-lg py-2 font-body-standard text-body-standard font-bold">Primary Button</button>
+<div class="flex items-center space-x-2">
+<div class="w-4 h-4 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-on-primary">check</span>
+</div>
+<span class="font-meta-sm text-meta-sm text-primary font-bold">Active Navigation</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Sticky Footer Action -->
+<div class="mt-12 pt-6 border-t border-outline-variant flex justify-end sticky bottom-0 bg-background/95 backdrop-blur py-4 z-10">
+<div class="flex space-x-4">
+<button class="px-6 py-2 border border-outline-variant rounded-lg font-body-standard text-body-standard text-on-surface hover:bg-surface-container-high transition-colors">Discard Changes</button>
+<button class="px-6 py-2 bg-primary text-on-primary rounded-lg font-body-standard text-body-standard font-bold hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors shadow-sm">Save Branding Changes</button>
+</div>
+</div>
+</main>
+</body></html>

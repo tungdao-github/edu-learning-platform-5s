@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Learning Interface - Module 2: React Basics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f8f9ff",
+                        "tertiary": "#784b00",
+                        "inverse-surface": "#213145",
+                        "on-secondary-fixed": "#00201d",
+                        "tertiary-fixed": "#ffddb8",
+                        "surface-tint": "#0053db",
+                        "secondary-fixed-dim": "#6bd8cb",
+                        "on-surface-variant": "#434655",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "surface": "#f8f9ff",
+                        "primary": "#004ac6",
+                        "secondary-fixed": "#89f5e7",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-low": "#eff4ff",
+                        "inverse-primary": "#b4c5ff",
+                        "on-primary-container": "#eeefff",
+                        "tertiary-container": "#996100",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-background": "#0b1c30",
+                        "inverse-on-surface": "#eaf1ff",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c3c6d7",
+                        "on-error-container": "#93000a",
+                        "outline": "#737686",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "secondary": "#006a61",
+                        "on-surface": "#0b1c30",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "primary-container": "#2563eb",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-container": "#e5eeff",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#86f2e4",
+                        "on-secondary-fixed-variant": "#005049",
+                        "surface-variant": "#d3e4fe",
+                        "background": "#f8f9ff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-tertiary-container": "#ffeedd",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-primary-fixed": "#00174b",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-secondary-container": "#006f66",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "xxl": "48px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1; }
+        
+        /* Custom Scrollbar for sleekness */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: theme('colors.outline-variant'); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: theme('colors.outline'); }
+    </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden">
+<!-- Top Navigation Bar (Classroom Focus - Simplified) -->
+<header class="bg-surface-container-lowest border-b border-outline-variant flex items-center justify-between px-gutter h-16 shrink-0 shadow-[0px_4px_20px_rgba(0,0,0,0.02)] relative z-10">
+<div class="flex items-center gap-md">
+<a class="flex items-center text-on-surface-variant hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined mr-sm text-[20px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+<span class="font-label-md text-label-md">Back to Dashboard</span>
+</a>
+<div class="h-6 w-px bg-outline-variant mx-sm"></div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface truncate hidden md:block">Mastering Modern Web Development</h1>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-sm hidden md:flex">
+<span class="font-label-sm text-label-sm text-on-surface-variant">35% Complete</span>
+<div class="w-32 h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[35%] rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 rounded-full hover:bg-surface-variant text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant ml-sm cursor-pointer">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a young male student looking directly at the camera with a gentle smile. The lighting is soft and natural, suggesting a daytime indoor setting. He has short dark hair and is wearing a neat, casual grey t-shirt. The background is slightly blurred to keep focus on the subject, fitting a clean, corporate modern learning platform profile picture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFXXqVABZvyu0gR2STOQOU54RBQAFTR8D-MCe78slRQQ9hnRlwqzcK5PF3o9wQ3LxMZXuStH0XJRwBCx2hVRul_3qGqKsgeF6vhp833t5IcLSQwhWiCmvhDknfU8Ptrr7ns6m4MnIL3Sa-ER5Q0X9Oa3BR0dG1MQbkmc-JqOBdIHeoiKJ0Uqti8qdTWQFUhGYKRvjqgqIYlYprwLN79sqpmMtRoWoytZC2wNhLhbR1zJWoB76fHIG-P1ZLXsPvIhnS8bSGds7M1w"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Center Canvas: Video & Tabs -->
+<main class="flex-1 flex flex-col h-full overflow-y-auto bg-surface-bright pb-xxl">
+<!-- Video Player Area -->
+<div class="w-full max-w-container-max mx-auto px-gutter pt-lg">
+<div class="relative w-full aspect-video bg-black rounded-xl overflow-hidden shadow-[0px_10px_30px_rgba(0,0,0,0.15)] group">
+<!-- Placeholder Video Image -->
+<img alt="React Code" class="w-full h-full object-cover opacity-80" data-alt="A close-up view of a computer monitor displaying dark-themed code editor software with colorful syntax highlighting typical of React or JavaScript development. The focus is sharp on the central lines of code, while the edges slightly blur out. The lighting is atmospheric and technical, conveying a serious, focused coding environment suitable for an advanced web development course." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxFgkKvxq1ddz2546UXdcYmL6rM0z49EI3ht4jw78irOeiQbQnIEHeakgWzePu0Xrmrw9K7-kMsDuabS7zm5YvdFcsFLLSS1OoM1vC3c3UVsT8oXGTyOyxz_AsVop8t1AGFe6zFo6OMHGD5rC38L0ZUV3RZkbEb31ebPCcmqDFhZwpvavkMZN4vZnU8Tat5lf_VFLCqSN7g47XmuT-lnjwAYOgRjZye9mXei7eOrU4n4mW0utbeozKiFSquSuT6rnubW0u7CtEhg"/>
+<!-- Faux Video Controls Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<!-- Play/Pause Giant Icon -->
+<div class="absolute inset-0 flex items-center justify-center">
+<button class="w-16 h-16 rounded-full bg-primary/90 text-on-primary flex items-center justify-center hover:scale-105 transition-transform backdrop-blur-sm">
+<span class="material-symbols-outlined text-[32px] fill">play_arrow</span>
+</button>
+</div>
+<!-- Bottom Bar Controls -->
+<div class="relative z-10 flex flex-col gap-sm">
+<!-- Scrubber -->
+<div class="w-full h-1.5 bg-white/30 rounded-full cursor-pointer hover:h-2 transition-all group/scrubber">
+<div class="h-full bg-primary w-1/3 rounded-full relative">
+<div class="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow-md scale-0 group-hover/scrubber:scale-100 transition-transform"></div>
+</div>
+</div>
+<!-- Buttons & Time -->
+<div class="flex justify-between items-center text-white mt-2">
+<div class="flex items-center gap-md">
+<button class="hover:text-primary-fixed transition-colors"><span class="material-symbols-outlined">pause</span></button>
+<button class="hover:text-primary-fixed transition-colors"><span class="material-symbols-outlined">volume_up</span></button>
+<span class="font-label-sm text-label-sm">12:34 / 45:00</span>
+</div>
+<div class="flex items-center gap-md">
+<button class="hover:text-primary-fixed transition-colors"><span class="material-symbols-outlined">closed_caption</span></button>
+<button class="hover:text-primary-fixed transition-colors"><span class="material-symbols-outlined">settings</span></button>
+<button class="hover:text-primary-fixed transition-colors"><span class="material-symbols-outlined">fullscreen</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Video Meta Info -->
+<div class="mt-lg mb-xxl">
+<div class="flex items-start justify-between mb-sm">
+<div>
+<span class="font-label-sm text-label-sm text-secondary-fixed bg-secondary-fixed/10 px-2 py-1 rounded text-secondary uppercase tracking-wider mb-sm inline-block">Module 2</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">React Basics: Components &amp; Props</h2>
+</div>
+<button class="flex items-center gap-xs font-label-md text-label-md text-primary bg-primary-container/10 hover:bg-primary-container/20 px-4 py-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[18px]">bookmark_add</span>
+                            Save Note
+                        </button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">Understand the core building blocks of React applications. We'll dive into creating reusable components, passing data via props, and managing basic internal state.</p>
+</div>
+<!-- Interactive Tabs Container -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant/50 overflow-hidden min-h-[400px]">
+<!-- Tab Headers -->
+<div class="flex border-b border-outline-variant bg-surface px-md pt-sm">
+<button class="px-lg py-md font-label-md text-label-md text-primary border-b-2 border-primary font-bold transition-colors">Overview</button>
+<button class="px-lg py-md font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors font-medium">Q&amp;A (24)</button>
+<button class="px-lg py-md font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors font-medium">Notes</button>
+<button class="px-lg py-md font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors font-medium">Resources (3)</button>
+</div>
+<!-- Tab Content: Overview (Active) -->
+<div class="p-lg">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-xl">
+<div class="lg:col-span-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-md">About this lesson</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg leading-relaxed">
+                                    In this lesson, we transition from vanilla JavaScript to React architecture. You will learn how to break down a complex UI into manageable, isolated pieces called components. We will explore the differences between functional and class components, though our focus will remain heavily on modern functional approaches using Hooks.
+                                </p>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-sm mt-lg">Learning Objectives</h4>
+<ul class="space-y-sm font-body-md text-body-md text-on-surface-variant">
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">check_circle</span>
+                                        Define what a React component is and why it's useful.
+                                    </li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">check_circle</span>
+                                        Create a basic functional component and render it to the DOM.
+                                    </li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">check_circle</span>
+                                        Pass data from a parent component to a child component using props.
+                                    </li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">check_circle</span>
+                                        Understand the unidirectional data flow in React.
+                                    </li>
+</ul>
+</div>
+<!-- Instructor Info Card -->
+<div class="bg-surface-container-low p-md rounded-xl border border-outline-variant/50 self-start">
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-md">Instructor</h4>
+<div class="flex items-center gap-md mb-md">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-outline-variant shrink-0">
+<img alt="Instructor" class="w-full h-full object-cover" data-alt="A professional headshot of a female tech instructor looking confidently at the camera. She has warm, approachable features, medium-length brown hair, and is wearing a smart-casual dark blazer over a light shirt. The background is a clean, bright out-of-focus office setting, perfectly matching a high-end corporate learning platform's aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDfAUV9tS5WgJQWSDdlslVaw2ZdnX7bh9caAXEv6g5p6eyIwzdTcIsm2t-KRlMzCh_EdjV58RWFPW_n_at8Mv4gDy_S4qNb0rvl7mRCZLcdlUu0BDe0xJkCWeTXIrsSoCiUHJwscnSrzO3n2rWa7KLKMlbjN8yiLsfCK8gLkHe08z7X8dxS09cmPmPlzkc91DkYVVZQWbnc4rO8ru9KE7KqPt_o4dBaQJF_9-c1--1Lgs79Zjci2cRTHTjqwDREK4xaYI1BERsZA"/>
+</div>
+<div>
+<h5 class="font-headline-sm text-headline-sm text-on-surface">Sarah Jenkins</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Senior Staff Engineer</p>
+</div>
+</div>
+<button class="w-full py-2 border border-outline text-on-surface font-label-md text-label-md rounded-lg hover:bg-surface-variant transition-colors">View Profile</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Right Sidebar: Course Content -->
+<aside class="w-80 bg-surface-container-low border-l border-outline-variant flex flex-col shrink-0 h-full hidden lg:flex relative z-10 shadow-[-4px_0_20px_rgba(0,0,0,0.02)]">
+<div class="p-md border-b border-outline-variant bg-surface-container-lowest shrink-0">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Course Content</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">12 Modules • 4.5h remaining</p>
+</div>
+<div class="flex-1 overflow-y-auto p-sm space-y-sm">
+<!-- Completed Module Section -->
+<div class="rounded-lg overflow-hidden">
+<button class="w-full flex items-center justify-between p-sm hover:bg-surface-variant transition-colors text-left group">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Module 1</span>
+<span class="font-headline-sm text-headline-sm text-on-surface text-[16px] leading-tight mt-1">Introduction to the DOM</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-on-surface transition-colors">expand_more</span>
+</button>
+<!-- Collapsed content (hidden) -->
+</div>
+<!-- Active Module Section -->
+<div class="rounded-lg bg-surface-container-lowest border border-outline-variant/50 shadow-sm overflow-hidden">
+<button class="w-full flex items-center justify-between p-sm bg-surface hover:bg-surface-variant transition-colors text-left border-b border-outline-variant/30">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-primary">Module 2</span>
+<span class="font-headline-sm text-headline-sm text-on-surface text-[16px] leading-tight mt-1">React Fundamentals</span>
+</div>
+<span class="material-symbols-outlined text-on-surface transition-transform rotate-180">expand_more</span>
+</button>
+<div class="bg-surface-container-lowest py-2">
+<!-- Lesson Item: Completed -->
+<a class="flex items-start gap-sm p-sm hover:bg-surface-variant transition-colors group cursor-pointer relative" href="#">
+<div class="mt-0.5 shrink-0 w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container text-[14px] fill">check</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">1. Setting up the Environment</span>
+<div class="flex items-center gap-xs text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-[14px]">play_circle</span>
+<span class="font-label-sm text-label-sm text-[10px]">10:45</span>
+</div>
+</div>
+</a>
+<!-- Lesson Item: Active (Current Video) -->
+<div class="flex items-start gap-sm p-sm bg-primary-container/10 border-l-4 border-primary relative cursor-default">
+<div class="mt-0.5 shrink-0 w-6 h-6 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[20px] fill">play_circle</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-semibold text-primary">2. React Basics: Components &amp; Props</span>
+<div class="flex items-center gap-xs text-primary mt-1">
+<span class="material-symbols-outlined text-[14px]">play_circle</span>
+<span class="font-label-sm text-label-sm text-[10px]">45:00</span>
+</div>
+</div>
+</div>
+<!-- Lesson Item: Locked/Upcoming -->
+<a class="flex items-start gap-sm p-sm hover:bg-surface-variant transition-colors group cursor-pointer relative opacity-60" href="#">
+<div class="mt-0.5 shrink-0 w-6 h-6 rounded-full border border-outline flex items-center justify-center">
+<span class="material-symbols-outlined text-outline text-[14px]">lock</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">3. State Management with Hooks</span>
+<div class="flex items-center gap-xs text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-[14px]">play_circle</span>
+<span class="font-label-sm text-label-sm text-[10px]">32:15</span>
+</div>
+</div>
+</a>
+<!-- Lesson Item: Quiz -->
+<a class="flex items-start gap-sm p-sm hover:bg-surface-variant transition-colors group cursor-pointer relative opacity-60" href="#">
+<div class="mt-0.5 shrink-0 w-6 h-6 rounded-full border border-outline flex items-center justify-center">
+<span class="material-symbols-outlined text-outline text-[14px]">lock</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">Module 2 Quiz</span>
+<div class="flex items-center gap-xs text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-[14px]">assignment</span>
+<span class="font-label-sm text-label-sm text-[10px]">15 Questions</span>
+</div>
+</div>
+</a>
+</div>
+</div>
+<!-- Upcoming Module Section -->
+<div class="rounded-lg overflow-hidden opacity-70">
+<button class="w-full flex items-center justify-between p-sm hover:bg-surface-variant transition-colors text-left group">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Module 3</span>
+<span class="font-headline-sm text-headline-sm text-on-surface text-[16px] leading-tight mt-1">Advanced React Patterns</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant">lock</span>
+</button>
+</div>
+<!-- Upcoming Module Section -->
+<div class="rounded-lg overflow-hidden opacity-70">
+<button class="w-full flex items-center justify-between p-sm hover:bg-surface-variant transition-colors text-left group">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Module 4</span>
+<span class="font-headline-sm text-headline-sm text-on-surface text-[16px] leading-tight mt-1">Routing &amp; API Integration</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant">lock</span>
+</button>
+</div>
+</div>
+</aside>
+</div>
+</body></html>

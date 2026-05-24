@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduPrecision - Student Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#5e6e85",
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#dae2fd",
+                    "tertiary-fixed": "#d3e4fe",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#dae2fd",
+                    "on-secondary-container": "#5c647a",
+                    "outline-variant": "#c3c6d7",
+                    "on-tertiary-container": "#e9f0ff",
+                    "on-secondary-fixed": "#131b2e",
+                    "primary-container": "#2563eb",
+                    "surface-tint": "#0053db",
+                    "on-primary-fixed": "#00174b",
+                    "on-surface-variant": "#434655",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f7f9fb",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-container-high": "#e6e8ea",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "on-error-container": "#93000a",
+                    "inverse-on-surface": "#eff1f3",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#dbe1ff",
+                    "on-tertiary-fixed": "#0b1c30",
+                    "surface-dim": "#d8dadc",
+                    "on-background": "#191c1e",
+                    "surface-variant": "#e0e3e5",
+                    "tertiary-fixed-dim": "#b7c8e1",
+                    "background": "#f7f9fb",
+                    "outline": "#737686",
+                    "on-surface": "#191c1e",
+                    "inverse-surface": "#2d3133",
+                    "tertiary": "#46566c",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-primary-container": "#eeefff",
+                    "surface-container-low": "#f2f4f6",
+                    "surface": "#f7f9fb",
+                    "primary": "#004ac6",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#eceef0",
+                    "secondary": "#565e74",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "inverse-primary": "#b4c5ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter-mobile": "16px",
+                    "base": "4px",
+                    "section-gap": "80px",
+                    "content-max-reading": "720px",
+                    "gutter-desktop": "32px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "editorial-body": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "display-lg-mobile": [
+                            "Inter"
+                    ],
+                    "body-standard": [
+                            "Inter"
+                    ],
+                    "meta-sm": [
+                            "Inter"
+                    ],
+                    "display-lg": [
+                            "Inter"
+                    ],
+                    "label-caps": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "editorial-body": [
+                            "18px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-md": [
+                            "30px",
+                            {
+                                    "lineHeight": "1.3",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-lg-mobile": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-standard": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.5",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "meta-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-caps": [
+                            "12px",
+                            {
+                                    "lineHeight": "1",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+        /* Hide scrollbar for clean horizontal scrolling */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-standard text-body-standard md:hidden">
+<!-- TopAppBar -->
+<header class="bg-surface border-b border-outline-variant flex justify-between items-center px-gutter-mobile w-full h-16 sticky top-0 z-40">
+<button class="text-primary hover:bg-surface-container-low transition-colors active:scale-95 duration-150 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+<div class="font-headline-md text-headline-md-mobile font-bold text-primary">
+            EduPrecision
+        </div>
+<button class="text-primary hover:bg-surface-container-low transition-colors active:scale-95 duration-150 p-1 rounded-full flex items-center justify-center overflow-hidden h-10 w-10 border border-outline-variant">
+<img alt="Instructor Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a female academic instructor. The lighting is studio-quality, creating a bright, modern corporate feel. The background is a crisp white. She wears a navy blazer, aligning with the primary blue accents of the design system. The mood is approachable yet authoritative, perfect for an educational platform profile avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPdmGTFfIY8JgPR6ylYVJ3x0AF-fiKYFOOL5YLZ7wrySwe-6cV5sUkpnnFh2URqA3AxfTu1TIpTLiMP-8dNifIa5Sc57Qn40qfYfv6xXanOYVu6Fq6Iev8uqR76EyKTTJ0OJl8fRJv6EW8UcVsEHZU85Jn4SUz13PXHbRR7_kTwSwVz8t-0se6KFfidZs5KQV0-slALmbVz-kvYDJSkRYxFdsyyi2ILFv7arJV1tKYa2BwEwxUvPceLTlRMjovOEI3Ozz7yYNljw"/>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pb-24 pt-4 px-gutter-mobile space-y-6">
+<!-- Summary Metrics Bento -->
+<section class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+<p class="font-meta-sm text-meta-sm text-on-surface-variant mb-1">Total Students</p>
+<p class="font-display-lg-mobile text-display-lg-mobile text-on-background">142</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+<p class="font-meta-sm text-meta-sm text-on-surface-variant mb-1">Avg. Progress</p>
+<div class="flex items-center gap-2">
+<p class="font-display-lg-mobile text-display-lg-mobile text-primary">68%</p>
+<span class="material-symbols-outlined text-primary text-sm">trending_up</span>
+</div>
+</div>
+</section>
+<!-- Search Bar -->
+<section class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg py-3 pl-10 pr-4 font-body-standard text-body-standard text-on-background focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Search students by name or ID..." type="text"/>
+</section>
+<!-- Filter Chips (Horizontal Scroll) -->
+<section class="flex gap-2 overflow-x-auto hide-scrollbar pb-2 -mx-gutter-mobile px-gutter-mobile">
+<button class="shrink-0 bg-secondary-container text-on-secondary-container font-label-caps text-label-caps px-4 py-2 rounded-full border border-secondary-container">All</button>
+<button class="shrink-0 bg-surface-container-lowest text-on-surface-variant font-label-caps text-label-caps px-4 py-2 rounded-full border border-outline-variant hover:bg-surface-container-low">At Risk</button>
+<button class="shrink-0 bg-surface-container-lowest text-on-surface-variant font-label-caps text-label-caps px-4 py-2 rounded-full border border-outline-variant hover:bg-surface-container-low">Behind</button>
+<button class="shrink-0 bg-surface-container-lowest text-on-surface-variant font-label-caps text-label-caps px-4 py-2 rounded-full border border-outline-variant hover:bg-surface-container-low">Excelling</button>
+</section>
+<!-- Student List -->
+<section class="space-y-4">
+<!-- Student Card 1 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 shadow-[0_4px_20px_rgba(0,0,0,0.04)] flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-low border border-outline-variant shrink-0">
+<img alt="Student Avatar" class="w-full h-full object-cover" data-alt="A portrait of a male university student in his early 20s. He is wearing a casual, solid-colored t-shirt. The background is a softly blurred modern university campus interior, flooded with natural light. The lighting is high-key and optimistic, fitting a modern academic platform interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtUvYzofy0UEF6tOs2Z3tv60q2wKFN6k7Z_qtmT-WbngyY34-09y0YWfXaagwPp8xFztsAkSMrR9SVOcUqj9seAvf5vZP8qCKX6rcanf28Qs4daq-VjmGsdF-u0AE-ywxOiK-hYoQNM6GaXyGJyHlzCA7_InFV0iNwktPksg6XXuU7-OiHX0SzKOTSoMLOKNYyKncAleSdi_enEzf8x6ysJNCAx07Ky0_FpDWY_BBHrNmhMrGFV7SnEnrl0T9mA8-FwdyGm-Aw3Q"/>
+</div>
+<div>
+<h3 class="font-body-standard text-body-standard font-semibold text-on-background">Michael Chang</h3>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant">ID: 89402 • Last active: 2h ago</p>
+</div>
+</div>
+<span class="bg-surface-container-low text-on-surface-variant font-label-caps text-label-caps px-2 py-1 rounded">On Track</span>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between font-meta-sm text-meta-sm text-on-surface-variant">
+<span>Course Progress</span>
+<span>75%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 75%"></div>
+</div>
+</div>
+<div class="flex gap-2 pt-2 border-t border-outline-variant">
+<button class="flex-1 flex justify-center items-center gap-2 bg-primary-container text-on-primary rounded-lg py-2 font-body-standard text-body-standard font-semibold hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">chat</span> Message
+                    </button>
+<button class="flex-1 flex justify-center items-center bg-surface-container-low text-on-surface-variant rounded-lg py-2 font-body-standard text-body-standard font-semibold hover:bg-surface-container-high transition-colors">
+                        Details
+                    </button>
+</div>
+</article>
+<!-- Student Card 2 -->
+<article class="bg-surface-container-lowest border border-error-container rounded-lg p-4 shadow-[0_4px_20px_rgba(0,0,0,0.04)] flex flex-col gap-4 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-error"></div>
+<div class="flex justify-between items-start pl-2">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-low border border-outline-variant shrink-0">
+<img alt="Student Avatar" class="w-full h-full object-cover" data-alt="A close-up portrait of a female university student looking slightly thoughtful. She is in a softly lit, neutral environment with a light grey background to maintain focus on her face. The image style is clean, crisp, and professional, aligning with a structured educational management system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjHZ6AixHklU_uWkNpfpRQQx1RiWECRXQmV4YA4YSvDc9EgArR94efOnUvmZCiID76cAXuG9EUJxs8rD8m7toO_euIBG-f49k-OsDeG9h2A9VFQWNEWQJG10zJ2lHw-8MzT35N4BVHqfda4Su4n1LuBJ6Q2naT86GyUNFSG8Xb-vEAoDvxGQ95G1p82hmz2aMWfGC4bIfNzHUFdC8R0QYRb67CNpvIOV7NcdL52_7UECxf5lUh-F3dt9Mg_qfVZraxXGBeSP8D8g"/>
+</div>
+<div>
+<h3 class="font-body-standard text-body-standard font-semibold text-on-background">Sarah Jenkins</h3>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant">ID: 89415 • Last active: 4d ago</p>
+</div>
+</div>
+<span class="bg-error-container text-on-error-container font-label-caps text-label-caps px-2 py-1 rounded">Needs Attention</span>
+</div>
+<div class="space-y-1 pl-2">
+<div class="flex justify-between font-meta-sm text-meta-sm text-on-surface-variant">
+<span>Course Progress</span>
+<span class="text-error font-medium">32%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-error h-2 rounded-full" style="width: 32%"></div>
+</div>
+</div>
+<div class="flex gap-2 pt-2 border-t border-outline-variant ml-2">
+<button class="flex-1 flex justify-center items-center gap-2 bg-primary-container text-on-primary rounded-lg py-2 font-body-standard text-body-standard font-semibold hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">chat</span> Message
+                    </button>
+<button class="flex-1 flex justify-center items-center bg-surface-container-low text-on-surface-variant rounded-lg py-2 font-body-standard text-body-standard font-semibold hover:bg-surface-container-high transition-colors">
+                        Details
+                    </button>
+</div>
+</article>
+<!-- Student Card 3 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 shadow-[0_4px_20px_rgba(0,0,0,0.04)] flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-low border border-outline-variant shrink-0 flex items-center justify-center font-headline-md text-headline-md-mobile text-primary bg-secondary-container">
+                            DR
+                        </div>
+<div>
+<h3 class="font-body-standard text-body-standard font-semibold text-on-background">David Ross</h3>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant">ID: 89502 • Last active: 5m ago</p>
+</div>
+</div>
+<span class="bg-surface-container-low text-on-surface-variant font-label-caps text-label-caps px-2 py-1 rounded">On Track</span>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between font-meta-sm text-meta-sm text-on-surface-variant">
+<span>Course Progress</span>
+<span>92%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 92%"></div>
+</div>
+</div>
+<div class="flex gap-2 pt-2 border-t border-outline-variant">
+<button class="flex-1 flex justify-center items-center gap-2 bg-primary-container text-on-primary rounded-lg py-2 font-body-standard text-body-standard font-semibold hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">chat</span> Message
+                    </button>
+<button class="flex-1 flex justify-center items-center bg-surface-container-low text-on-surface-variant rounded-lg py-2 font-body-standard text-body-standard font-semibold hover:bg-surface-container-high transition-colors">
+                        Details
+                    </button>
+</div>
+</article>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center h-20 px-2 pb-safe bg-surface border-t border-outline-variant">
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1 active:scale-90 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-caps text-label-caps mt-1">Students</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-highest transition-all active:scale-90 duration-200 rounded-xl">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">trending_up</span>
+<span class="font-label-caps text-label-caps mt-1">Progress</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-highest transition-all active:scale-90 duration-200 rounded-xl">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">analytics</span>
+<span class="font-label-caps text-label-caps mt-1">Metrics</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-highest transition-all active:scale-90 duration-200 rounded-xl">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+<span class="font-label-caps text-label-caps mt-1">Settings</span>
+</button>
+</nav>
+</body></html>

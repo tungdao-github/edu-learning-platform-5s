@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Course Discovery - EduPrecision</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f8f9ff",
+                        "tertiary": "#784b00",
+                        "inverse-surface": "#213145",
+                        "on-secondary-fixed": "#00201d",
+                        "tertiary-fixed": "#ffddb8",
+                        "surface-tint": "#0053db",
+                        "secondary-fixed-dim": "#6bd8cb",
+                        "on-surface-variant": "#434655",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "surface": "#f8f9ff",
+                        "primary": "#004ac6",
+                        "secondary-fixed": "#89f5e7",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-low": "#eff4ff",
+                        "inverse-primary": "#b4c5ff",
+                        "on-primary-container": "#eeefff",
+                        "tertiary-container": "#996100",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-background": "#0b1c30",
+                        "inverse-on-surface": "#eaf1ff",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c3c6d7",
+                        "on-error-container": "#93000a",
+                        "outline": "#737686",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "secondary": "#006a61",
+                        "on-surface": "#0b1c30",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "primary-container": "#2563eb",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-container": "#e5eeff",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#86f2e4",
+                        "on-secondary-fixed-variant": "#005049",
+                        "surface-variant": "#d3e4fe",
+                        "background": "#f8f9ff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-tertiary-container": "#ffeedd",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-primary-fixed": "#00174b",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-secondary-container": "#006f66",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "xxl": "48px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-lowest dark:bg-inverse-surface shadow-[0px_4px_20px_rgba(0,0,0,0.05)] sticky top-0 z-50 w-full">
+<div class="flex justify-between items-center w-full px-gutter max-w-container-max mx-auto h-16">
+<!-- Brand -->
+<div class="flex items-center gap-md">
+<a class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight" href="#">EduPrecision</a>
+</div>
+<!-- Navigation Links (Web) -->
+<nav class="hidden md:flex items-center gap-lg h-full">
+<a class="text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed font-bold pb-1 font-label-md text-label-md h-full flex items-center hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Browse</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-medium font-label-md text-label-md h-full flex items-center hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">My Courses</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-medium font-label-md text-label-md h-full flex items-center hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Learning Paths</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-medium font-label-md text-label-md h-full flex items-center hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Certifications</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-sm">
+<button aria-label="notifications" class="p-sm text-on-surface-variant hover:text-primary transition-colors rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button aria-label="favorite" class="p-sm text-on-surface-variant hover:text-primary transition-colors rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<button class="ml-sm w-8 h-8 rounded-full overflow-hidden border border-outline-variant hover:border-primary transition-colors">
+<img alt="User profile avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGAXttNboBdEgUzTlzGGWxt3AXm4B_o6QTE9DmfoSY8_P9hm-HulF7z1jrsJTdo2GgtcCEJg20e_dEsqCB_FLonBjAg4ZFD9fVsX4DHL18j1OmPtPhrKNub3BV4oDV4FcuwpgseiWPMyDdjB6VP_HafeNJG6Z6bDYYATrHaao3ImsDaLfeNrBKgDBlGeH-2rBlYEbvdwCpY0rXGSrZXRSjmHma7tljq60_hRnHig_Yb-AYKJgQprgyGOiAmTwER5_Kzf-xqEhlkg"/>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Layout -->
+<main class="flex-grow w-full px-gutter max-w-container-max mx-auto py-xl flex flex-col md:flex-row gap-xl">
+<!-- Sidebar Filters -->
+<aside class="w-full md:w-64 shrink-0 flex flex-col gap-lg">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-md border-b border-outline-variant pb-sm">Filters</h2>
+</div>
+<!-- Category Filter -->
+<div class="flex flex-col gap-sm">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Category</h3>
+<label class="flex items-center gap-sm cursor-pointer group">
+<input checked="" class="rounded border-outline text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">Web Development</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="rounded border-outline text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">Data Science</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="rounded border-outline text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">Design</span>
+</label>
+</div>
+<!-- Level Filter -->
+<div class="flex flex-col gap-sm pt-md border-t border-outline-variant">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Level</h3>
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="rounded border-outline text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">Beginner</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="rounded border-outline text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">Intermediate</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="rounded border-outline text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">Advanced</span>
+</label>
+</div>
+<!-- Price Filter -->
+<div class="flex flex-col gap-sm pt-md border-t border-outline-variant">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Price</h3>
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="border-outline text-primary focus:ring-primary w-4 h-4" name="price" type="radio"/>
+<span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">Free</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="border-outline text-primary focus:ring-primary w-4 h-4" name="price" type="radio"/>
+<span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">Paid</span>
+</label>
+</div>
+<!-- Rating Filter -->
+<div class="flex flex-col gap-sm pt-md border-t border-outline-variant">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Rating</h3>
+<label class="flex items-center gap-sm cursor-pointer group">
+<input checked="" class="rounded border-outline text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="flex items-center gap-xs font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined icon-fill text-tertiary-fixed-dim text-[16px]">star</span>
+                        4.0 &amp; up
+                    </span>
+</label>
+</div>
+</aside>
+<!-- Main Course Grid Area -->
+<section class="flex-grow flex flex-col gap-lg">
+<!-- Header/Results Count -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-md mb-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Web Development</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Showing 1,200 courses</p>
+</div>
+<div class="flex items-center gap-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sort by:</span>
+<select class="bg-surface-container-lowest border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface py-2 pl-3 pr-8 focus:ring-primary focus:border-primary">
+<option>Most Popular</option>
+<option>Highest Rated</option>
+<option>Newest</option>
+</select>
+</div>
+</div>
+<!-- Bento/Grid Container -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- Course Card 1 -->
+<article class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant/30 overflow-hidden flex flex-col hover:shadow-[0px_10px_30px_rgba(0,0,0,0.1)] transition-shadow duration-300 group cursor-pointer">
+<div class="relative h-48 w-full overflow-hidden">
+<img alt="Course Thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A close-up shot of a modern laptop screen displaying complex colorful code syntax against a dark background. The lighting is moody with subtle blue and purple neon reflections on the keyboard. It conveys a highly technical, focused coding environment typical of a professional software developer." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCb7xNvLYtSDKi8PG7xEm16MCFgyaIS6IdZNXTfiY37heTWSpXn5chjo_Dy4gNK3AlSRdRH6xmtQ-VaIA1vajDL-olmRQ8YMYmCxOS9xJgnNYaYTA4cM1DDXCshzr9-Ij6U13K0CYkBsXNl5In0_mlteSusxFs0iiJczcuZFAUFYs7cgHrkP7mRfAsQ5YToH8ou02NNjNpj-ljb3k0vXIs6mLTVpUt_l-3kSrIIaiiXdVgTAY-HqNbQDiOQ_Md62ghvjTu2CRgJyQ"/>
+<div class="absolute top-sm left-sm bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm px-2 py-1 rounded shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">local_fire_department</span>
+                            Bestseller
+                        </div>
+</div>
+<div class="p-lg flex flex-col flex-grow gap-md">
+<div class="flex flex-col gap-xs flex-grow">
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2 group-hover:text-primary transition-colors">The Complete Full-Stack Web Development Bootcamp</h3>
+<div class="flex items-center gap-sm mt-1">
+<img alt="Instructor" class="w-6 h-6 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoAhJEI26vjH4y-Bhp2BDRfzPmoRZiG77nNubkHDcaL8wY3vhG6C20QiJ72QtW6AxVIKXfWbdGYXyvTOyiXU6yi5X_7oNsAoDvafXFT95ycqvnnqfRgcb4vcx28ZY-qCVy9DjXypfDSoQdt2ddBKrCEPI5ZLfRvI-WkXzcq4O1_CRMs0OSdSqWQRgQUqqwD41Xth-hxOjdlV-KPfdeJqY8w1-IW3_QbomnQLeCm9gmYMpaqLnuEyNCErB8YzL1B411wCG4oKjgCQ"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Dr. Angela Yu</span>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="font-label-md text-label-md text-tertiary-container font-bold">4.8</span>
+<div class="flex text-tertiary-fixed-dim">
+<span class="material-symbols-outlined icon-fill text-[16px]">star</span>
+<span class="material-symbols-outlined icon-fill text-[16px]">star</span>
+<span class="material-symbols-outlined icon-fill text-[16px]">star</span>
+<span class="material-symbols-outlined icon-fill text-[16px]">star</span>
+<span class="material-symbols-outlined icon-fill text-[16px]">star_half</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(12,450)</span>
+</div>
+<div class="pt-sm border-t border-outline-variant flex justify-between items-center mt-auto">
+<span class="font-headline-md text-headline-md text-on-surface font-bold">$49.99</span>
+<button aria-label="Save course" class="text-primary hover:bg-surface-container p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined">bookmark_border</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Course Card 2 -->
+<article class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant/30 overflow-hidden flex flex-col hover:shadow-[0px_10px_30px_rgba(0,0,0,0.1)] transition-shadow duration-300 group cursor-pointer">
+<div class="relative h-48 w-full overflow-hidden">
+<img alt="Course Thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A clean, minimalist desk setup featuring a dual monitor display showing web development wireframes and code. A mechanical keyboard and a cup of coffee sit on the light wood desk. The scene is brightly lit with natural daylight, conveying a fresh, modern learning environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZAc0JtcxpDmb7w1jSj5N8cnPveSmJunmLxf5WIFzPdVkl7zNkxC8Oxd7OQvgXn3RxZ-d6470ETuU9gikVJftBcl7vPuenB4yv-wGYDsGKY4ByK69OEScFq_B2gVJpHlZMzqVRZ0XNJHoR5-Lzygj3j7AzeL7pmH0iKA1MkXnPyJ4oYslpEfOoMXeT87u3WVxb-NBeKXnojRKq0zNDu3VBLoI_OvQ9Qto1Thzj30-2pjN4SV3baI89B-eHZoiCzXi_15J-bSu0Ew"/>
+</div>
+<div class="p-lg flex flex-col flex-grow gap-md">
+<div class="flex flex-col gap-xs flex-grow">
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2 group-hover:text-primary transition-colors">Advanced React and Next.js Masterclass</h3>
+<div class="flex items-center gap-sm mt-1">
+<img alt="Instructor" class="w-6 h-6 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4VQN4m1by7JTm33dOFGocY8x4FFAF0IFnxlhicrwGh-dKLvi3fXM3KyJu9fOPjtvbU820KmI_Nv6XVaCdRV_R07oByMxqDl4IXjYfR6Kz6KjkRBY_evpAxZq7Bq_KBlfoYWIQ0mrDSi5qg-zNcklBOcZLyE6_tewKYPlcC4Tt6lirJ_9MCRupyZOC3UynykZvx1c5ftabWoyWRJ4k49T6vsRoCgVxPWWeyCnsY3xWqi14e-ggKZLQnNcLPIYq-66yOp0XuewS9Q"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Wes Bos</span>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="font-label-md text-label-md text-tertiary-container font-bold">4.9</span>
+<div class="flex text-tertiary-fixed-dim">
+<span class="material-symbols-outlined icon-fill text-[16px]">star</span>
+<span class="material-symbols-outlined icon-fill text-[16px]">star</span>
+<span class="material-symbols-outlined icon-fill text-[16px]">star</span>
+<span class="material-symbols-outlined icon-fill text-[16px]">star</span>
+<span class="material-symbols-outlined icon-fill text-[16px]">star</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(8,102)</span>
+</div>
+<div class="pt-sm border-t border-outline-variant flex justify-between items-center mt-auto">
+<span class="font-headline-md text-headline-md text-on-surface font-bold">$89.99</span>
+<button aria-label="Save course" class="text-primary hover:bg-surface-container p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined">bookmark_border</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Course Card 3 -->
+<article class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant/30 overflow-hidden flex flex-col hover:shadow-[0px_10px_30px_rgba(0,0,0,0.1)] transition-shadow duration-300 group cursor-pointer">
+<div class="relative h-48 w-full overflow-hidden">
+<img alt="Course Thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An over-the-shoulder view of a programmer working on a sleek silver laptop in a bright, modern cafe setting. The screen shows a modern code editor. The overall color palette is warm and inviting, suggesting an accessible approach to technical education." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3wnYoCWhV24m7F8BxtIkOJr_pNvrud2LWTkNYbE5-j8QAsG_m4ZI_68WTHO0phe9aE_jc8N3JWsRldiuFwVy_AfIORdkQA08_QBs5vAQGnD1Y4N6K5eucShg6MtCesoLarIx_rk_3PP98e6RbDSA0pkm74C7fujGuC0MCayV_VdCfJIa6NNXOrKSqAKqOA_uHrWnqeVG1d2Wjm_uDmZZGU2Gy6HxV1HDXXkuhdCJaFgQDHX-EFTvDgPJbO_QMG9SMQBZlGPt5LA"/>
+</div>
+<div class="p-lg flex flex-col flex-grow gap-md">
+<div class="flex flex-col gap-xs flex-grow">
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2 group-hover:text-primary transition-colors">UI/UX for Web Developers: A Practical Guide</h3>
+<div class="flex items-center gap-sm mt-1">
+<img alt="Instructor" class="w-6 h-6 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZaSiNFEUr0xCKGIPaQY6zsOx62EDb12iQB0xyqFoXe9OAY-XDrnYxH94KnO6qZ12L9k9z7TQHFPmMQQxlLOOk0d8O3kyLdA0kTClfi5fUkr8ntAypyl7kogSEB-hX8LBzNcntQmCebBNVkdzRNCvJUW8SmZVqjOcu0pJnsURc4UADdodAOpPVoYM3qZb0HwKVAxV1gB4R0ow-6On-9V1b_dyLFZZ2Bvln4lVqSMwzj_8jq1z_LpjoN-lN-jASxQgXOUTPoytPiA"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Gary Simon</span>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="font-label-md text-label-md text-tertiary-container font-bold">4.7</span>
+<div class="flex text-tertiary-fixed-dim">
+<span class="material-symbols-outlined icon-fill text-[16px]">star</span>
+<span class="material-symbols-outlined icon-fill text-[16px]">star</span>
+<span class="material-symbols-outlined icon-fill text-[16px]">star</span>
+<span class="material-symbols-outlined icon-fill text-[16px]">star</span>
+<span class="material-symbols-outlined text-[16px]">star_half</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(3,200)</span>
+</div>
+<div class="pt-sm border-t border-outline-variant flex justify-between items-center mt-auto">
+<span class="font-headline-md text-headline-md text-on-surface font-bold">$34.99</span>
+<button aria-label="Save course" class="text-primary hover:bg-surface-container p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined">bookmark_border</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+<!-- Pagination -->
+<div class="mt-xl flex justify-center items-center gap-sm">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-on-primary font-label-md font-bold shadow-sm">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container transition-colors font-label-md">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container transition-colors font-label-md">3</button>
+<span class="px-2 text-on-surface-variant">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container transition-colors font-label-md">12</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-dim dark:bg-on-background border-t border-outline-variant dark:border-outline mt-auto w-full">
+<div class="w-full py-xl px-gutter max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+<div class="flex flex-col gap-sm">
+<span class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed">EduPrecision</span>
+<p class="font-body-sm text-body-sm text-on-surface dark:text-surface-bright opacity-80 mt-2">Elevating technical education with precise, expertly crafted learning paths.</p>
+</div>
+<div class="flex flex-col gap-sm">
+<h4 class="font-label-md text-label-md text-on-surface dark:text-surface-bright font-bold mb-2">Platform</h4>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors hover:underline" href="#">About Us</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors hover:underline" href="#">Academic Partners</a>
+</div>
+<div class="flex flex-col gap-sm">
+<h4 class="font-label-md text-label-md text-on-surface dark:text-surface-bright font-bold mb-2">Support</h4>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors hover:underline" href="#">Contact Support</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors hover:underline" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors hover:underline" href="#">Privacy Policy</a>
+</div>
+<div class="flex flex-col gap-sm">
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-outline-variant mt-auto">© 2024 EduPrecision Academy. All Rights Reserved.</p>
+</div>
+</div>
+</footer>
+</body></html>

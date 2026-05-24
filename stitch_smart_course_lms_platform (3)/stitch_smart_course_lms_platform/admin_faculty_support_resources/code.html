@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Faculty Support &amp; Resources</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#dae2fd",
+                    "inverse-surface": "#2d3133",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#5c647a",
+                    "secondary-fixed": "#dae2fd",
+                    "inverse-primary": "#b4c5ff",
+                    "on-surface-variant": "#434655",
+                    "surface-container-high": "#e6e8ea",
+                    "tertiary-fixed": "#d3e4fe",
+                    "on-secondary-fixed": "#131b2e",
+                    "primary": "#004ac6",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-background": "#191c1e",
+                    "surface-dim": "#d8dadc",
+                    "on-primary-container": "#eeefff",
+                    "surface-variant": "#e0e3e5",
+                    "surface-bright": "#f7f9fb",
+                    "secondary": "#565e74",
+                    "surface-container": "#eceef0",
+                    "on-tertiary-fixed": "#0b1c30",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface": "#f7f9fb",
+                    "outline": "#737686",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#191c1e",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#46566c",
+                    "on-primary-fixed": "#00174b",
+                    "outline-variant": "#c3c6d7",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "inverse-on-surface": "#eff1f3",
+                    "surface-tint": "#0053db",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "background": "#f7f9fb",
+                    "error-container": "#ffdad6",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#b7c8e1",
+                    "surface-container-highest": "#e0e3e5",
+                    "tertiary-container": "#5e6e85",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "primary-container": "#2563eb",
+                    "on-tertiary-container": "#e9f0ff",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "primary-fixed": "#dbe1ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "80px",
+                    "gutter-mobile": "16px",
+                    "gutter-desktop": "32px",
+                    "content-max-reading": "720px",
+                    "container-max": "1280px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "meta-sm": [
+                            "Inter"
+                    ],
+                    "display-lg-mobile": [
+                            "Inter"
+                    ],
+                    "display-lg": [
+                            "Inter"
+                    ],
+                    "label-caps": [
+                            "Inter"
+                    ],
+                    "editorial-body": [
+                            "Inter"
+                    ],
+                    "body-standard": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "headline-md": [
+                            "30px",
+                            {
+                                    "lineHeight": "1.3",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "meta-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg-mobile": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-caps": [
+                            "12px",
+                            {
+                                    "lineHeight": "1",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "editorial-body": [
+                            "18px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-standard": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.5",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-standard md:flex min-h-screen">
+<!-- TopAppBar (Mobile) -->
+<header class="md:hidden w-full top-0 sticky bg-surface text-primary font-headline-md border-b border-outline-variant flex items-center justify-between px-gutter-mobile h-16 w-full z-40">
+<div class="flex items-center gap-4 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">school</span>
+<span>Faculty Portal</span>
+</div>
+<button class="text-primary hover:bg-surface-container-low transition-colors active:scale-95 duration-150 p-2 rounded-full">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</header>
+<!-- NavigationDrawer (Desktop) -->
+<nav class="hidden md:flex h-screen w-80 bg-surface-container-lowest text-primary font-label-md border-r border-outline-variant shadow-md flex-col sticky top-0 shrink-0 z-50">
+<div class="p-6 pb-2 border-b border-outline-variant">
+<div class="font-headline-md text-headline-md text-secondary mb-8">Faculty Portal</div>
+<div class="text-on-surface-variant font-label-caps text-label-caps mb-4 uppercase tracking-wider">Resources</div>
+</div>
+<div class="flex-1 overflow-y-auto py-4 flex flex-col gap-1">
+<a class="text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-high transition-all duration-200 ease-in-out flex items-center gap-3 rounded-full" href="#">
+<span class="material-symbols-outlined text-secondary">menu_book</span>
+                Course Overview
+            </a>
+<a class="text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-high transition-all duration-200 ease-in-out flex items-center gap-3 rounded-full" href="#">
+<span class="material-symbols-outlined text-secondary">school</span>
+                Module 1: Fundamentals
+            </a>
+<a class="text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-high transition-all duration-200 ease-in-out flex items-center gap-3 rounded-full" href="#">
+<span class="material-symbols-outlined text-secondary">psychology</span>
+                Module 2: Advanced Theory
+            </a>
+<a class="bg-secondary-container text-on-secondary-container rounded-full mx-2 px-4 py-3 transition-all duration-200 ease-in-out flex items-center gap-3 font-semibold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">folder_open</span>
+                Resources
+            </a>
+</div>
+<div class="p-4 border-t border-outline-variant">
+<a class="text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-high transition-all duration-200 ease-in-out flex items-center gap-3 rounded-full" href="#">
+<span class="material-symbols-outlined text-secondary">settings</span>
+                Settings
+            </a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-container-max mx-auto pb-24 md:pb-12 pt-8 px-gutter-mobile md:px-gutter-desktop">
+<!-- Hero Search Section -->
+<section class="mb-section-gap">
+<div class="text-center max-w-3xl mx-auto mb-10">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-4">How can we help you teach?</h1>
+<p class="font-editorial-body text-editorial-body text-on-surface-variant">Search our knowledge base for pedagogical guidelines, technical documentation, and institutional policies.</p>
+</div>
+<div class="max-w-2xl mx-auto relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-2xl group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full h-16 pl-14 pr-4 bg-surface-container-lowest border border-outline-variant rounded-xl font-body-standard text-body-standard focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary shadow-sm transition-all text-on-surface placeholder:text-outline-variant" placeholder="Search guides, policies, or technical help..." type="text"/>
+</div>
+</section>
+<!-- Quick Links Bento Grid -->
+<section class="mb-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1 -->
+<a class="group block bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow relative overflow-hidden" href="#">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary-container rounded-bl-full opacity-10 -z-0 group-hover:scale-110 transition-transform"></div>
+<span class="material-symbols-outlined text-primary text-3xl mb-4 relative z-10">menu_book</span>
+<h3 class="font-headline-md text-[20px] leading-tight font-semibold mb-2 relative z-10 text-on-surface">Pedagogical Guidelines</h3>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant relative z-10">Best practices for course design and student engagement.</p>
+</a>
+<!-- Card 2 -->
+<a class="group block bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow relative overflow-hidden" href="#">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary-container rounded-bl-full opacity-10 -z-0 group-hover:scale-110 transition-transform"></div>
+<span class="material-symbols-outlined text-primary text-3xl mb-4 relative z-10">computer</span>
+<h3 class="font-headline-md text-[20px] leading-tight font-semibold mb-2 relative z-10 text-on-surface">Tech Documentation</h3>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant relative z-10">LMS guides, classroom AV setup, and software tools.</p>
+</a>
+<!-- Card 3 -->
+<a class="group block bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow relative overflow-hidden" href="#">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary-container rounded-bl-full opacity-10 -z-0 group-hover:scale-110 transition-transform"></div>
+<span class="material-symbols-outlined text-primary text-3xl mb-4 relative z-10">palette</span>
+<h3 class="font-headline-md text-[20px] leading-tight font-semibold mb-2 relative z-10 text-on-surface">Branding Assets</h3>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant relative z-10">Download logos, presentation templates, and style guides.</p>
+</a>
+<!-- Card 4 -->
+<a class="group block bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow relative overflow-hidden" href="#">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary-container rounded-bl-full opacity-10 -z-0 group-hover:scale-110 transition-transform"></div>
+<span class="material-symbols-outlined text-primary text-3xl mb-4 relative z-10">support_agent</span>
+<h3 class="font-headline-md text-[20px] leading-tight font-semibold mb-2 relative z-10 text-on-surface">IT Support Tickets</h3>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant relative z-10">Submit a request for technical or administrative assistance.</p>
+</a>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-section-gap">
+<!-- Featured Webinar -->
+<section class="lg:col-span-2">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline-md text-headline-md text-on-surface">Featured Training</h2>
+<a class="font-meta-sm text-meta-sm text-primary font-semibold hover:underline" href="#">View All Schedule</a>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.04)] flex flex-col sm:flex-row">
+<div class="sm:w-2/5 h-48 sm:h-auto bg-surface-variant relative">
+<img alt="" class="w-full h-full object-cover" data-alt="A brightly lit modern university lecture hall viewed from the podium perspective. Rows of empty wooden desks sit under soft, even academic lighting. The aesthetic is modern corporate, emphasizing clean lines, professional atmosphere, and educational readiness. The color palette features warm woods and cool gray concrete." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCZfpEOjmFAQgvquBYL4PUe6tcxNqK0vZAhZKBMHJ0d1P4X_A-d_yzzYr1HbW_ITI9HRUWjmwcv_SgDtoPC8XtCEriKAZ1l4pL-YIP4M-P2LMUmTaKZ6GI6BS7tf-Y1VI9WqxD57CElK0AFz-hx_is5OEdjfh6XjN4X7rWW11_aXPbYGdOBUHaJH3byGbHqUNEF3jiGHyhfhgPX5xaY0-x0QhC2GEIDl3lUdraDNvoBUow-dQ7ueB38-qMt5bqwZUA-cT8RHY81g"/>
+<div class="absolute top-4 left-4 bg-surface-container-lowest/90 backdrop-blur-sm px-3 py-1 rounded font-label-caps text-label-caps text-on-surface">Live Webinar</div>
+</div>
+<div class="p-6 sm:w-3/5 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 text-on-surface-variant font-meta-sm text-meta-sm mb-2">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span>Thursday, Oct 26 • 2:00 PM EST</span>
+</div>
+<h3 class="font-headline-md text-[24px] leading-tight font-semibold text-on-surface mb-3">Integrating AI Tools into Syllabus Design responsibly</h3>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant mb-6 line-clamp-2">Join the Center for Teaching Excellence for a workshop on navigating generative AI policies and leveraging new tools for instructional design.</p>
+</div>
+<button class="self-start bg-primary-container text-on-primary rounded-lg px-6 py-2.5 font-body-standard text-body-standard font-semibold hover:bg-on-primary-fixed-variant transition-colors">Register Now</button>
+</div>
+</div>
+</section>
+<!-- Support Ticket Status Overview -->
+<section class="lg:col-span-1">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline-md text-headline-md text-on-surface">My Tickets</h2>
+<button class="font-meta-sm text-meta-sm text-primary font-semibold hover:underline flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">add</span> New
+                    </button>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] p-4 flex flex-col gap-4">
+<!-- Ticket Item -->
+<div class="bg-surface p-4 rounded-lg border border-outline-variant/50">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-primary bg-primary-container/10 px-2 py-0.5 rounded text-[10px]">IN PROGRESS</span>
+<span class="font-meta-sm text-[12px] text-on-surface-variant">#REQ-8291</span>
+</div>
+<h4 class="font-body-standard text-body-standard font-semibold text-on-surface mb-1">Canvas Integration Error for BIO101</h4>
+<div class="flex items-center gap-2 text-on-surface-variant font-meta-sm text-[12px]">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                            Updated 2 hours ago
+                        </div>
+</div>
+<!-- Ticket Item -->
+<div class="bg-surface p-4 rounded-lg border border-outline-variant/50">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant bg-surface-variant px-2 py-0.5 rounded text-[10px]">RESOLVED</span>
+<span class="font-meta-sm text-[12px] text-on-surface-variant">#REQ-8102</span>
+</div>
+<h4 class="font-body-standard text-body-standard font-semibold text-on-surface mb-1">Request for additional podium mic</h4>
+<div class="flex items-center gap-2 text-on-surface-variant font-meta-sm text-[12px]">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                            Closed on Oct 12
+                        </div>
+</div>
+<a class="text-center font-meta-sm text-meta-sm text-primary mt-2 hover:underline w-full inline-block" href="#">View Ticket History</a>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface text-primary font-label-sm border-t border-outline-variant flex justify-around items-center px-4 py-2 w-full h-20 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center justify-center text-secondary px-3 py-1 hover:bg-surface-container active:scale-90 transition-transform rounded-xl" href="#">
+<span class="material-symbols-outlined mb-1">play_circle</span>
+<span class="text-[12px]">Learn</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary px-3 py-1 hover:bg-surface-container active:scale-90 transition-transform rounded-xl" href="#">
+<span class="material-symbols-outlined mb-1">edit_note</span>
+<span class="text-[12px]">Notes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary px-3 py-1 hover:bg-surface-container active:scale-90 transition-transform rounded-xl" href="#">
+<span class="material-symbols-outlined mb-1">forum</span>
+<span class="text-[12px]">Discuss</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">folder_open</span>
+<span class="text-[12px] font-semibold">Resources</span>
+</a>
+</nav>
+</body></html>

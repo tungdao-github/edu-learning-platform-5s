@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "cqLocbuCNJI=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\TUNG\\edu-learning-platform-5s\\api\\api.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\TUNG\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.1\\microsoft.aspnetcore.openapi.10.0.1.nupkg.sha512",
+    "C:\\Users\\TUNG\\.nuget\\packages\\microsoft.openapi\\2.0.0\\microsoft.openapi.2.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduFlow - Course Catalog</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#4d556b",
+                    "on-tertiary-fixed-variant": "#3f465c",
+                    "inverse-surface": "#2d3133",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-primary-fixed": "#00174b",
+                    "surface-container-low": "#f2f4f6",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "on-error": "#ffffff",
+                    "primary": "#004ac6",
+                    "inverse-primary": "#b4c5ff",
+                    "on-surface": "#191c1e",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#e6e8ea",
+                    "primary-fixed": "#dbe1ff",
+                    "on-surface-variant": "#434655",
+                    "surface-container-lowest": "#ffffff",
+                    "on-background": "#191c1e",
+                    "outline-variant": "#c3c6d7",
+                    "tertiary-container": "#656d84",
+                    "surface-bright": "#f7f9fb",
+                    "tertiary-fixed": "#dae2fd",
+                    "surface": "#f7f9fb",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "secondary": "#515f74",
+                    "on-primary": "#ffffff",
+                    "surface-variant": "#e0e3e5",
+                    "on-tertiary-container": "#eef0ff",
+                    "on-secondary-fixed": "#0d1c2e",
+                    "surface-container": "#eceef0",
+                    "error": "#ba1a1a",
+                    "background": "#f7f9fb",
+                    "secondary-container": "#d5e3fc",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-primary-container": "#eeefff",
+                    "surface-dim": "#d8dadc",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "primary-container": "#2563eb",
+                    "outline": "#737686",
+                    "tertiary-fixed-dim": "#bec6e0",
+                    "surface-tint": "#0053db",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#57657a",
+                    "on-tertiary-fixed": "#131b2e",
+                    "on-secondary": "#ffffff",
+                    "surface-container-highest": "#e0e3e5",
+                    "secondary-fixed": "#d5e3fc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "base": "4px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "gutter": "24px",
+                    "max-width": "1280px",
+                    "margin-desktop": "48px",
+                    "md": "16px",
+                    "margin-mobile": "16px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "display": ["Manrope"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "headline-lg": ["Manrope"],
+                    "label-sm": ["JetBrains Mono"],
+                    "label-md": ["JetBrains Mono"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Hide scrollbar for horizontal scrolling but keep functionality */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 20px); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col font-body-md">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline docked full-width top-0 z-40 sticky">
+<div class="flex items-center justify-between px-margin-mobile w-full h-16">
+<button class="text-primary dark:text-primary-fixed-dim hover:bg-surface-container dark:hover:bg-on-surface-variant p-2 rounded-full transition-colors duration-200 focus:outline-none">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="font-display text-headline-md font-bold text-primary dark:text-primary-fixed-dim">
+                EduFlow
+            </div>
+<button class="text-primary dark:text-primary-fixed-dim hover:bg-surface-container dark:hover:bg-on-surface-variant p-2 rounded-full transition-colors duration-200 focus:outline-none">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col w-full max-w-md mx-auto relative pb-[80px]">
+<!-- Search & Filter Section -->
+<section class="px-margin-mobile pt-lg pb-md bg-surface border-b border-outline-variant/30 sticky top-[64px] z-30">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg py-3 pl-10 pr-4 font-body-sm text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-outline text-on-surface" placeholder="Search courses, topics..." type="text"/>
+</div>
+<!-- Category Chips (Horizontal Scroll) -->
+<div class="flex overflow-x-auto hide-scrollbar gap-sm mt-md pb-sm -mx-margin-mobile px-margin-mobile">
+<button class="shrink-0 bg-primary-container text-on-primary-container font-label-sm text-label-sm px-4 py-2 rounded-full border border-primary-container transition-colors focus:outline-none">
+                    All Courses
+                </button>
+<button class="shrink-0 bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-sm text-label-sm px-4 py-2 rounded-full border border-outline-variant transition-colors focus:outline-none">
+                    Computer Science
+                </button>
+<button class="shrink-0 bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-sm text-label-sm px-4 py-2 rounded-full border border-outline-variant transition-colors focus:outline-none">
+                    Data Analytics
+                </button>
+<button class="shrink-0 bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-sm text-label-sm px-4 py-2 rounded-full border border-outline-variant transition-colors focus:outline-none">
+                    Design
+                </button>
+<button class="shrink-0 bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-sm text-label-sm px-4 py-2 rounded-full border border-outline-variant transition-colors focus:outline-none">
+                    Business
+                </button>
+</div>
+</section>
+<!-- Course Feed -->
+<section class="px-margin-mobile py-lg flex flex-col gap-lg">
+<!-- Course Card 1 -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col transition-colors hover:bg-surface-container-low group">
+<div class="h-40 w-full bg-surface-container relative overflow-hidden">
+<img alt="Programming course thumbnail" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A brightly lit modern university computer lab with rows of monitors displaying complex code. The aesthetic is clean and corporate, featuring cool blue light reflecting off polished white surfaces. The scene embodies academic precision and technological advancement, fitting a high-stakes modern educational interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdsK9VlAgLarT0qa1PGF-dnEpYj24YpbE5RZbdw0Y_O99cJ0tMAZ9v8nya_-mRhIjjcLzKngeYmGgXJVVx_eNxPrJiX2H7zXQoU6c7lPkufyUesvH8Vfjy_7KOKmaE22xsAR7S_QxijiMB5kXsL1XEpktLKOUnB_GXVlAE2xXW0nOy-P1BEmGh5-hOzUiuRWryNzLUG0V_NMDXRZEl_O7a2ks6StsG904E4twXpoVudwromEulY9tvu_NFCNEbvKi5mpNOQcnxIg"/>
+<div class="absolute top-sm right-sm bg-surface-container-lowest/90 backdrop-blur-sm rounded px-2 py-1 flex items-center gap-1 border border-outline-variant/50">
+<span class="material-symbols-outlined text-[14px] text-primary" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface">4.9</span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-1 relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary hidden group-hover:block transition-all"></div>
+<div class="flex justify-between items-start mb-xs pl-1 group-hover:pl-2 transition-all">
+<span class="font-label-sm text-label-sm text-tertiary">CS-101</span>
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-container/50 px-2 py-0.5 rounded">3 Credits</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm pl-1 group-hover:pl-2 transition-all line-clamp-2">Introduction to Algorithms &amp; Data Structures</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md pl-1 group-hover:pl-2 transition-all line-clamp-2">Master the fundamental building blocks of efficient software development with rigorous theoretical and practical applications.</p>
+<div class="mt-auto pt-sm border-t border-outline-variant/30 flex justify-between items-center pl-1 group-hover:pl-2 transition-all">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="schedule">schedule</span>
+<span class="font-body-sm text-body-sm">12 Weeks</span>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg hover:bg-on-primary-fixed-variant transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+                            Enroll Now
+                        </button>
+</div>
+</div>
+</article>
+<!-- Course Card 2 -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col transition-colors hover:bg-surface-container-low group">
+<div class="h-40 w-full bg-surface-container relative overflow-hidden">
+<img alt="Data analytics visualization" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A pristine, minimalist workspace showing a laptop screen filled with complex data visualizations, charts, and graphs. The environment is flooded with soft, natural white light, emphasizing clarity and modern corporate efficiency. Subtle primary blue accents highlight key data points, reinforcing a tone of authoritative academic precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClmvL2GOi6TQjxVFSrKOsCAEwgSKmBZ0dNrqEfG_2K7l5naAk2nxzGMhumR7rn7zpyLhz3QqMJkErtG8y9jo9dbsqw_HZ5VNhG3Ms-D4aetgGEhetWa8_VpuAhafYEMjTn0x-GjT4nJT3vtvoNKoMmYbRd2wyjuAMWoIGvyCPTu8kAz0AsDbPu0Gh5byo4G3jWvTAT-1n1B-gSWcR-UDKu1_2rRdGDaEAqwZuCBF4ydbY0_NVSTaMB7I2cCf6T4X38t25Z6R_0vw"/>
+<div class="absolute top-sm right-sm bg-surface-container-lowest/90 backdrop-blur-sm rounded px-2 py-1 flex items-center gap-1 border border-outline-variant/50">
+<span class="material-symbols-outlined text-[14px] text-primary" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface">4.8</span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-1 relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary hidden group-hover:block transition-all"></div>
+<div class="flex justify-between items-start mb-xs pl-1 group-hover:pl-2 transition-all">
+<span class="font-label-sm text-label-sm text-tertiary">DA-205</span>
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-container/50 px-2 py-0.5 rounded">4 Credits</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm pl-1 group-hover:pl-2 transition-all line-clamp-2">Applied Statistical Modeling</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md pl-1 group-hover:pl-2 transition-all line-clamp-2">Advanced analytical techniques for transforming raw institutional data into actionable, high-stakes strategic insights.</p>
+<div class="mt-auto pt-sm border-t border-outline-variant/30 flex justify-between items-center pl-1 group-hover:pl-2 transition-all">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="schedule">schedule</span>
+<span class="font-body-sm text-body-sm">16 Weeks</span>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg hover:bg-on-primary-fixed-variant transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+                            Enroll Now
+                        </button>
+</div>
+</div>
+</article>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center bg-surface dark:bg-inverse-surface py-2 pb-safe border-t border-outline-variant dark:border-outline z-50 md:hidden shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+<!-- Explore (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-fixed-variant text-primary dark:text-primary-fixed-dim rounded-full px-4 py-1 scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="explore" data-weight="fill" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="font-body-sm text-label-md mt-1">Explore</span>
+</a>
+<!-- Learning (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:text-primary dark:hover:text-primary-fixed-dim scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-body-sm text-label-md mt-1">Learning</span>
+</a>
+<!-- Profile (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:text-primary dark:hover:text-primary-fixed-dim scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-body-sm text-label-md mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

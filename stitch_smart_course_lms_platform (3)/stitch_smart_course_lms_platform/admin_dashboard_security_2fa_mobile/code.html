@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduPrecision - Security Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-container-low": "#f2f4f6",
+                        "inverse-surface": "#2d3133",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#5c647a",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#00174b",
+                        "background": "#f7f9fb",
+                        "surface-dim": "#d8dadc",
+                        "on-primary-container": "#eeefff",
+                        "tertiary-container": "#5e6e85",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "inverse-primary": "#b4c5ff",
+                        "tertiary": "#46566c",
+                        "surface-container-high": "#e6e8ea",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-background": "#191c1e",
+                        "primary": "#004ac6",
+                        "primary-container": "#2563eb",
+                        "secondary": "#565e74",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "surface": "#f7f9fb",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-surface": "#191c1e",
+                        "surface-tint": "#0053db",
+                        "on-surface-variant": "#434655",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#f7f9fb",
+                        "secondary-fixed": "#dae2fd",
+                        "on-tertiary-container": "#e9f0ff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#d3e4fe",
+                        "secondary-container": "#dae2fd",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "outline-variant": "#c3c6d7",
+                        "surface-variant": "#e0e3e5",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#dbe1ff",
+                        "outline": "#737686",
+                        "on-secondary-fixed": "#131b2e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter-desktop": "32px",
+                        "section-gap": "80px",
+                        "gutter-mobile": "16px",
+                        "content-max-reading": "720px",
+                        "base": "4px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "meta-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "editorial-body": ["Inter"],
+                        "body-standard": ["Inter"],
+                        "display-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["30px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "meta-sm": ["14px", { "lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "editorial-body": ["18px", { "lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "body-standard": ["16px", { "lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #2563eb;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #2563eb;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24 font-body-standard md:hidden">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 bg-surface-bright border-b border-outline-variant px-gutter-mobile py-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">arrow_back</span>
+<h1 class="font-headline-md text-headline-md text-primary font-bold">Security</h1>
+</div>
+<img alt="Admin Profile" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6gQjCnQLfY7ISoMHlUVIYN6HQ1UeXVgRAFA637z-eaIFjdtgvs9-sEv1oq0igWEhwWEdDHcnbfMBth2OREj9ujgSNdN7m97uRfzMRNpMfUMVHsfSObND1xdqV6De794BqgApKomPBvbp0yB4U90ym2foSObAi4LCEbyYbVqtx5slzM_5IqmcTVk7llS2ufGZhADWJD-mFcDJ-I1nLq5oeHQ_nXLCPZdVa-1jxRNeaHN75PE5AzbbncPidnPTwlzGBzACLIczAVw"/>
+</header>
+<main class="p-gutter-mobile space-y-6">
+<!-- Two-Factor Authentication -->
+<section class="bg-surface-container-lowest rounded-lg border border-outline-variant p-4 shadow-[0px_4px_20px_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="font-body-standard text-body-standard font-bold text-on-surface">Two-Factor Authentication</h2>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant mt-1">Add an extra layer of security to your account.</p>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer border-primary-container z-10 top-[2px] right-[2px]" id="tfa-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-7 rounded-full bg-primary-container cursor-pointer border border-outline-variant" for="tfa-toggle"></label>
+</div>
+</div>
+<div class="space-y-3 mt-6 border-t border-outline-variant pt-4">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase">Default Method</h3>
+<label class="flex items-center justify-between p-3 rounded bg-surface-container border border-outline-variant cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">smartphone</span>
+<div>
+<div class="font-body-standard text-body-standard font-semibold">Authenticator App</div>
+<div class="font-meta-sm text-meta-sm text-on-surface-variant">Google Auth, Authy</div>
+</div>
+</div>
+<input checked="" class="text-primary-container focus:ring-primary-container w-5 h-5" name="tfa-method" type="radio"/>
+</label>
+<label class="flex items-center justify-between p-3 rounded border border-outline-variant cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">sms</span>
+<div>
+<div class="font-body-standard text-body-standard font-semibold">SMS Text Message</div>
+<div class="font-meta-sm text-meta-sm text-on-surface-variant">Send code to phone</div>
+</div>
+</div>
+<input class="text-primary-container focus:ring-primary-container w-5 h-5" name="tfa-method" type="radio"/>
+</label>
+</div>
+</section>
+<!-- Password Policy -->
+<section class="bg-surface-container-lowest rounded-lg border border-outline-variant p-4 shadow-[0px_4px_20px_rgba(0,0,0,0.04)]">
+<h2 class="font-body-standard text-body-standard font-bold text-on-surface mb-1">Password Policy</h2>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant mb-4">Enforce strong passwords for users.</p>
+<div class="space-y-4">
+<div>
+<label class="font-meta-sm text-meta-sm text-on-surface block mb-1">Minimum Length</label>
+<select class="w-full rounded border-outline-variant text-on-surface bg-white focus:border-primary-container focus:ring-primary-container font-body-standard text-body-standard py-2">
+<option>8 Characters</option>
+<option selected="">12 Characters</option>
+<option>16 Characters</option>
+</select>
+</div>
+<div>
+<label class="font-meta-sm text-meta-sm text-on-surface block mb-1">Password Expiration</label>
+<select class="w-full rounded border-outline-variant text-on-surface bg-white focus:border-primary-container focus:ring-primary-container font-body-standard text-body-standard py-2">
+<option>Never</option>
+<option>Every 30 Days</option>
+<option selected="">Every 90 Days</option>
+</select>
+</div>
+<div class="bg-surface p-3 rounded border border-outline-variant">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-2">Complexity Requirements</h3>
+<div class="space-y-2">
+<label class="flex items-center gap-2">
+<input checked="" class="rounded text-primary-container focus:ring-primary-container w-4 h-4" type="checkbox"/>
+<span class="font-meta-sm text-meta-sm">Require Uppercase Letter</span>
+</label>
+<label class="flex items-center gap-2">
+<input checked="" class="rounded text-primary-container focus:ring-primary-container w-4 h-4" type="checkbox"/>
+<span class="font-meta-sm text-meta-sm">Require Number</span>
+</label>
+<label class="flex items-center gap-2">
+<input checked="" class="rounded text-primary-container focus:ring-primary-container w-4 h-4" type="checkbox"/>
+<span class="font-meta-sm text-meta-sm">Require Special Character</span>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Session Management -->
+<section class="bg-surface-container-lowest rounded-lg border border-outline-variant p-4 shadow-[0px_4px_20px_rgba(0,0,0,0.04)]">
+<h2 class="font-body-standard text-body-standard font-bold text-on-surface mb-1">Active Sessions</h2>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant mb-4">Manage devices currently logged in.</p>
+<div class="space-y-3">
+<div class="flex items-start justify-between p-3 bg-surface rounded border border-outline-variant">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-primary mt-1">laptop_mac</span>
+<div>
+<div class="font-body-standard text-body-standard font-semibold">MacBook Pro (Current)</div>
+<div class="font-meta-sm text-meta-sm text-on-surface-variant">San Francisco, CA • Chrome</div>
+<div class="font-meta-sm text-meta-sm text-on-surface-variant">Active now</div>
+</div>
+</div>
+</div>
+<div class="flex items-start justify-between p-3 bg-white rounded border border-outline-variant">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-on-surface-variant mt-1">phone_iphone</span>
+<div>
+<div class="font-body-standard text-body-standard font-semibold">iPhone 13</div>
+<div class="font-meta-sm text-meta-sm text-on-surface-variant">San Jose, CA • Safari</div>
+<div class="font-meta-sm text-meta-sm text-on-surface-variant">Last active: 2 hours ago</div>
+</div>
+</div>
+<button class="text-error font-body-standard text-body-standard font-semibold px-2 py-1 hover:bg-error-container rounded transition-colors">Revoke</button>
+</div>
+</div>
+</section>
+<!-- Advanced Settings -->
+<section class="bg-surface-container-lowest rounded-lg border border-outline-variant p-4 shadow-[0px_4px_20px_rgba(0,0,0,0.04)]">
+<h2 class="font-body-standard text-body-standard font-bold text-on-surface mb-1">Advanced</h2>
+<p class="font-meta-sm text-meta-sm text-on-surface-variant mb-4">Additional security controls.</p>
+<div class="space-y-4">
+<div>
+<label class="font-meta-sm text-meta-sm text-on-surface block mb-1">Max Login Attempts</label>
+<select class="w-full rounded border-outline-variant text-on-surface bg-white focus:border-primary-container focus:ring-primary-container font-body-standard text-body-standard py-2">
+<option>3 Attempts</option>
+<option selected="">5 Attempts</option>
+<option>10 Attempts</option>
+</select>
+</div>
+<div>
+<label class="font-meta-sm text-meta-sm text-on-surface block mb-1">IP Whitelisting (CIDR)</label>
+<input class="w-full rounded border-outline-variant text-on-surface bg-white focus:border-primary-container focus:ring-primary-container font-body-standard text-body-standard py-2" placeholder="e.g., 192.168.1.0/24" type="text" value="10.0.0.0/8"/>
+</div>
+</div>
+</section>
+</main>
+<!-- Sticky Primary Action -->
+<div class="fixed bottom-0 left-0 right-0 bg-surface-bright border-t border-outline-variant p-gutter-mobile shadow-[0_-4px_20px_rgba(0,0,0,0.05)] md:hidden z-50">
+<button class="w-full bg-primary-container text-on-primary font-body-standard text-body-standard font-bold py-3 rounded-lg hover:bg-primary transition-colors">
+            Save Changes
+        </button>
+</div>
+</body></html>

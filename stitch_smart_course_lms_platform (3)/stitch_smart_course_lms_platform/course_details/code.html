@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Course Details - Full-Stack Web Development Boot Camp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f8f9ff",
+                        "tertiary": "#784b00",
+                        "inverse-surface": "#213145",
+                        "on-secondary-fixed": "#00201d",
+                        "tertiary-fixed": "#ffddb8",
+                        "surface-tint": "#0053db",
+                        "secondary-fixed-dim": "#6bd8cb",
+                        "on-surface-variant": "#434655",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "surface": "#f8f9ff",
+                        "primary": "#004ac6",
+                        "secondary-fixed": "#89f5e7",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-low": "#eff4ff",
+                        "inverse-primary": "#b4c5ff",
+                        "on-primary-container": "#eeefff",
+                        "tertiary-container": "#996100",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-background": "#0b1c30",
+                        "inverse-on-surface": "#eaf1ff",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c3c6d7",
+                        "on-error-container": "#93000a",
+                        "outline": "#737686",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "secondary": "#006a61",
+                        "on-surface": "#0b1c30",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "primary-container": "#2563eb",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-container": "#e5eeff",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#86f2e4",
+                        "on-secondary-fixed-variant": "#005049",
+                        "surface-variant": "#d3e4fe",
+                        "background": "#f8f9ff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-tertiary-container": "#ffeedd",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-primary-fixed": "#00174b",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-secondary-container": "#006f66",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "xxl": "48px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-surface-lowest dark:bg-inverse-surface shadow-[0px_4px_20px_rgba(0,0,0,0.05)] docked full-width top-0 z-50">
+<div class="flex justify-between items-center w-full px-gutter max-w-container-max mx-auto h-16">
+<div class="flex items-center gap-xl">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">EduPrecision</span>
+<div class="hidden md:flex items-center gap-lg">
+<a class="text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed font-bold pb-1 text-label-md font-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Browse</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-medium text-label-md font-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">My Courses</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-medium text-label-md font-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Learning Paths</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-medium text-label-md font-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Certifications</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-body-sm font-body-sm focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none w-64 transition-all" placeholder="Search..." type="text"/>
+</div>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+<img alt="User profile avatar" class="w-10 h-10 rounded-full border border-outline-variant object-cover ml-2" data-alt="A close up portrait photo of a professional young man in a well-lit modern office environment. He is smiling slightly, representing an enthusiastic learner in an academic platform context. Lighting is bright, soft, and slightly cool, matching the light-mode UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtmRZSjVp5QSMbZWduu2hJAAiXOvTTcu5PUT4xNPFc2g4iyXQ_G31rvyp5MIkr_js4db90qgYnd-wr_Hh36WvHzvv-qjYUAM5mcgrYDGs6F1mHMFtYPSEQK4I48rDFc1C04f4v99DqRI6depqNEYJl5VIjpkPuf6KGXT-lGpYx9XotpdmhAdgM2ztJRI_0eFldEL-6cvFAm0UwnZjSScR_vH49xxGixtx3jMyKbuxekiBGsznDgyx6Hzec6VhLzssCTntamwd_3g"/>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-gutter py-xl flex flex-col lg:flex-row gap-xl relative">
+<!-- Left Column: Course Content -->
+<div class="w-full lg:w-2/3 flex flex-col gap-xl">
+<!-- Hero Header -->
+<section class="bg-surface-container-lowest rounded-xl p-lg md:p-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant">
+<div class="flex items-center gap-2 mb-md">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full font-label-sm text-label-sm">Development</span>
+<span class="px-3 py-1 bg-surface-container-high text-on-surface rounded-full font-label-sm text-label-sm">Boot Camp</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-background mb-4">Full-Stack Web Development Boot Camp</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">Master front-end and back-end development. Build robust web applications from scratch using modern frameworks and industry best practices.</p>
+<div class="flex flex-wrap items-center gap-md font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center text-[#eab308]">
+<span class="material-symbols-outlined fill text-[18px]">star</span>
+<span class="material-symbols-outlined fill text-[18px]">star</span>
+<span class="material-symbols-outlined fill text-[18px]">star</span>
+<span class="material-symbols-outlined fill text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star_half</span>
+<span class="text-on-surface font-medium ml-2">4.8</span>
+<span class="ml-1">(12,450 ratings)</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">group</span>
+<span>50,230 students</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">update</span>
+<span>Last updated 10/2023</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">language</span>
+<span>English</span>
+</div>
+</div>
+</section>
+<!-- What You'll Learn (Bento Grid Style) -->
+<section class="bg-surface-container-lowest rounded-xl p-lg md:p-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant">
+<h2 class="font-headline-md text-headline-md text-on-background mb-lg">What you'll learn</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+<div class="flex items-start gap-3 p-4 bg-surface-container-low rounded-lg border border-outline-variant/50">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Build 16 web development projects for your portfolio, ready to apply for junior developer jobs.</span>
+</div>
+<div class="flex items-start gap-3 p-4 bg-surface-container-low rounded-lg border border-outline-variant/50">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Learn the latest technologies, including HTML5, CSS3, JavaScript, React, Node.js, and MongoDB.</span>
+</div>
+<div class="flex items-start gap-3 p-4 bg-surface-container-low rounded-lg border border-outline-variant/50">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Master React concepts: Hooks, Context API, Redux, and React Router for SPAs.</span>
+</div>
+<div class="flex items-start gap-3 p-4 bg-surface-container-low rounded-lg border border-outline-variant/50">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Implement robust back-end APIs with Express and secure authentication using JWT.</span>
+</div>
+</div>
+</section>
+<!-- Course Content Accordion -->
+<section class="bg-surface-container-lowest rounded-xl p-lg md:p-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant">
+<div class="flex justify-between items-end mb-lg">
+<h2 class="font-headline-md text-headline-md text-on-background">Course content</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">10 sections • 140 lectures • 40h total length</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Accordion Item 1 -->
+<div class="border border-outline-variant rounded-lg overflow-hidden bg-surface">
+<button class="w-full px-lg py-4 flex justify-between items-center bg-surface-container-low hover:bg-surface-container-high transition-colors text-left" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-180')">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined arrow transition-transform duration-300">expand_more</span>
+<span class="font-headline-sm text-headline-sm text-on-background">Section 1: Introduction to Web Development</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant hidden sm:block">5 lectures • 45 min</span>
+</button>
+<div class="hidden bg-surface-container-lowest px-lg py-md border-t border-outline-variant">
+<ul class="flex flex-col gap-3 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-outline">play_circle</span>How the Internet Works</div><span class="text-on-surface-variant text-xs">10:20</span></li>
+<li class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-outline">play_circle</span>Setting up your Development Environment</div><span class="text-on-surface-variant text-xs">15:45</span></li>
+</ul>
+</div>
+</div>
+<!-- Accordion Item 2 -->
+<div class="border border-outline-variant rounded-lg overflow-hidden bg-surface">
+<button class="w-full px-lg py-4 flex justify-between items-center bg-surface-container-low hover:bg-surface-container-high transition-colors text-left" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-180')">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined arrow transition-transform duration-300">expand_more</span>
+<span class="font-headline-sm text-headline-sm text-on-background">Section 2: HTML5 Deep Dive</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant hidden sm:block">12 lectures • 2h 15m</span>
+</button>
+<div class="hidden bg-surface-container-lowest px-lg py-md border-t border-outline-variant">
+<ul class="flex flex-col gap-3 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-outline">play_circle</span>Semantic HTML</div><span class="text-on-surface-variant text-xs">20:00</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Sticky Sidebar -->
+<div class="w-full lg:w-1/3">
+<div class="sticky top-[88px] bg-surface-container-lowest rounded-xl shadow-[0px_10px_30px_rgba(0,0,0,0.1)] border border-outline-variant overflow-hidden flex flex-col">
+<!-- Video Preview -->
+<div class="relative w-full aspect-video bg-inverse-surface group cursor-pointer border-b border-outline-variant">
+<img alt="Course Preview" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A laptop screen displaying vibrant lines of code in a modern code editor, sitting on a clean wooden desk. Next to it is a sleek black coffee mug and a small potted succulent. The lighting is bright and focused, conveying a productive, high-end tech learning environment suitable for a web development course." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtcCsfnL1Y6oLeWxtSNm-Dt4uLlcD6UEPvD6KGN9ZnA_-uiddSGk1l5pIcO9yWjo5DnnaYRVBorRXKVHwbHev_gtWtotIo60YwsLnX3Tk1BQ-I_Y4MDTozvKcNxsffH80I2lIzbeYyO0y7RFoO2ox8Mvg07UIUWHdKzn8v28C5Tf0DqJAUKhzNADVkN3VL_mEkRYLFgCueC0HA59fYqh049yiL9hPs8XDZcGf4V1yDCzIaj7erlo4RhtfVgwl_3Uch60mW1Ql5WQ"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-16 h-16 bg-surface-bright/90 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined fill text-primary text-4xl ml-1">play_arrow</span>
+</div>
+</div>
+<span class="absolute bottom-4 left-4 font-label-md text-label-md text-on-primary bg-on-background/60 px-3 py-1 rounded">Preview this course</span>
+</div>
+<!-- Purchase Details -->
+<div class="p-xl flex flex-col gap-lg">
+<div class="flex items-end gap-3">
+<span class="font-headline-xl text-headline-xl text-on-background font-bold">$89.99</span>
+<span class="font-body-md text-body-md text-outline line-through mb-2">$199.99</span>
+<span class="font-label-sm text-label-sm text-[#d97706] mb-2 font-medium">55% off</span>
+</div>
+<div class="flex items-center gap-2 text-error font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px]">timer</span>
+<span><b>10 hours</b> left at this price!</span>
+</div>
+<div class="flex flex-col gap-md mt-2">
+<button class="w-full py-3 bg-[#F59E0B] hover:bg-[#d97706] text-on-primary font-label-md text-label-md rounded-lg shadow-sm transition-colors text-center font-bold">Add to Cart</button>
+<button class="w-full py-3 bg-surface-lowest border border-outline text-on-surface font-label-md text-label-md rounded-lg shadow-sm hover:bg-surface-container-low transition-colors text-center font-bold">Buy Now</button>
+</div>
+<div class="text-center font-body-sm text-body-sm text-on-surface-variant">
+                        30-Day Money-Back Guarantee
+                    </div>
+<div class="mt-4">
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-4">This course includes:</h3>
+<ul class="flex flex-col gap-3 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] text-primary">ondemand_video</span> 40 hours on-demand video</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] text-primary">description</span> 15 downloadable resources</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] text-primary">all_inclusive</span> Full lifetime access</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] text-primary">devices</span> Access on mobile and TV</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] text-primary">emoji_events</span> Certificate of completion</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-dim dark:bg-on-background border-t border-outline-variant dark:border-outline full-width bottom-0 mt-xxl">
+<div class="w-full py-xl px-gutter max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+<div>
+<span class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed block mb-md">EduPrecision</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-outline-variant">Empowering careers through high-fidelity digital education.</p>
+</div>
+<div class="flex flex-col gap-sm">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors focus:underline" href="#">About Us</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors focus:underline" href="#">Academic Partners</a>
+</div>
+<div class="flex flex-col gap-sm">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors focus:underline" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors focus:underline" href="#">Privacy Policy</a>
+</div>
+<div class="flex flex-col gap-sm">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors focus:underline" href="#">Contact Support</a>
+</div>
+</div>
+<div class="w-full border-t border-outline-variant/30 py-4 px-gutter max-w-container-max mx-auto">
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center">© 2024 EduPrecision Academy. All Rights Reserved.</p>
+</div>
+</footer>
+</body></html>

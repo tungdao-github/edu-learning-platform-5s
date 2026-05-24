@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Course Performance Dashboard - Mobile</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            font-feature-settings: 'liga';
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Bar chart animation for visual flair */
+        @keyframes growUp {
+            from { height: 10%; opacity: 0.5; }
+            to { opacity: 1; }
+        }
+        .animate-bar {
+            animation: growUp 1s ease-out forwards;
+            transform-origin: bottom;
+        }
+    </style>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#dae2fd",
+                    "inverse-surface": "#2d3133",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#5c647a",
+                    "secondary-fixed": "#dae2fd",
+                    "inverse-primary": "#b4c5ff",
+                    "on-surface-variant": "#434655",
+                    "surface-container-high": "#e6e8ea",
+                    "tertiary-fixed": "#d3e4fe",
+                    "on-secondary-fixed": "#131b2e",
+                    "primary": "#004ac6",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-background": "#191c1e",
+                    "surface-dim": "#d8dadc",
+                    "on-primary-container": "#eeefff",
+                    "surface-variant": "#e0e3e5",
+                    "surface-bright": "#f7f9fb",
+                    "secondary": "#565e74",
+                    "surface-container": "#eceef0",
+                    "on-tertiary-fixed": "#0b1c30",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface": "#f7f9fb",
+                    "outline": "#737686",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#191c1e",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#46566c",
+                    "on-primary-fixed": "#00174b",
+                    "outline-variant": "#c3c6d7",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "inverse-on-surface": "#eff1f3",
+                    "surface-tint": "#0053db",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "background": "#f7f9fb",
+                    "error-container": "#ffdad6",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#b7c8e1",
+                    "surface-container-highest": "#e0e3e5",
+                    "tertiary-container": "#5e6e85",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "primary-container": "#2563eb",
+                    "on-tertiary-container": "#e9f0ff",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "primary-fixed": "#dbe1ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "80px",
+                    "gutter-mobile": "16px",
+                    "gutter-desktop": "32px",
+                    "content-max-reading": "720px",
+                    "container-max": "1280px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "meta-sm": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "editorial-body": ["Inter"],
+                    "body-standard": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["30px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "meta-sm": ["14px", {"lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "editorial-body": ["18px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "body-standard": ["16px", {"lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400"}]
+            }
+          },
+        }
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-standard antialiased min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface text-primary font-headline-md font-bold fixed top-0 w-full z-50 flex justify-between items-center px-gutter-mobile h-16">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-surface-container-high transition-colors active:scale-95 duration-100 text-on-surface-variant">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-[20px] font-bold tracking-tight">EduPrecision</span>
+<button class="w-8 h-8 rounded-full overflow-hidden hover:bg-surface-container-high transition-colors active:scale-95 duration-100 ring-2 ring-transparent hover:ring-primary-container">
+<!-- Simulated Avatar -->
+<div class="w-full h-full bg-surface-variant flex items-center justify-center text-primary font-label-caps" data-alt="A small, circular avatar placeholder showing a highly detailed, professional headshot of an academic researcher with a clean, modern white background, bright studio lighting, conveying intelligence and focus.">JD</div>
+</button>
+</header>
+<!-- Main Content Area (Mobile Optimized) -->
+<main class="pt-20 pb-28 px-gutter-mobile flex flex-col gap-6 w-full max-w-md mx-auto">
+<!-- Header Section -->
+<section class="flex flex-col gap-1">
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-on-surface tracking-tight">Performance Overview</h1>
+<p class="font-meta-sm text-meta-sm text-secondary">Updated today at 09:41 AM</p>
+</section>
+<!-- KPIs Grid (Bento style minimal cards) -->
+<section class="grid grid-cols-2 gap-3">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-lg p-4 flex flex-col gap-2 shadow-sm">
+<div class="flex items-center justify-between text-secondary">
+<span class="font-meta-sm text-meta-sm font-medium">Enrollments</span>
+<span class="material-symbols-outlined text-[18px]">group</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">1,248</div>
+<div class="font-label-caps text-label-caps text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +12%
+                </div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-lg p-4 flex flex-col gap-2 shadow-sm">
+<div class="flex items-center justify-between text-secondary">
+<span class="font-meta-sm text-meta-sm font-medium">Avg Score</span>
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">86.4<span class="text-lg text-secondary ml-1">%</span></div>
+<div class="font-label-caps text-label-caps text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +2.1%
+                </div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-lg p-4 flex flex-col gap-2 shadow-sm">
+<div class="flex items-center justify-between text-secondary">
+<span class="font-meta-sm text-meta-sm font-medium">Completion</span>
+<span class="material-symbols-outlined text-[18px]">task_alt</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">72<span class="text-lg text-secondary ml-1">%</span></div>
+<div class="font-label-caps text-label-caps text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_flat</span> 0.0%
+                </div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-lg p-4 flex flex-col gap-2 shadow-sm">
+<div class="flex items-center justify-between text-secondary">
+<span class="font-meta-sm text-meta-sm font-medium">Active Now</span>
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">34</div>
+<div class="font-label-caps text-label-caps text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> Last hour
+                </div>
+</div>
+</section>
+<!-- Engagement Trends Chart Area -->
+<section class="flex flex-col gap-3">
+<h2 class="font-editorial-body text-editorial-body font-bold text-on-surface">Engagement Trends</h2>
+<div class="bg-surface-container-lowest border border-surface-variant rounded-lg p-4 shadow-sm h-[180px] flex flex-col justify-between">
+<div class="flex justify-between items-center mb-2">
+<span class="font-meta-sm text-meta-sm text-secondary">Weekly Active Learners</span>
+<button class="material-symbols-outlined text-secondary text-[20px]">more_horiz</button>
+</div>
+<!-- Simulated Bar Chart -->
+<div class="flex-1 flex items-end justify-between gap-2 pt-4 px-1">
+<div class="w-full bg-primary-fixed rounded-t-sm h-[40%] animate-bar" style="animation-delay: 0.1s;"></div>
+<div class="w-full bg-primary-fixed rounded-t-sm h-[65%] animate-bar" style="animation-delay: 0.2s;"></div>
+<div class="w-full bg-primary-fixed rounded-t-sm h-[45%] animate-bar" style="animation-delay: 0.3s;"></div>
+<div class="w-full bg-primary-fixed rounded-t-sm h-[80%] animate-bar" style="animation-delay: 0.4s;"></div>
+<div class="w-full bg-primary-container rounded-t-sm h-[100%] animate-bar" style="animation-delay: 0.5s;"></div>
+<div class="w-full bg-primary-fixed rounded-t-sm h-[70%] animate-bar" style="animation-delay: 0.6s;"></div>
+<div class="w-full bg-primary-fixed rounded-t-sm h-[50%] animate-bar" style="animation-delay: 0.7s;"></div>
+</div>
+<div class="flex justify-between items-center mt-2 font-label-caps text-[10px] text-secondary">
+<span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+</div>
+</div>
+</section>
+<!-- Simplified Top Courses List -->
+<section class="flex flex-col gap-3">
+<div class="flex justify-between items-center">
+<h2 class="font-editorial-body text-editorial-body font-bold text-on-surface">Top Performing Courses</h2>
+<a class="font-label-caps text-label-caps text-primary uppercase" href="#">View All</a>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Course Item -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-lg p-3 flex items-center gap-3 shadow-sm active:scale-[0.98] transition-transform">
+<div class="w-10 h-10 rounded bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">data_exploration</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-body-standard text-body-standard font-medium text-on-surface truncate">Advanced Data Analytics</h3>
+<p class="font-meta-sm text-[12px] text-secondary truncate">Prof. S. Miller • 420 Students</p>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-body-standard font-bold text-primary">94%</span>
+<span class="font-label-caps text-[10px] text-secondary">Score</span>
+</div>
+</div>
+<!-- Course Item -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-lg p-3 flex items-center gap-3 shadow-sm active:scale-[0.98] transition-transform">
+<div class="w-10 h-10 rounded bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-body-standard text-body-standard font-medium text-on-surface truncate">Modern System Design</h3>
+<p class="font-meta-sm text-[12px] text-secondary truncate">Dr. E. Vance • 315 Students</p>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-body-standard font-bold text-primary">89%</span>
+<span class="font-label-caps text-[10px] text-secondary">Score</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-surface border-t border-outline-variant shadow-sm pb-safe">
+<!-- Active Tab: Dashboard -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1 active:scale-90 duration-150 w-[72px]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-caps text-label-caps mt-1">Dashboard</span>
+</a>
+<!-- Inactive Tab: Courses -->
+<a class="flex flex-col items-center justify-center text-secondary hover:bg-surface-container-low transition-all active:scale-90 duration-150 px-3 py-1 rounded-xl w-[72px]" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label-caps text-label-caps mt-1">Courses</span>
+</a>
+<!-- Inactive Tab: Quizzes -->
+<a class="flex flex-col items-center justify-center text-secondary hover:bg-surface-container-low transition-all active:scale-90 duration-150 px-3 py-1 rounded-xl w-[72px]" href="#">
+<span class="material-symbols-outlined">quiz</span>
+<span class="font-label-caps text-label-caps mt-1">Quizzes</span>
+</a>
+<!-- Inactive Tab: Instructor -->
+<a class="flex flex-col items-center justify-center text-secondary hover:bg-surface-container-low transition-all active:scale-90 duration-150 px-3 py-1 rounded-xl w-[72px]" href="#">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span class="font-label-caps text-label-caps mt-1">Instructor</span>
+</a>
+</nav>
+</body></html>

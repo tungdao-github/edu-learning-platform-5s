@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Module 4: Convolutional Networks</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-container": "#eff1f3",
+                      "surface-container-high": "#dce9ff",
+                      "surface-tint": "#0053db",
+                      "background": "#f8f9ff",
+                      "tertiary-fixed": "#e0e3e5",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "secondary-fixed": "#dae2fd",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-primary": "#b4c5ff",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "primary-fixed": "#dbe1ff",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "surface-dim": "#cbdbf5",
+                      "secondary": "#565e74",
+                      "on-primary-fixed": "#00174b",
+                      "tertiary": "#525657",
+                      "on-tertiary-fixed": "#191c1e",
+                      "primary-container": "#2563eb",
+                      "on-secondary-container": "#5c647a",
+                      "surface-variant": "#d3e4fe",
+                      "surface": "#f8f9ff",
+                      "on-surface-variant": "#434655",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-fixed-dim": "#c4c7c9",
+                      "inverse-on-surface": "#eaf1ff",
+                      "primary": "#004ac6",
+                      "on-surface": "#0b1c30",
+                      "error": "#ba1a1a",
+                      "outline-variant": "#c3c6d7",
+                      "surface-container-highest": "#d3e4fe",
+                      "secondary-container": "#dae2fd",
+                      "on-primary-container": "#eeefff",
+                      "inverse-surface": "#213145",
+                      "surface-container": "#e5eeff",
+                      "on-secondary-fixed": "#131b2e",
+                      "surface-bright": "#f8f9ff",
+                      "on-primary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "surface-container-low": "#eff4ff",
+                      "on-error": "#ffffff",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "tertiary-container": "#6b6e70",
+                      "on-background": "#0b1c30",
+                      "outline": "#737686",
+                      "error-container": "#ffdad6",
+                      "on-error-container": "#93000a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "sm": "8px",
+                      "xs": "4px",
+                      "lg": "24px",
+                      "md": "16px",
+                      "gutter": "16px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "48px",
+                      "unit": "4px",
+                      "xl": "32px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": [
+                              "Manrope"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Manrope"
+                      ],
+                      "headline-md": [
+                              "Manrope"
+                      ],
+                      "title-lg": [
+                              "Manrope"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Manrope"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "title-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            background-color: #0b1c30;
+        }
+        .video-container img, .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .play-button-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(33, 49, 69, 0.6);
+            backdrop-filter: blur(4px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .play-button-overlay:hover {
+            background-color: rgba(33, 49, 69, 0.8);
+        }
+        
+        /* Drawer Transition */
+        #nav-drawer {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        #nav-drawer.open {
+            transform: translateX(0);
+        }
+        #drawer-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease-in-out;
+        }
+        #drawer-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md text-body-md md:hidden pb-[100px]">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-inverse-surface w-full top-0 sticky border-b border-outline-variant dark:border-outline z-40">
+<div class="flex items-center justify-between px-margin-mobile h-16 w-full">
+<button aria-label="Close" class="text-primary dark:text-primary-fixed hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors active:scale-95 duration-150 p-2 -ml-2 rounded-full" onclick="window.history.back();">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">close</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed truncate px-4">Module 4: Convolutional Networks</h1>
+<button aria-label="More options" class="text-secondary dark:text-secondary-fixed hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors active:scale-95 duration-150 p-2 -mr-2 rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">more_vert</span>
+</button>
+</div>
+</header>
+<main class="w-full">
+<!-- Video Player Section -->
+<section class="w-full relative">
+<div class="video-container group">
+<img alt="Lecture slide showing CNN architecture" data-alt="A modern, high-tech presentation slide displaying a complex convolutional neural network diagram. The diagram uses clean, precise lines and geometric shapes in professional blues and deep grays against a crisp white background. The slide is brightly lit with a light-mode aesthetic, emphasizing clarity and academic rigor. The overall mood is focused, authoritative, and educational." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7pjsAmHF-pjqAthameCJEX96F0Y5_qpugKH2S4t9J-pV7na3ECRZWnlDrhjUCAg6O3JjVUprlAUkdc0tjYdZbJVLTZ7ia9F61GgTkrzamK7IxD_kZeGG3rxj2BcXUPCs5TIEoKjKxQ8yGe_NQI9qwvEgkqvv20enT4a5nFHv-g0dr3w_PJTTJOEm3NCdbGXQk9FwZROBdVeUFv2UitWnc3pKhBzAasVAMsetpb5CfwHDK7lxi4ENMNlvA99VjdTiVvobNV6WGtg"/>
+<div class="absolute top-4 right-4 bg-inverse-surface/80 backdrop-blur-sm text-on-secondary px-2 py-1 rounded text-label-sm font-label-sm">
+                    12:45
+                </div>
+<div class="play-button-overlay w-16 h-16 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-white text-[40px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<!-- Minimal Video Controls (Static) -->
+<div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/60 to-transparent flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="flex items-center space-x-4">
+<button class="text-white"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pause</span></button>
+<div class="w-32 h-1 bg-white/30 rounded-full">
+<div class="w-1/3 h-full bg-primary-fixed rounded-full"></div>
+</div>
+<span class="text-white text-label-sm font-label-sm">4:15 / 12:45</span>
+</div>
+<button class="text-white"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">fullscreen</span></button>
+</div>
+</div>
+<!-- Progress Indicator Track -->
+<div class="w-full h-1 bg-primary/10">
+<div class="h-full bg-primary w-[33%]"></div>
+</div>
+</section>
+<!-- Content Header -->
+<section class="px-margin-mobile py-lg">
+<div class="flex justify-between items-start mb-sm">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">4.1 Introduction to CNNs</h2>
+<button aria-label="Open Curriculum" class="text-secondary hover:text-primary transition-colors p-1" id="open-drawer-btn">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu_book</span>
+</button>
+</div>
+<p class="font-label-md text-label-md text-secondary uppercase tracking-wider">Video 1 of 12</p>
+</section>
+<!-- Interaction Tabs -->
+<section class="border-b border-outline-variant sticky top-16 bg-surface z-30">
+<div class="flex px-margin-mobile">
+<button class="flex-1 py-md text-center border-b-2 border-primary text-primary font-label-md text-label-md transition-colors">Overview</button>
+<button class="flex-1 py-md text-center border-b-2 border-transparent text-secondary hover:text-on-surface-variant font-label-md text-label-md transition-colors">Resources</button>
+<button class="flex-1 py-md text-center border-b-2 border-transparent text-secondary hover:text-on-surface-variant font-label-md text-label-md transition-colors">Notes</button>
+</div>
+</section>
+<!-- Body Content (Markdown Style) -->
+<section class="px-margin-mobile py-lg space-y-md">
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                Convolutional Neural Networks (CNNs) represent a specialized kind of linear operation. They are primarily used for processing data that has a known grid-like topology. Examples include time-series data, which can be thought of as a 1D grid taking samples at regular time intervals, and image data, which can be thought of as a 2D grid of pixels.
+            </p>
+<!-- Key Concept Callout -->
+<div class="bg-surface-container-low border border-primary-fixed rounded-lg p-md my-lg shadow-[0_4px_12px_rgba(15,23,42,0.02)]">
+<div class="flex items-center space-x-sm mb-sm text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<h3 class="font-title-lg text-title-lg">Key Concept</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    The defining feature of a CNN is the mathematical operation called <strong>convolution</strong>. Instead of using general matrix multiplication in at least one of their layers, CNNs use convolution, which allows for weight sharing and sparse interactions, greatly reducing the number of parameters.
+                </p>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-xl mb-sm">Architecture Basics</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                A typical CNN architecture consists of alternating convolutional and pooling layers, followed by one or more fully connected layers at the end.
+            </p>
+<ul class="space-y-sm mt-sm border-t border-outline-variant pt-sm">
+<li class="flex items-start">
+<span class="material-symbols-outlined text-primary mt-1 mr-2 text-[20px]" style="font-variation-settings: 'FILL' 0;">chevron_right</span>
+<span class="font-body-md text-body-md text-on-surface-variant"><strong>Convolutional Stage:</strong> Produces a set of linear activations.</span>
+</li>
+<li class="flex items-start border-t border-outline-variant pt-sm">
+<span class="material-symbols-outlined text-primary mt-1 mr-2 text-[20px]" style="font-variation-settings: 'FILL' 0;">chevron_right</span>
+<span class="font-body-md text-body-md text-on-surface-variant"><strong>Detector Stage:</strong> Applies a non-linear activation function (like ReLU).</span>
+</li>
+<li class="flex items-start border-t border-outline-variant pt-sm border-b pb-sm">
+<span class="material-symbols-outlined text-primary mt-1 mr-2 text-[20px]" style="font-variation-settings: 'FILL' 0;">chevron_right</span>
+<span class="font-body-md text-body-md text-on-surface-variant"><strong>Pooling Stage:</strong> Modifies the output further, replacing the output of the net at a certain location with a summary statistic of the nearby outputs.</span>
+</li>
+</ul>
+</section>
+</main>
+<!-- Persistent Bottom Action -->
+<div class="fixed bottom-0 w-full bg-surface border-t border-outline-variant p-4 z-40 shadow-[0_-4px_12px_rgba(15,23,42,0.05)]">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded-full flex items-center justify-center space-x-2 active:scale-[0.98] transition-transform shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Mark as Complete &amp; Next</span>
+</button>
+</div>
+<!-- Navigation Drawer (Overlay & Panel) -->
+<div class="fixed inset-0 bg-scrim/40 bg-on-surface/40 z-50 backdrop-blur-sm" id="drawer-overlay"></div>
+<nav class="fixed inset-y-0 left-0 z-50 flex flex-col bg-surface-container-lowest dark:bg-inverse-surface h-full w-80 rounded-r-full shadow-md border-r border-outline-variant dark:border-outline" id="nav-drawer">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md text-secondary dark:text-secondary-fixed">Curriculum</h2>
+<button class="text-secondary p-2 rounded-full hover:bg-surface-container-high transition-colors" id="close-drawer-btn">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">close</span>
+</button>
+</div>
+<div class="overflow-y-auto flex-1 py-sm">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center text-on-surface-variant dark:text-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-full font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-4" style="font-variation-settings: 'FILL' 0;">menu_book</span>
+                        Course Overview
+                    </a>
+</li>
+<li>
+<a class="flex items-center text-on-surface-variant dark:text-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-full font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-4" style="font-variation-settings: 'FILL' 0;">school</span>
+                        Module 1: Fundamentals
+                    </a>
+</li>
+<li>
+<a class="flex items-center text-on-surface-variant dark:text-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-full font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-4" style="font-variation-settings: 'FILL' 0;">psychology</span>
+                        Module 2: Advanced Theory
+                    </a>
+</li>
+<li>
+<a class="flex items-center bg-secondary-container text-on-secondary-container dark:bg-secondary dark:text-on-secondary rounded-full mx-2 px-4 py-3 transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-4" style="font-variation-settings: 'FILL' 1;">folder_open</span>
+                        Module 4: Convolutional Networks
+                    </a>
+</li>
+<li>
+<a class="flex items-center text-on-surface-variant dark:text-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out rounded-full font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-4" style="font-variation-settings: 'FILL' 0;">settings</span>
+                        Settings
+                    </a>
+</li>
+</ul>
+</div>
+</nav>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const openBtn = document.getElementById('open-drawer-btn');
+            const closeBtn = document.getElementById('close-drawer-btn');
+            const drawer = document.getElementById('nav-drawer');
+            const overlay = document.getElementById('drawer-overlay');
+
+            function toggleDrawer() {
+                drawer.classList.toggle('open');
+                overlay.classList.toggle('open');
+                if (drawer.classList.contains('open')) {
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    document.body.style.overflow = '';
+                }
+            }
+
+            openBtn.addEventListener('click', toggleDrawer);
+            closeBtn.addEventListener('click', toggleDrawer);
+            overlay.addEventListener('click', toggleDrawer);
+        });
+    </script>
+</body></html>
